@@ -1,0 +1,64 @@
+package com.sentirseunica.web;
+
+import com.sentirseunica.web.catalogo.ArmadorCatalogo;
+import com.sentirseunica.web.catalogo.CatalogoVista;
+import com.sentirseunica.web.catalogo.LectorCatalogo;
+import com.sentirseunica.web.config.BaseDeDatosDesdeUrl;
+import com.sentirseunica.web.generador.RenderizadorSitio;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
+import java.util.Map;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+/** WEB-RF-30 a WEB-RF-33: generador del sitio estático y configuración. */
+class SitioTest {
+
+    private final CatalogoVista vista = ArmadorCatalogo.armar(LectorCatalogo.delClasspath());
+
+    @Test
+    @DisplayName("WEB-RF-30 · se generan las 6 páginas con su título, canonical y datos para el detalle")
+    void paginas() {
+        Map<String, String> p = new RenderizadorSitio("", 2026).paginas(vista);
+        assertThat(p).containsOnlyKeys("index.html", "fisioterapia.html", "faciales.html", "corporales.html",
+                "tratamientos.html", "clinica.html");
+        assertThat(p.get("index.html"))
+                .contains("<link rel=\"canonical\" href=\"https://sentirse-unica.com/\">")
+                .contains("Promociones de Sentirse Única en Santa Cruz: Tirse a Bs 350 y piso pélvico a Bs 250.")
+                .contains("id=\"datos-tratamientos\"")
+                .contains("© 2026 Sentirse Única");
+        assertThat(p.get("faciales.html")).contains("<a href=\"faciales.html\" class=\"activo\">Faciales</a>");
+    }
+
+    @Test
+    @DisplayName("WEB-RF-31 · «Todos los tratamientos» muestra los 37 más la vitrina de promos y destacados")
+    void todos() {
+        String html = new RenderizadorSitio("", 2026).paginas(vista).get("tratamientos.html");
+        long tarjetas = html.lines().filter(l -> l.contains("class=\"tarjeta aparece\"")).count();
+        assertThat(tarjetas).isEqualTo(37 + 6);
+        assertThat(html).contains("data-pilar=\"faciales\"");
+    }
+
+    @Test
+    @DisplayName("WEB-RF-32 · la URL de la API se incrusta solo si existe")
+    void metaApi() {
+        assertThat(new RenderizadorSitio("", 2026).paginas(vista).get("index.html"))
+                .contains("<meta name=\"sentirse-api\">");
+        assertThat(new RenderizadorSitio("https://api.sentirse-unica.com/", 2026).paginas(vista).get("clinica.html"))
+                .contains("<meta name=\"sentirse-api\" content=\"https://api.sentirse-unica.com\">");
+    }
+
+    @Test
+    @DisplayName("WEB-RF-33 · DATABASE_URL de Neon se traduce a JDBC con SSL")
+    void databaseUrl() {
+        Map<String, Object> p = BaseDeDatosDesdeUrl.traducir(
+                "postgresql://usuario:cl%40ve@ep-algo.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require");
+        assertThat(p.get("spring.datasource.url")).isEqualTo("jdbc:postgresql://ep-algo.us-east-2.aws.neon.tech/neondb?sslmode=require");
+        assertThat(p.get("spring.datasource.username")).isEqualTo("usuario");
+        assertThat(p.get("spring.datasource.password")).isEqualTo("cl@ve");
+        assertThat(BaseDeDatosDesdeUrl.traducir(null)).isEmpty();
+        assertThat(BaseDeDatosDesdeUrl.traducir("postgres://u:p@host:5433/db").get("spring.datasource.url"))
+                .isEqualTo("jdbc:postgresql://host:5433/db?sslmode=require");
+    }
+}

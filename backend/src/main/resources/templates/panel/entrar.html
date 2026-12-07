@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{panel/marco :: cabeza('Entrar')}"></head>
+<body class="fondo-entrar">
+<main class="entrar">
+  <h1><span class="script">Sentirse Única</span></h1>
+  <p class="sub">Panel de la Dra. Giovanna Daza</p>
+  <p th:if="${param.error}" class="error" role="alert">Usuario o contraseña incorrectos.</p>
+  <p th:if="${param.salio}" class="aviso" role="status">Cerraste la sesión.</p>
+  <form th:action="@{/panel/entrar}" method="post">
+    <label>Usuario<input name="username" autocomplete="username" required autofocus></label>
+    <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="boton" type="submit">Entrar</button>
+  </form>
+</main>
+</body>
+</html>

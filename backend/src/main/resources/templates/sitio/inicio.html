@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{sitio/base :: cabeza}"></head>
+<body>
+<th:block th:replace="~{sitio/base :: iconos}"/>
+<th:block th:replace="~{sitio/base :: menu}"/>
+<main>
+
+<section class="portada portada-corta">
+  <div class="contenedor">
+    <div class="aparece visible">
+      <span class="antetitulo">Dra. Giovanna Daza · Santa Cruz</span>
+      <h1>Vuelve a sentirte <span class="script">única</span></h1>
+      <p class="bajada">Fisioterapia, piso pélvico, control de peso y medicina estética. Aprovecha nuestras promociones de este mes.</p>
+      <div class="acciones">
+        <a class="boton boton-principal" href="#promociones">Ver promociones</a>
+        <a class="boton boton-borde" href="tratamientos.html">Todos los tratamientos</a>
+      </div>
+    </div>
+    <div class="marco-foto">
+      <picture th:replace="~{sitio/base :: foto('doctora-consultorio', 'La Dra. Giovanna Daza en su consultorio, con el logo de Sentirse Única iluminado detrás', false)}"></picture>
+      <div class="firma"><span class="script">Dra. Giovanna Daza</span><span>Fisioterapia y medicina estética</span></div>
+    </div>
+  </div>
+</section>
+
+<!--/* Las promociones salen del catálogo: si la doctora activa o quita una promo, esta sección cambia sola. */-->
+<section class="seccion promos-fondo" id="promociones"><div class="contenedor">
+  <div class="encabezado aparece"><span class="antetitulo doble" style="color:var(--oro-claro)">Promociones vigentes</span><h2>Empieza hoy con un precio especial</h2>
+    <p>Toca «Lo quiero» y te escribimos por WhatsApp, o agrégala a tu reserva.</p></div>
+  <div class="grilla-promos">
+    <article th:each="p : ${promos}" class="promo aparece"><span class="etiqueta" th:text="${p.etiqueta}">Etiqueta</span><h3 th:text="${p.titulo}">Título</h3>
+      <div class="precio">[[${p.tratamiento.precio}]]<small th:if="${p.subtitulo != null}" th:text="${p.subtitulo}">promoción</small></div>
+      <ul><li th:each="x : ${p.incluye}" th:text="${x}">Incluye</li></ul>
+      <p class="nota" th:text="${p.nota}">Nota</p>
+      <div class="botones"><a class="boton boton-wa" th:href="${p.tratamiento.whatsapp}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a>
+        <button class="boton boton-borde" style="border-color:#f3e5d8;color:#f3e5d8" type="button" th:attr="data-agregar=${p.tratamiento.id}">Agregar a mi reserva</button></div></article>
+  </div>
+</div></section>
+
+<section class="seccion"><div class="contenedor">
+  <div class="encabezado aparece"><span class="antetitulo doble">¿Qué estás buscando?</span><h2>Encuentra tu tratamiento</h2><div class="ornamento"><span></span><span></span><span></span></div></div>
+  <div class="accesos">
+    <a class="acceso aparece" href="fisioterapia.html"><picture th:replace="~{sitio/base :: foto('doctora-sonrie', 'La doctora sonriente', true)}"></picture><span class="nombre">Fisioterapia y piso pélvico</span><span class="ir">Ver tratamientos →</span></a>
+    <a class="acceso aparece" href="faciales.html"><picture th:replace="~{sitio/base :: foto('doctora-estetica', 'La doctora en pose de retrato', true)}"></picture><span class="nombre">Estética facial</span><span class="ir">Ver tratamientos →</span></a>
+    <a class="acceso aparece" href="corporales.html"><picture th:replace="~{sitio/base :: foto('doctora-retrato', 'La doctora en su consultorio', true)}"></picture><span class="nombre">Corporal y control de peso</span><span class="ir">Ver tratamientos →</span></a>
+  </div>
+</div></section>
+</main>
+<th:block th:replace="~{sitio/base :: pie}"/>
+</body>
+</html>

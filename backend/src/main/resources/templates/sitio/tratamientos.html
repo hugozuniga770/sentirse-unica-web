@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--/* Todos los tratamientos: primero la vitrina (promos y destacados), después cada grupo con filtros por pilar. */-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{sitio/base :: cabeza}"></head>
+<body>
+<th:block th:replace="~{sitio/base :: iconos}"/>
+<th:block th:replace="~{sitio/base :: menu}"/>
+<main>
+
+<section class="cabecera"><div class="contenedor">
+  <div class="aparece visible">
+    <div class="migas"><a href="index.html">Inicio</a> › Todos los tratamientos</div>
+    <span class="antetitulo">Menú completo de servicios</span>
+    <h1 style="margin-top:12px">Todos los <span class="script">tratamientos</span></h1>
+    <p>Fisioterapia, piso pélvico, estética facial, estética corporal y control de peso. Toca «Lo quiero» para escribirnos por WhatsApp o arma tu reserva con el +.</p>
+    <div class="acciones"><button class="boton boton-principal" type="button" data-abrir-reserva>Ver mi reserva</button></div>
+  </div>
+  <div class="aparece visible"><picture th:replace="~{sitio/base :: foto('doctora-estetica', 'La Dra. Giovanna Daza', false)}"></picture></div>
+</div></section>
+<section class="seccion" style="padding-bottom:0"><div class="contenedor">
+  <div class="grupo" id="promos-y-destacados">
+    <div class="grupo-titulo aparece"><h3>Promociones y destacados</h3><p>Lo que más conviene este mes y los tratamientos estrella de la doctora.</p></div>
+    <div class="tarjetas"><th:block th:each="t : ${catalogo.vitrina()}"><article th:replace="~{sitio/base :: tarjeta(${t})}"></article></th:block></div>
+  </div>
+</div></section>
+<section class="seccion"><div class="contenedor">
+  <h3 class="centro aparece" style="font-size:2.3rem;margin-bottom:22px">Todos los tratamientos</h3>
+  <div class="filtros aparece">
+    <button class="filtro activo" type="button" data-filtro="todos">Todos</button>
+    <button class="filtro" type="button" data-filtro="fisioterapia">Fisioterapia y piso pélvico</button>
+    <button class="filtro" type="button" data-filtro="faciales">Estética facial</button>
+    <button class="filtro" type="button" data-filtro="corporales">Corporal y control de peso</button>
+  </div>
+  <th:block th:each="g : ${catalogo.grupos}"><div th:replace="~{sitio/base :: grupo(${g}, true)}"></div></th:block>
+  <p class="centro aparece" style="margin-top:46px;color:var(--cafe-2)">Precios en bolivianos. Todos los tratamientos llevan una valoración previa de la doctora.</p>
+</div></section>
+<section th:replace="~{sitio/base :: llamado}"></section>
+</main>
+<th:block th:replace="~{sitio/base :: pie}"/>
+</body>
+</html>

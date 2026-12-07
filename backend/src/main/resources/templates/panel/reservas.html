@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{panel/marco :: cabeza('Reservas')}"></head>
+<body>
+<header th:replace="~{panel/marco :: barra('reservas')}"></header>
+<main class="contenido">
+  <p th:replace="~{panel/marco :: aviso}"></p>
+  <h1>Reservas desde la web</h1>
+  <p class="sub">Copia de lo que la gente envió por WhatsApp desde «Mi reserva» y «Agenda tu cita». La conversación sigue en WhatsApp con el bot.</p>
+
+  <section class="tarjeta" th:if="${#lists.isEmpty(reservas)}"><p>Todavía no llegó ninguna reserva desde la web.</p></section>
+
+  <section class="tarjeta" th:unless="${#lists.isEmpty(reservas)}">
+    <table class="tabla">
+      <thead><tr><th>Fecha</th><th>Nombre</th><th>Sede y día</th><th>Pidió</th><th>Estado</th></tr></thead>
+      <tbody>
+      <tr th:each="r : ${reservas}" th:classappend="${r.estado.name() == 'NUEVA'} ? 'nueva'">
+        <td th:text="${#temporals.format(r.creada.atZone(zona), 'dd/MM/yyyy HH:mm')}">07/12/2026 19:30</td>
+        <td><strong th:text="${r.nombre}">Carla</strong><br><small th:text="${r.origen == 'formulario'} ? 'Formulario' : 'Mi reserva'">Mi reserva</small></td>
+        <td><span th:text="${r.sede}">Top Center</span><br><small th:text="${r.dia}">viernes</small></td>
+        <td class="detalle"><span th:text="${r.detalle}">Tirse</span><br th:if="${r.mensaje}"><em th:if="${r.mensaje}" th:text="${r.mensaje}">Mensaje</em></td>
+        <td>
+          <form th:action="@{/panel/reservas/{id}/estado(id=${r.id})}" method="post" class="estado">
+            <select name="estado" aria-label="Estado">
+              <option th:each="e : ${estados}" th:value="${e}" th:selected="${e == r.estado}" th:text="${#strings.capitalize(e.name().toLowerCase())}">Nueva</option>
+            </select>
+            <button class="boton chico" type="submit">Guardar</button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# Sentirse Única · API y panel
+# Todo lo sensible llega por variables de entorno (Render → Environment). Nada de claves aquí.
+#   DATABASE_URL    postgresql://… de Neon (sin ella: H2 en memoria, ideal para probar)
+#   ADMIN_USER      usuario del panel (por defecto «doctora»)
+#   ADMIN_PASSWORD  contraseña del panel (sin ella el panel queda cerrado)
+#   DB_SCHEMA       esquema propio en la base (por defecto «web»: no choca con las tablas del bot)
+#   PORT            lo pone Render
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: native
+  compression:
+    enabled: true
+    mime-types: application/json,text/plain,text/html,text/css
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        same-site: lax
+        secure: ${COOKIE_SEGURA:false}
+
+spring:
+  application:
+    name: sentirse-unica-api
+  datasource:
+    url: jdbc:h2:mem:sentirse;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: 3
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: ${DB_SCHEMA:web}
+        hbm2ddl:
+          create_namespaces: true
+  thymeleaf:
+    cache: true
+  jackson:
+    default-property-inclusion: non_null
+
+sentirse:
+  version: 1.0.0
+  cors: >-
+    https://sentirse-unica.com,https://www.sentirse-unica.com,https://sentirse-unica.netlify.app,
+    https://*--sentirse-unica.netlify.app,http://localhost:*,http://127.0.0.1:*
+  reservas:
+    maximo-por-minuto: 6
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN

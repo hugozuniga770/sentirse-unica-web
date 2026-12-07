@@ -1,0 +1,8 @@
+backend/target/
+*.iml
+.idea/
+.vscode/
+.env
+.env.*
+.DS_Store
+Thumbs.db

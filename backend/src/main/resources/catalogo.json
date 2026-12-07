@@ -1,0 +1,694 @@
+{
+  "version": 1,
+  "grupos": [
+    {
+      "id": "piso-pelvico",
+      "pilar": "fisioterapia",
+      "titulo": "Piso pélvico",
+      "bajada": "Para mujeres y hombres. Escaparse la orina o sentir un bulto no es «cosa de la edad»: no tienes por qué acostumbrarte al protector diario.",
+      "tratamientos": [
+        {
+          "id": "piso-pelvico",
+          "nombre": "Piso pélvico",
+          "corto": "Escapes de orina, sensación de bulto, pesadez o dolor en las relaciones.",
+          "texto": "El piso pélvico es el conjunto de músculos que sostiene la vejiga, el útero y el intestino. Se debilita con partos difíciles, la menopausia, el sobrepeso o la edad. Primero la doctora evalúa la causa y recién elige el equipo que corresponde a tu caso.",
+          "puntos": [
+            "Silla electromagnética HIFEM: te sientas vestida, no duele y equivale a miles de ejercicios de Kegel en una sesión",
+            "Corrientes EMS, HIFU intravaginal o láser, según lo que indique la doctora",
+            "Sesiones de 15 a 20 minutos",
+            "Ideal después del parto y en la menopausia"
+          ],
+          "precio": "Bs 250",
+          "nota": "Por sesión. Tu primera visita incluye la evaluación y una primera sesión.",
+          "sedes": "Top Center y Clínica INCOR",
+          "promocion": true,
+          "orden": 1
+        },
+        {
+          "id": "laser-vaginal",
+          "nombre": "Láser vaginal",
+          "corto": "Para la sequedad íntima y el dolor en las relaciones.",
+          "texto": "Estimula el colágeno y la elastina de la zona íntima para devolverle hidratación y firmeza. La doctora evalúa primero si es el tratamiento indicado para ti.",
+          "puntos": [
+            "Sesiones de 15 a 20 minutos",
+            "En general, una vez al mes",
+            "Atención con total confianza y privacidad"
+          ],
+          "precio": null,
+          "nota": "La doctora te indica el plan y su costo en la valoración.",
+          "sedes": null,
+          "promocion": false,
+          "orden": 2
+        },
+        {
+          "id": "post-prostata",
+          "nombre": "Después de una cirugía de próstata",
+          "corto": "Recupera el control de la orina y alivia el dolor después de la operación.",
+          "texto": "La silla electromagnética tiene un modo especial para el dolor después de una cirugía de próstata y fortalece el piso pélvico para controlar los escapes de orina.",
+          "puntos": [
+            "No es invasivo: te sientas vestido",
+            "Sesiones cortas y sin dolor",
+            "Seguimiento con la doctora"
+          ],
+          "precio": "Bs 250",
+          "nota": "Por sesión de piso pélvico.",
+          "sedes": "Top Center y Clínica INCOR",
+          "promocion": false,
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "rehabilitacion",
+      "pilar": "fisioterapia",
+      "titulo": "Dolor y rehabilitación",
+      "bajada": "Rodilla, espalda, hombro, hernias, lesiones deportivas y recuperación después de una operación. Muchos pacientes llegan derivados por traumatólogos y cirujanos.",
+      "tratamientos": [
+        {
+          "id": "ozonoterapia",
+          "nombre": "Ozonoterapia",
+          "corto": "Ozono médico para reducir la inflamación y el dolor en articulaciones, tendones y hernias de disco.",
+          "texto": "Se usa para hernia de disco, artrosis de rodilla y dolor crónico de hombro. Hay pacientes que dejaron los analgésicos y evitaron una operación; si es tu caso, lo ve la doctora en la valoración.",
+          "puntos": [
+            "Aplicaciones de 10 a 15 minutos",
+            "Hernia de disco, artrosis de rodilla, dolor de hombro",
+            "Menos inflamación y dolor"
+          ],
+          "precio": "Bs 500",
+          "nota": "Precio de referencia; la doctora define cuántas aplicaciones necesitas.",
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 4
+        },
+        {
+          "id": "rehabilitacion-postoperatoria",
+          "nombre": "Rehabilitación después de fracturas u operaciones",
+          "corto": "Recupera tu movimiento y tu fuerza después de una fractura o una cirugía.",
+          "texto": "Un plan de rehabilitación paso a paso, coordinado con lo que indicó tu traumatólogo o cirujano. Trae tu informe o tus radiografías a la valoración.",
+          "puntos": [
+            "Para hombro, codo, mano, rodilla, cadera y columna",
+            "Terapia manual, ejercicio y equipos",
+            "Seguimiento en cada sesión"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 5
+        },
+        {
+          "id": "lesiones-deportivas",
+          "nombre": "Lesiones deportivas",
+          "corto": "Periostitis, tendinitis, esguinces y sobrecargas: vuelve a entrenar al cien.",
+          "texto": "Atendemos a deportistas y equipos. El objetivo es que vuelvas a tu ritmo de entrenamiento lo antes posible y sin recaídas.",
+          "puntos": [
+            "Periostitis y dolor de rodilla",
+            "Tendinitis y contracturas",
+            "Vendaje y ejercicios para volver a competir"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 6
+        },
+        {
+          "id": "terapia-manual",
+          "nombre": "Terapia manual",
+          "corto": "Masoterapia, movilizaciones articulares y liberación miofascial para disminuir la tensión.",
+          "texto": "Técnicas con las manos para aliviar el dolor, soltar contracturas y devolver movilidad a las articulaciones.",
+          "puntos": [
+            "Contracturas de cuello y espalda",
+            "Rigidez articular",
+            "Dolor por mala postura"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 7
+        },
+        {
+          "id": "ejercicio-terapeutico",
+          "nombre": "Ejercicio terapéutico",
+          "corto": "Programas personalizados de fortalecimiento, flexibilidad y estabilidad (por ejemplo, pilates clínico).",
+          "texto": "Ejercicios guiados y adaptados a tu cuerpo para que la mejoría se mantenga en el tiempo.",
+          "puntos": [
+            "Pilates clínico",
+            "Fortalecimiento y estabilidad",
+            "Prevención de recaídas"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 8
+        },
+        {
+          "id": "electroterapia",
+          "nombre": "Electroterapia",
+          "corto": "Corrientes terapéuticas (TENS, EMS) para calmar el dolor y estimular el músculo.",
+          "texto": "Corrientes suaves que alivian el dolor profundo y ayudan a recuperar la fuerza muscular.",
+          "puntos": [
+            "TENS para el dolor",
+            "EMS para estimular el músculo",
+            "Sesiones cómodas"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 9
+        },
+        {
+          "id": "puncion-seca",
+          "nombre": "Punción seca",
+          "corto": "Para los puntos gatillo que causan dolor muscular crónico.",
+          "texto": "Técnica que trata los nudos musculares (puntos gatillo) que causan dolor que no se va con nada.",
+          "puntos": [
+            "Dolor muscular crónico",
+            "Contracturas que vuelven",
+            "Puntos gatillo"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 10
+        },
+        {
+          "id": "magnetoterapia",
+          "nombre": "Magnetoterapia",
+          "corto": "Campos magnéticos que aceleran la regeneración de los tejidos y reducen la inflamación.",
+          "texto": "Ayuda a la recuperación de fracturas, inflamaciones y dolores articulares.",
+          "puntos": [
+            "Fracturas y huesos",
+            "Inflamación articular",
+            "No es invasiva"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 11
+        },
+        {
+          "id": "kinesiotaping",
+          "nombre": "Kinesiotaping",
+          "corto": "Vendas elásticas que dan soporte a la articulación y mejoran la función del músculo.",
+          "texto": "El vendaje que usan los deportistas: sostiene sin inmovilizar y ayuda a desinflamar.",
+          "puntos": [
+            "Soporte articular",
+            "Ayuda a desinflamar",
+            "Ideal para deportistas"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 12
+        },
+        {
+          "id": "rpg-postural",
+          "nombre": "RPG postural",
+          "corto": "Reequilibrio de las cadenas musculares para corregir la postura desde la raíz.",
+          "texto": "Para dolores que vienen de la postura: espalda, cuello y hombros cargados.",
+          "puntos": [
+            "Corrige la postura",
+            "Dolor de espalda y cuello",
+            "Trabaja la causa del dolor"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 13
+        },
+        {
+          "id": "fisioterapia-respiratoria",
+          "nombre": "Fisioterapia respiratoria",
+          "corto": "Técnicas para mejorar la ventilación, limpiar las vías aéreas y la oxigenación.",
+          "texto": "Ejercicios y técnicas para respirar mejor, también en la recuperación después de una enfermedad respiratoria.",
+          "puntos": [
+            "Mejor oxigenación",
+            "Limpieza de vías aéreas",
+            "Recuperación respiratoria"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 14
+        },
+        {
+          "id": "domicilio",
+          "nombre": "Fisioterapia a domicilio",
+          "corto": "Si no puedes moverte, la fisioterapia va a tu casa.",
+          "texto": "Para pacientes que están en recuperación, con poca movilidad o adultos mayores. Coordina el día y la zona por WhatsApp.",
+          "puntos": [
+            "Recuperación en casa",
+            "Adultos mayores",
+            "Coordinación por WhatsApp"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "En tu domicilio, en Santa Cruz",
+          "promocion": false,
+          "orden": 15
+        }
+      ]
+    },
+    {
+      "id": "facial",
+      "pilar": "faciales",
+      "titulo": "Estética facial",
+      "bajada": "Resaltar tus rasgos sin cambiar tu rostro ni dejarlo «abultado». La doctora evalúa tu cara y diseña un plan a tu medida.",
+      "tratamientos": [
+        {
+          "id": "botox",
+          "nombre": "Aplicación de bótox",
+          "corto": "Suaviza las arrugas de expresión en la frente, el entrecejo y las patas de gallo.",
+          "texto": "La doctora evalúa tu rostro para ver cuánto necesitas y que el resultado se vea natural. Desconfía de los bótox demasiado baratos: importa quién lo aplica y con qué producto.",
+          "puntos": [
+            "Frente, entrecejo y patas de gallo",
+            "El efecto suele durar de 4 a 6 meses",
+            "Resultado natural"
+          ],
+          "precio": "Bs 2.100",
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 16
+        },
+        {
+          "id": "acido-hialuronico",
+          "nombre": "Ácido hialurónico y relleno de labios",
+          "corto": "Hidrata, define y da volumen a tus labios y a los surcos de forma natural.",
+          "texto": "Repone el volumen que se pierde con los años, en labios, surcos o pómulos, buscando siempre un resultado armónico.",
+          "puntos": [
+            "Labios con volumen y definición",
+            "Surcos nasogenianos",
+            "Hidratación profunda"
+          ],
+          "precio": "Bs 3.500",
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 17
+        },
+        {
+          "id": "armonizacion",
+          "nombre": "Armonización facial",
+          "corto": "Un plan para resaltar tus rasgos: pómulos, mandíbula, ojeras, surcos y flacidez.",
+          "texto": "No tiene un precio fijo porque cada rostro es distinto. Según lo que necesites se usa ácido hialurónico, bioestimuladores o anclajes, sin cambiar tus facciones.",
+          "puntos": [
+            "Evaluación facial completa",
+            "Plan personalizado",
+            "Sin cambiar tu esencia"
+          ],
+          "precio": null,
+          "nota": "Se cotiza después de evaluar tu rostro.",
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 18
+        },
+        {
+          "id": "hilos-tensores",
+          "nombre": "Hilos tensores",
+          "corto": "Efecto lifting sin cirugía: redefine el óvalo facial y estimula el colágeno.",
+          "texto": "Pequeños anclajes que levantan y reafirman el rostro y siguen estimulando colágeno con el tiempo.",
+          "puntos": [
+            "Efecto lifting sin cirugía",
+            "Óvalo facial definido",
+            "Estimula colágeno"
+          ],
+          "precio": "Bs 1.200",
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 19
+        },
+        {
+          "id": "bioestimuladores",
+          "nombre": "Bioestimuladores de colágeno",
+          "corto": "Reafirman y mejoran la flacidez facial para que te veas radiante.",
+          "texto": "Cuando el bótox o las cremas ya no dan resultado, los bioestimuladores ayudan a tu piel a producir su propio colágeno.",
+          "puntos": [
+            "Flacidez facial",
+            "Mejor calidad de piel",
+            "Resultados progresivos"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 20
+        },
+        {
+          "id": "rejuvenecimiento",
+          "nombre": "Rejuvenecimiento facial",
+          "corto": "Un tratamiento completo para devolverle frescura y firmeza a tu rostro.",
+          "texto": "La doctora combina las técnicas que tu piel necesita. En la valoración te explica qué incluye en tu caso.",
+          "puntos": [
+            "Plan completo",
+            "Firmeza y luminosidad",
+            "Diseñado para ti"
+          ],
+          "precio": "Bs 7.000",
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 21
+        },
+        {
+          "id": "relleno-ojeras",
+          "nombre": "Relleno de ojeras",
+          "corto": "Disimula las ojeras hundidas con ácido hialurónico.",
+          "texto": "Para las ojeras con hundimiento. La doctora confirma en la valoración si tu tipo de ojera se trata con relleno.",
+          "puntos": [
+            "Mirada descansada",
+            "Resultado natural",
+            "Evaluación previa"
+          ],
+          "precio": "Bs 3.500",
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 22
+        },
+        {
+          "id": "ojeras",
+          "nombre": "Tratamiento de ojeras",
+          "corto": "No todas las ojeras se tratan igual: hay varias opciones según tu tipo.",
+          "texto": "Dermapen, retinol, hidratación, biobooster, bioestimuladores o híbridos. Algunas bolsas solo se corrigen con cirugía: la doctora lo evalúa.",
+          "puntos": [
+            "Para ojeras oscuras o hundidas",
+            "Mejora el color y la calidad de la piel",
+            "Plan según tu tipo de ojera"
+          ],
+          "precio": null,
+          "nota": "La doctora te confirma el precio según tu tipo de ojera.",
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 23
+        },
+        {
+          "id": "limpieza-profunda",
+          "nombre": "Limpieza facial profunda",
+          "corto": "Extracción de impurezas, vapor de ozono, alta frecuencia, punta de diamante y mascarilla LED.",
+          "texto": "Lavarse la cara en casa no es suficiente: una limpieza profesional elimina impurezas y deja tu piel lista para cualquier tratamiento.",
+          "puntos": [
+            "Extracción de impurezas",
+            "Vapor de ozono y alta frecuencia",
+            "Mascarilla hidratante"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 24
+        },
+        {
+          "id": "peeling",
+          "nombre": "Peeling químico",
+          "corto": "Renovación celular profunda para manchas, marcas de acné y piel apagada.",
+          "texto": "Renueva las capas superficiales de la piel para una textura más pareja y luminosa.",
+          "puntos": [
+            "Manchas",
+            "Marcas de acné",
+            "Más luminosidad"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 25
+        },
+        {
+          "id": "acne",
+          "nombre": "Tratamiento del acné",
+          "corto": "Un abordaje profesional y seguro con resultados visibles.",
+          "texto": "La doctora evalúa tu tipo de piel y el origen del acné para indicarte el tratamiento adecuado.",
+          "puntos": [
+            "Evaluación de tu piel",
+            "Menos brotes",
+            "Prevención de marcas"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 26
+        },
+        {
+          "id": "manchas",
+          "nombre": "Tratamiento de manchas",
+          "corto": "Soluciones seguras para una piel sana y de tono uniforme.",
+          "texto": "Manchas por sol, embarazo o la edad: se elige la técnica según su tipo y profundidad.",
+          "puntos": [
+            "Tono uniforme",
+            "Técnicas seguras",
+            "Cuidados para que no vuelvan"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 27
+        },
+        {
+          "id": "rosacea",
+          "nombre": "Tratamiento de rosácea",
+          "corto": "Un plan personalizado para calmar el enrojecimiento y devolverte la confianza.",
+          "texto": "La rosácea necesita un manejo cuidadoso y constante; la doctora te acompaña en cada etapa.",
+          "puntos": [
+            "Menos enrojecimiento",
+            "Piel más calmada",
+            "Seguimiento"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 28
+        },
+        {
+          "id": "verrugas",
+          "nombre": "Eliminación de verrugas",
+          "corto": "Se eliminan en el consultorio, de forma profesional y segura.",
+          "texto": "Un procedimiento rápido, con los cuidados necesarios para que la piel cicatrice bien.",
+          "puntos": [
+            "Rápido",
+            "Seguro",
+            "Cuidados posteriores"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 29
+        }
+      ]
+    },
+    {
+      "id": "peso",
+      "pilar": "corporales",
+      "titulo": "Control de peso",
+      "bajada": "Un tratamiento médico, con evaluación previa y acompañamiento profesional.",
+      "tratamientos": [
+        {
+          "id": "tirse",
+          "nombre": "Tirse (tirzepatida)",
+          "corto": "Tratamiento médico para el control del peso, con seguimiento de la doctora.",
+          "texto": "Primero una evaluación para saber si eres apta. Si lo eres, la doctora aplica el tratamiento, te da orientación alimentaria y hace tu seguimiento, porque la tirzepatida es un medicamento que necesita acompañamiento profesional.",
+          "puntos": [
+            "Evaluación médica",
+            "Aplicación en el consultorio",
+            "Orientación alimentaria",
+            "Seguimiento con la doctora"
+          ],
+          "precio": "Bs 350",
+          "nota": "Promoción vigente. Para reservar en Top Center se paga por adelantado con QR.",
+          "sedes": "Solo en el consultorio Top Center",
+          "promocion": true,
+          "orden": 30
+        }
+      ]
+    },
+    {
+      "id": "corporal",
+      "pilar": "corporales",
+      "titulo": "Estética corporal",
+      "bajada": "Moldea tu figura, reafirma tu piel y recupera tu cuerpo, también después de una operación.",
+      "tratamientos": [
+        {
+          "id": "grasa-localizada",
+          "nombre": "Reducción de grasa localizada",
+          "corto": "Para esos rollitos que no se van con dieta ni ejercicio.",
+          "texto": "Trabaja zonas específicas como abdomen, papada, brazos o flancos. La doctora te dice cuántas sesiones necesitas.",
+          "puntos": [
+            "Abdomen, flancos, brazos y papada",
+            "Por zonas",
+            "Plan según tu cuerpo"
+          ],
+          "precio": "Bs 600",
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 31
+        },
+        {
+          "id": "pack-reductor",
+          "nombre": "Pack reductor",
+          "corto": "Mesoterapia y masajes para definir la silueta y reducir centímetros.",
+          "texto": "Combina técnicas para reducir medidas y mejorar el contorno de tu cuerpo.",
+          "puntos": [
+            "Mesoterapia",
+            "Masajes reductores",
+            "Menos centímetros"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 32
+        },
+        {
+          "id": "radiofrecuencia",
+          "nombre": "Radiofrecuencia corporal",
+          "corto": "Calor profundo que estimula el colágeno: ideal contra la flacidez.",
+          "texto": "Reafirma la piel del abdomen, brazos y piernas, sin dolor y sin tiempo de recuperación.",
+          "puntos": [
+            "Piel más firme",
+            "Sin dolor",
+            "Vuelves a tu rutina enseguida"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 33
+        },
+        {
+          "id": "gluteos",
+          "nombre": "Levantamiento de glúteos",
+          "corto": "Un protocolo según tu cuerpo y tu piel para reafirmar y levantar.",
+          "texto": "Se diseña según las características de tu cuerpo para mejorar la firmeza y el contorno.",
+          "puntos": [
+            "Más firmeza",
+            "Mejor contorno",
+            "Protocolo a tu medida"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 34
+        },
+        {
+          "id": "drenaje",
+          "nombre": "Drenaje linfático",
+          "corto": "Masaje suave que elimina la retención de líquidos. Ideal después de una operación.",
+          "texto": "Ayuda a desinflamar y acelera la recuperación después de una cirugía estética o cuando hay retención de líquidos.",
+          "puntos": [
+            "Después de una cirugía",
+            "Menos hinchazón",
+            "Sensación de ligereza"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 35
+        },
+        {
+          "id": "queloides",
+          "nombre": "Heridas, cicatrices y queloides",
+          "corto": "Soluciones seguras para mejorar la apariencia de tu piel.",
+          "texto": "Tratamiento de heridas, cicatrices y queloides para que la piel recupere un aspecto más natural.",
+          "puntos": [
+            "Cicatrices",
+            "Queloides",
+            "Cuidado de heridas"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 36
+        },
+        {
+          "id": "masaje-relajante",
+          "nombre": "Masaje relajante",
+          "corto": "60 minutos con aceites esenciales para soltar el estrés y las contracturas.",
+          "texto": "Un momento para ti: alivia tensiones, mejora la circulación y te deja como nueva.",
+          "puntos": [
+            "60 minutos",
+            "Aceites esenciales",
+            "Alivia contracturas y estrés"
+          ],
+          "precio": null,
+          "nota": null,
+          "sedes": "Consultorio Top Center",
+          "promocion": false,
+          "orden": 37
+        }
+      ]
+    }
+  ],
+  "portada": [
+    {
+      "tratamiento": "tirse",
+      "etiqueta": "Control de peso",
+      "titulo": "Tirse (tirzepatida)",
+      "subtitulo": "promoción",
+      "incluye": [
+        "Evaluación médica",
+        "Aplicación",
+        "Orientación alimentaria",
+        "Seguimiento con la doctora"
+      ],
+      "nota": "Solo en el consultorio Top Center. Primero la doctora te evalúa para ver si el tratamiento es para ti."
+    },
+    {
+      "tratamiento": "piso-pelvico",
+      "etiqueta": "Piso pélvico",
+      "titulo": "Evaluación + primera sesión",
+      "incluye": [
+        "Valoración de tu caso con la doctora",
+        "Primera sesión del tratamiento que te indique",
+        "Sesiones siguientes: Bs 250 cada una"
+      ],
+      "nota": "Para escapes de orina, sensación de bulto, dolor en las relaciones y cambios después del parto o la menopausia."
+    }
+  ],
+  "pilares": {
+    "fisioterapia": {
+      "archivo": "fisioterapia.html",
+      "titulo": "Fisioterapia y piso pélvico",
+      "menu": "Fisioterapia",
+      "foto": "doctora-sonrie",
+      "h1": "Recupera tu <span class=\"script\">movimiento</span>",
+      "bajada": "Piso pélvico, dolor y rehabilitación con tecnología: silla electromagnética HIFEM, HIFU, láser, ozonoterapia y terapia manual. Elige el tratamiento que te interesa y mira su precio.",
+      "descripcion": "Fisioterapia, rehabilitación y piso pélvico en Santa Cruz con la Dra. Giovanna Daza: silla electromagnética HIFEM, ozonoterapia, terapia manual y más."
+    },
+    "faciales": {
+      "archivo": "faciales.html",
+      "titulo": "Estética facial",
+      "menu": "Faciales",
+      "foto": "doctora-estetica",
+      "h1": "Tu rostro, <span class=\"script\">radiante</span>",
+      "bajada": "Bótox, ácido hialurónico, hilos tensores, armonización, ojeras y cuidado de la piel. Elige el tratamiento que te interesa y mira su precio.",
+      "descripcion": "Bótox, ácido hialurónico, hilos tensores, armonización facial y ojeras con la Dra. Giovanna Daza en Santa Cruz."
+    },
+    "corporales": {
+      "archivo": "corporales.html",
+      "titulo": "Estética corporal y control de peso",
+      "menu": "Corporales",
+      "foto": "doctora-consultorio",
+      "h1": "Siéntete bien en tu <span class=\"script\">cuerpo</span>",
+      "bajada": "Control de peso con Tirse, reducción de grasa localizada, radiofrecuencia, drenaje linfático y más. Elige el tratamiento que te interesa y mira su precio.",
+      "descripcion": "Control de peso con Tirse, reducción de grasa localizada, radiofrecuencia y drenaje linfático en Santa Cruz."
+    }
+  }
+}

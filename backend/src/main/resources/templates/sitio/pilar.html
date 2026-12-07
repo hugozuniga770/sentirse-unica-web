@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--/* Página de un pilar: fisioterapia.html, faciales.html o corporales.html. */-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{sitio/base :: cabeza}"></head>
+<body>
+<th:block th:replace="~{sitio/base :: iconos}"/>
+<th:block th:replace="~{sitio/base :: menu}"/>
+<main>
+
+<section class="cabecera"><div class="contenedor">
+  <div class="aparece visible">
+    <div class="migas"><a href="index.html">Inicio</a> › [[${pilar.titulo}]]</div>
+    <span class="antetitulo" th:text="${pilar.titulo}">Pilar</span>
+    <h1 style="margin-top:12px" th:utext="${pilar.h1}">Título</h1>
+    <p th:text="${pilar.bajada}">Bajada</p>
+    <div class="acciones"><button class="boton boton-principal" type="button" data-abrir-reserva>Ver mi reserva</button>
+      <a class="boton boton-wa" th:href="${enlaces.wa('Hola, quiero información sobre ' + pilar.titulo.toLowerCase())}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Preguntar por WhatsApp</a></div>
+  </div>
+  <div class="aparece visible"><picture th:replace="~{sitio/base :: foto(${pilar.foto}, 'La Dra. Giovanna Daza', false)}"></picture></div>
+</div></section>
+<section class="seccion"><div class="contenedor">
+  <div th:if="${grupos.size() > 1}" class="filtros aparece"><a th:each="g : ${grupos}" class="filtro" th:href="|#${g.id}|" th:text="${g.titulo}">Grupo</a></div>
+  <th:block th:each="g : ${grupos}"><div th:replace="~{sitio/base :: grupo(${g}, false)}"></div></th:block>
+  <p class="centro aparece" style="margin-top:46px;color:var(--cafe-2)">Precios en bolivianos. Todos los tratamientos llevan una valoración previa de la doctora, que define cuántas sesiones, zonas o producto necesitas.</p>
+  <div class="centro aparece" style="margin-top:18px"><a class="boton boton-borde" th:href="${otro.archivo}">[[${otro.texto}]] →</a> <a class="boton boton-borde" href="tratamientos.html">Todos los tratamientos</a></div>
+</div></section>
+<section th:replace="~{sitio/base :: llamado}"></section>
+</main>
+<th:block th:replace="~{sitio/base :: pie}"/>
+</body>
+</html>

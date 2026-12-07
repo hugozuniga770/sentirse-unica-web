@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{panel/marco :: cabeza(${t.nombre})}"></head>
+<body>
+<header th:replace="~{panel/marco :: barra('catalogo')}"></header>
+<main class="contenido estrecho">
+  <p class="migas"><a th:href="@{/panel}">Catálogo</a> › <span th:text="${t.grupo.titulo}">Grupo</span></p>
+  <h1 th:text="${t.nombre}">Tratamiento</h1>
+
+  <div class="dos-columnas">
+    <form class="tarjeta formulario" th:action="@{/panel/tratamientos/{id}(id=${t.id})}" th:object="${edicion}" method="post">
+      <div th:if="${#fields.hasErrors('*')}" class="error" role="alert">
+        <p th:each="e : ${#fields.allErrors()}" th:text="${e}">Error</p>
+      </div>
+      <label>Nombre<input th:field="*{nombre}" maxlength="120" required></label>
+      <div class="fila">
+        <label>Precio<input th:field="*{precio}" placeholder="Bs 350 (vacío = según valoración)"></label>
+        <label>Sedes<input th:field="*{sedes}" maxlength="200"></label>
+      </div>
+      <label>Nota del precio<input th:field="*{nota}" maxlength="600" placeholder="Por sesión. Tu primera visita incluye…"></label>
+      <label>Frase corta (en la tarjeta)<textarea th:field="*{corto}" rows="2" maxlength="600"></textarea></label>
+      <label>Descripción (en el detalle)<textarea th:field="*{texto}" rows="5" maxlength="4000"></textarea></label>
+      <label>Puntos clave <small>(uno por línea)</small><textarea th:field="*{puntos}" rows="5"></textarea></label>
+      <div class="interruptores">
+        <label class="check"><input type="checkbox" th:field="*{promocion}"> Promoción (va primero, cinta «Promo»)</label>
+        <label class="check"><input type="checkbox" th:field="*{destacado}"> Destacado a mano</label>
+        <label class="check"><input type="checkbox" th:field="*{visible}"> Visible en la web</label>
+      </div>
+      <div class="botones"><button class="boton" type="submit">Guardar cambios</button><a class="enlace" th:href="@{/panel}">Cancelar</a></div>
+    </form>
+
+    <aside class="tarjeta vista-previa" th:if="${vista != null}">
+      <h2>Así se ve hoy</h2>
+      <div class="mini-tarjeta">
+        <span th:if="${vista.cinta != null}" class="cinta" th:classappend="${vista.cinta == 'Destacado'} ? 'oro'" th:text="${vista.cinta}">Promo</span>
+        <small th:text="${vista.grupo}">Grupo</small>
+        <h3 th:text="${vista.nombre}">Nombre</h3>
+        <p th:text="${vista.corto}">Corto</p>
+        <strong th:text="${vista.tienePrecio()} ? ${vista.precio} : 'Según valoración'">Bs 250</strong>
+      </div>
+      <p class="pista">Mensaje del botón «Lo quiero»:</p>
+      <p class="mensaje-wa" th:text="${vista.mensajeLoQuiero()}">Hola…</p>
+    </aside>
+    <aside class="tarjeta vista-previa" th:if="${vista == null}"><h2>Oculto</h2><p>Este tratamiento no aparece en la web.</p></aside>
+  </div>
+</main>
+</body>
+</html>

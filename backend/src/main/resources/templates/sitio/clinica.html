@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--/* La clínica: la doctora, cómo funciona, sedes, consultas, casos y preguntas frecuentes. */-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{sitio/base :: cabeza}"></head>
+<body>
+<th:block th:replace="~{sitio/base :: iconos}"/>
+<th:block th:replace="~{sitio/base :: menu}"/>
+<main>
+
+<section class="cabecera"><div class="contenedor">
+  <div class="aparece visible">
+    <div class="migas"><a href="index.html">Inicio</a> › La clínica</div>
+    <span class="antetitulo">La clínica</span>
+    <h1 style="margin-top:12px">Más que un consultorio, un <span class="script">espacio seguro</span></h1>
+    <p>Creemos que la medicina estética no se trata de transformar quién eres, sino de cuidar tu salud y tu piel para que te sientas segura y radiante.</p>
+  </div>
+  <div class="aparece visible"><picture th:replace="~{sitio/base :: foto('doctora-sonrie', 'La Dra. Giovanna Daza sonriente', false)}"></picture></div>
+</div></section>
+
+<section class="seccion"><div class="contenedor">
+  <div class="doctora">
+    <div class="aparece"><picture th:replace="~{sitio/base :: foto('doctora-retrato', 'Retrato de la Dra. Giovanna Daza', true)}"></picture></div>
+    <div class="aparece">
+      <span class="antetitulo">Dra. Giovanna Daza</span>
+      <h2 style="margin-top:12px">Fisioterapia y medicina estética</h2>
+      <p class="cita">«Mi objetivo es que cada paciente salga del consultorio no solo viéndose mejor, sino sintiéndose increíble consigo misma.»</p>
+      <p>Con más de 15 años de experiencia clínica, la Dra. Giovanna Daza se destaca por su enfoque ético y personalizado, en constante actualización sobre las últimas tecnologías y especializada en fisioterapia y rehabilitación temprana.</p>
+      <div class="valores"><div class="valor"><strong>Seguridad médica</strong><span>Protocolos estrictos de bioseguridad.</span></div>
+        <div class="valor"><strong>Tecnología avanzada</strong><span>Equipos para resultados efectivos.</span></div>
+        <div class="valor"><strong>Trato humano</strong><span>Acompañamiento antes, durante y después.</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="seccion fondo-durazno"><div class="contenedor">
+  <div class="encabezado aparece"><span class="antetitulo doble">Así funciona</span><h2>De tu primer mensaje a sentirte mejor</h2></div>
+  <div class="pasos">
+    <div class="paso aparece"><h4>Elige o escríbenos</h4><p>Toca «Lo quiero» en un tratamiento, arma tu reserva o escríbenos con tus palabras.</p></div>
+    <div class="paso aparece"><h4>La doctora te llama</h4><p>Coordina contigo el día, la hora y la sede que te queda mejor.</p></div>
+    <div class="paso aparece"><h4>Valoración</h4><p>Busca la causa de tu molestia y te explica qué resultado puedes esperar en tu caso.</p></div>
+    <div class="paso aparece"><h4>Tu plan</h4><p>Un tratamiento hecho para ti, con seguimiento en cada sesión.</p></div>
+  </div>
+</div></section>
+
+<section class="seccion" id="sedes"><div class="contenedor">
+  <div class="encabezado aparece"><span class="antetitulo doble">Dónde atendemos</span><h2>Nuestras sedes</h2><p>Siempre con cita: la doctora te confirma el día y la hora.</p></div>
+  <div class="sedes">
+    <article class="sede aparece"><h3>Consultorio Top Center</h3>
+      <div class="dato"><svg class="icono"><use href="#i-pin"/></svg>Av. Beni #142, entre 1er y 2do anillo. Edificio Top Center, piso 13, oficina B</div>
+      <div class="dato"><svg class="icono"><use href="#i-reloj"/></svg>Lunes, miércoles, viernes y sábado de 18:30 a 22:00</div>
+      <div class="etiquetas"><span>Piso pélvico</span><span>Fisioterapia</span><span>Estética</span><span>Tirse</span></div>
+      <a class="boton boton-borde boton-chico" href="https://maps.app.goo.gl/F8XwXMzSdWx75d3q7" target="_blank" rel="noopener">Cómo llegar</a></article>
+    <article class="sede oro aparece"><h3>Clínica INCOR</h3>
+      <div class="dato"><svg class="icono"><use href="#i-reloj"/></svg>Lunes, miércoles y viernes de 10:00 a 12:00</div>
+      <div class="dato"><svg class="icono"><use href="#i-pin"/></svg>Consulta Bs 250 (no se cobra si realizas el tratamiento)</div>
+      <div class="etiquetas"><span>Piso pélvico</span><span>Consultas</span></div>
+      <a class="boton boton-borde boton-chico" href="https://maps.app.goo.gl/4UD5dZ7rjZDpFFFZ8" target="_blank" rel="noopener">Cómo llegar</a></article>
+    <article class="sede cafe aparece"><h3>CIES Regional</h3>
+      <div class="dato"><svg class="icono"><use href="#i-reloj"/></svg>De 08:00 a 10:00</div>
+      <div class="dato"><svg class="icono"><use href="#i-pin"/></svg>Consulta Bs 180, incluye una muestra médica</div>
+      <div class="etiquetas"><span>Consultas</span></div>
+      <a class="boton boton-borde boton-chico" href="https://maps.app.goo.gl/ho6TheHHByWx1rhr6" target="_blank" rel="noopener">Cómo llegar</a></article>
+  </div>
+  <div class="consultas">
+    <div class="consulta aparece"><span>Consulta en Top Center</span><strong>Bs 250</strong><span>No se cobra si realizas el tratamiento.</span></div>
+    <div class="consulta aparece"><span>Consulta en Clínica INCOR</span><strong>Bs 250</strong><span>No se cobra si realizas el tratamiento.</span></div>
+    <div class="consulta aparece"><span>Consulta en CIES Regional</span><strong>Bs 180</strong><span>Incluye una muestra médica.</span></div>
+  </div>
+</div></section>
+
+<section class="seccion"><div class="contenedor">
+  <div class="encabezado aparece"><span class="antetitulo doble">Casos que la doctora comparte</span><h2>Pacientes que volvieron a hacer su vida</h2>
+    <p>Historias reales que la doctora cuenta en sus videos. Cada caso es distinto: en tu valoración te dice qué puedes esperar tú.</p></div>
+  <div class="casos">
+    <article class="caso aparece"><span class="tema">Fisioterapia</span><h4>Dolor de 10 de 10</h4><p>Un paciente derivado por su traumatóloga, con un dolor que no lo dejaba dormir y llegaba hasta la yema de los dedos, recuperó sus actividades con el tratamiento.</p><a href="https://www.tiktok.com/@sentirseunica/video/7713733179181485333" target="_blank" rel="noopener">Ver el video →</a></article>
+    <article class="caso aparece"><span class="tema">Deportistas</span><h4>Volver a entrenar</h4><p>Atletas del equipo Rodcaz llegaron con periostitis y dolor de rodilla que no los dejaban entrenar al cien. Hoy entrenan con normalidad.</p><a href="https://www.tiktok.com/@sentirseunica/video/7699181855223991572" target="_blank" rel="noopener">Ver el video →</a></article>
+    <article class="caso aparece"><span class="tema">Rehabilitación</span><h4>Desde Montero</h4><p>Una paciente con fractura de radio, recomendada por el cirujano que la operó, viaja desde Montero y ya recuperó el movimiento de sus dedos y su mano.</p><a href="https://www.tiktok.com/@sentirseunica/video/7703978125180554516" target="_blank" rel="noopener">Ver el video →</a></article>
+  </div>
+</div></section>
+
+<section class="seccion fondo-durazno" id="preguntas"><div class="contenedor">
+  <div class="encabezado aparece"><span class="antetitulo doble">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2></div>
+  <div class="preguntas aparece">
+    <details><summary>¿Cuánto cuesta la consulta?</summary><p>Depende de la sede: en Top Center y en Clínica INCOR, Bs 250, que no se cobran si realizas el tratamiento; en CIES, Bs 180, que incluye una muestra médica.</p></details>
+    <details><summary>¿Cómo funciona «Mi reserva»?</summary><p>Toca el <strong>+</strong> en los tratamientos que te interesan, abre «Mi reserva», completa tu nombre y tu sede, y se abre WhatsApp con todo listo. La doctora te llama para confirmar el día y la hora.</p></details>
+    <details><summary>¿Cuántas sesiones voy a necesitar?</summary><p>Lo define la doctora en la valoración, porque cada caso es distinto. Ahí te explica el plan completo y su costo.</p></details>
+    <details><summary>¿Atienden a hombres?</summary><p>Sí. Por ejemplo, molestias del piso pélvico y escapes de orina después de una cirugía de próstata, además de fisioterapia y estética.</p></details>
+    <details><summary>¿Duele el tratamiento de piso pélvico?</summary><p>La silla electromagnética no duele: te sientas vestida y el equipo trabaja solo, graduado por la doctora. Cada sesión dura unos 15 a 20 minutos; la primera visita toma más por la valoración.</p></details>
+    <details><summary>Vivo fuera de Santa Cruz, ¿cómo hago?</summary><p>Escríbenos por WhatsApp: la doctora te llama y coordinan una fecha que te acomode para aprovechar bien tu viaje. Muchas pacientes vienen de Warnes, Montero y otras ciudades.</p></details>
+    <details><summary>¿Cómo reservo en Top Center?</summary><p>Los pacientes nuevos reservan pagando la consulta (Bs 250) por adelantado con QR; para la promoción de Tirse se pagan los Bs 350. La doctora revisa el pago y te confirma la hora.</p></details>
+  </div>
+</div></section>
+<section th:replace="~{sitio/base :: llamado}"></section>
+</main>
+<th:block th:replace="~{sitio/base :: pie}"/>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# Blueprint de Render para la API (la web la publica Netlify).
+# Render → New → Blueprint → este repositorio. Las variables con sync: false las escribe Hugo en Render.
+services:
+  - type: web
+    name: sentirse-unica-api
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/salud
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: DATABASE_URL        # cadena postgresql://… de Neon (puede ser la misma base del bot: usa el esquema «web»)
+        sync: false
+      - key: ADMIN_PASSWORD      # contraseña del panel; mínimo 10 caracteres
+        sync: false
+      - key: ADMIN_USER
+        value: doctora
+      - key: DB_SCHEMA
+        value: web
+      - key: COOKIE_SEGURA
+        value: "true"

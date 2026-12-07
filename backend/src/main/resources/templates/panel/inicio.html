@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{panel/marco :: cabeza('Catálogo')}"></head>
+<body>
+<header th:replace="~{panel/marco :: barra('catalogo')}"></header>
+<main class="contenido">
+  <p th:replace="~{panel/marco :: aviso}"></p>
+
+  <section class="cifras">
+    <div class="cifra"><strong th:text="${total}">37</strong><span>tratamientos</span></div>
+    <div class="cifra oro"><strong th:text="${promos}">2</strong><span>promociones activas</span></div>
+    <div class="cifra"><strong th:text="${ocultos}">0</strong><span>ocultos en la web</span></div>
+    <a class="cifra cafe" th:href="@{/panel/reservas}"><strong th:text="${reservasNuevas}">0</strong><span>reservas nuevas</span></a>
+  </section>
+
+  <section class="tarjeta" th:unless="${#lists.isEmpty(ultimas)}">
+    <h2>Últimas reservas de la web</h2>
+    <ul class="ultimas">
+      <li th:each="r : ${ultimas}"><strong th:text="${r.nombre}">Carla</strong>
+        <span th:text="${#temporals.format(r.creada.atZone(zona), 'dd/MM HH:mm')}">07/12 19:30</span>
+        <span class="chip" th:text="${r.sede}">Top Center</span>
+        <span class="detalle" th:text="${r.detalle}">Tirse</span></li>
+    </ul>
+  </section>
+
+  <section class="tarjeta" th:each="g : ${porGrupo}">
+    <h2 th:text="${g.key}">Grupo</h2>
+    <table class="tabla">
+      <thead><tr><th>Tratamiento</th><th>Precio</th><th>En la web</th><th class="acciones">Acciones</th></tr></thead>
+      <tbody>
+      <tr th:each="t : ${g.value}" th:id="${t.id}" th:classappend="${!t.visible} ? 'apagado'">
+        <td><a th:href="@{/panel/tratamientos/{id}(id=${t.id})}" th:text="${t.nombre}">Nombre</a>
+          <span th:if="${cintas[t.id] != null}" class="cinta" th:classappend="${cintas[t.id] == 'Destacado'} ? 'oro'" th:text="${cintas[t.id]}">Promo</span></td>
+        <td th:text="${t.precio != null} ? ${t.precio} : 'Según valoración'">Bs 250</td>
+        <td th:text="${t.visible} ? 'Visible' : 'Oculto'">Visible</td>
+        <td class="acciones">
+          <form th:action="@{/panel/tratamientos/{id}/alternar(id=${t.id})}" method="post">
+            <button name="que" value="promocion" type="submit" th:classappend="${t.promocion} ? 'on'" th:title="${t.promocion} ? 'Quitar de promociones' : 'Poner en promoción'">Promo</button>
+            <button name="que" value="destacado" type="submit" th:classappend="${t.destacado} ? 'on'" title="Destacar a mano (desde Bs 2.000 se destaca solo)">Destacar</button>
+            <button name="que" value="visible" type="submit" th:classappend="${t.visible} ? 'on'" th:title="${t.visible} ? 'Ocultar de la web' : 'Mostrar en la web'">Visible</button>
+          </form>
+          <a class="boton chico" th:href="@{/panel/tratamientos/{id}(id=${t.id})}">Editar</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="tarjeta exportar">
+    <h2>Llevar los cambios a la web y al bot</h2>
+    <p>La API muestra los cambios al instante y la web actualiza sus precios sola cuando la API está conectada. Para dejar el cambio fijo en el sitio estático:</p>
+    <ol>
+      <li>Descarga <a th:href="@{/panel/exportar/catalogo.json}">catalogo.json</a> y reemplaza <code>backend/src/main/resources/catalogo.json</code> en GitHub.</li>
+      <li>GitHub Actions regenera <code>web/</code> y Netlify publica.</li>
+      <li>Para el bot: copia <a th:href="@{/panel/exportar/catalogo-bot.txt}">catalogo-bot.txt</a> en «instrucciones extra» (o que el bot lo lea de <code>/api/catalogo-bot.txt</code>).</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!--/* Marco común del panel: cabeza y barra superior. */-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabeza(titulo)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title th:text="|${titulo} · Panel Sentirse Única|">Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/panel/panel.css}">
+</head>
+<body>
+<header th:fragment="barra(activo)" class="barra">
+  <a class="marca" th:href="@{/panel}"><span class="script">Sentirse Única</span><small>Panel</small></a>
+  <nav>
+    <a th:href="@{/panel}" th:classappend="${activo == 'catalogo'} ? 'activo'">Catálogo</a>
+    <a th:href="@{/panel/reservas}" th:classappend="${activo == 'reservas'} ? 'activo'">Reservas</a>
+    <a href="https://sentirse-unica.com" target="_blank" rel="noopener">Ver la web ↗</a>
+  </nav>
+  <form th:action="@{/panel/salir}" method="post"><button class="enlace" type="submit">Salir</button></form>
+</header>
+<p th:fragment="aviso" th:if="${aviso}" class="aviso" th:text="${aviso}" role="status">Guardado</p>
+</body>
+</html>
