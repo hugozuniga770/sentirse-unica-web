@@ -52,6 +52,28 @@ public class RenderizadorSitio {
             /blog.html   /clinica.html#preguntas 301
             """;
 
+    /** Cabeceras para Cloudflare Pages (formato de archivo {@code _headers}). */
+    public static final String CABECERAS = """
+            /*
+              X-Content-Type-Options: nosniff
+              Referrer-Policy: strict-origin-when-cross-origin
+              X-Frame-Options: SAMEORIGIN
+              Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+            /img/*
+              Cache-Control: public, max-age=2592000
+
+            /css/*
+              Cache-Control: public, max-age=86400
+
+            /js/*
+              Cache-Control: public, max-age=86400
+
+            /catalogo-bot.txt
+              Content-Type: text/plain; charset=utf-8
+              X-Robots-Tag: noindex
+            """;
+
     public record Enlace(String archivo, String nombre) {
         public String texto() {
             return nombre;

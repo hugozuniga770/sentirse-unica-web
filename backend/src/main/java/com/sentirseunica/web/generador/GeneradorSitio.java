@@ -45,6 +45,7 @@ public final class GeneradorSitio {
             Files.writeString(salida.resolve(p.getKey()), p.getValue(), StandardCharsets.UTF_8);
         }
         Files.writeString(salida.resolve("_redirects"), RenderizadorSitio.REDIRECCIONES, StandardCharsets.UTF_8);
+        Files.writeString(salida.resolve("_headers"), RenderizadorSitio.CABECERAS, StandardCharsets.UTF_8);
         Files.writeString(salida.resolve("catalogo-bot.txt"), TextoBot.generar(catalogo), StandardCharsets.UTF_8);
 
         System.out.printf("Sitio generado en %s: %d tratamientos, páginas %s%n",

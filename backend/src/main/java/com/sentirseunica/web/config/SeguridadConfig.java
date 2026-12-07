@@ -13,6 +13,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -27,6 +29,8 @@ import java.util.List;
  *   <li>{@code /api/**} es público (lo consume la web desde otro dominio) y no usa CSRF.</li>
  *   <li>{@code /panel/**} pide usuario y contraseña. Las credenciales salen de las variables de entorno
  *       {@code ADMIN_USER} y {@code ADMIN_PASSWORD}; nunca están en el repositorio.</li>
+ *   <li>Tras 5 intentos fallidos (por IP o por usuario) el panel no acepta otro intento por 15 minutos
+ *       ({@link IntentosDeEntrada}).</li>
  *   <li>CORS solo para sentirse-unica.com, www, el dominio de Netlify y localhost.</li>
  * </ul>
  */
@@ -36,8 +40,9 @@ public class SeguridadConfig {
     private static final Logger LOG = LoggerFactory.getLogger(SeguridadConfig.class);
 
     @Bean
-    SecurityFilterChain cadena(HttpSecurity http) throws Exception {
+    SecurityFilterChain cadena(HttpSecurity http, IntentosDeEntrada intentos) throws Exception {
         http
+                .addFilterBefore(intentos, UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/", "/api/**", "/error", "/panel/panel.css", "/panel/entrar").permitAll()
                         .requestMatchers("/panel/**").hasRole("ADMIN")
@@ -53,6 +58,14 @@ public class SeguridadConfig {
                         .referrerPolicy(r -> r.policy(
                                 org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy.SAME_ORIGIN)));
         return http.build();
+    }
+
+    /** El filtro de intentos corre solo dentro de la cadena de seguridad, no como filtro suelto del servidor. */
+    @Bean
+    FilterRegistrationBean<IntentosDeEntrada> noRegistrarIntentosSuelto(IntentosDeEntrada intentos) {
+        FilterRegistrationBean<IntentosDeEntrada> registro = new FilterRegistrationBean<>(intentos);
+        registro.setEnabled(false);
+        return registro;
     }
 
     @Bean

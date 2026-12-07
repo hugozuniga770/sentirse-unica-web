@@ -6,7 +6,7 @@
 - Tecnología: Java 21, Spring Boot 3.5 (Web, Data JPA, Security, Validation), Thymeleaf, PostgreSQL (Neon) o H2, Maven, JUnit 5 y MockMvc, Docker, Render, Netlify, Cloudflare DNS, GitHub Actions
 - Relacionado: [hugozuniga770/Bot-WhatsApp](https://github.com/hugozuniga770/Bot-WhatsApp), el bot que contesta el WhatsApp del negocio
 - Estado al 07/12/2026 (09:30): **la API y el panel están en línea** en [api.sentirse-unica.com](https://api.sentirse-unica.com/api/salud) (Render, Docker gratis, base en Neon, esquema `web`; registro CNAME `api` en Cloudflare, solo DNS). La web incluye la dirección de la API: sincroniza precios y guarda la copia de cada reserva.
-- Estado al 07/12/2026: la web v4 está en línea en sentirse-unica.com. Este repositorio la regenera en Java (las 6 páginas salen idénticas a las publicadas, comparadas elemento por elemento) y suma la API y el panel. 22 pruebas en verde y una prueba de punta a punta en navegador. **Pendiente:** crear el servicio en Render con las variables (Hugo), conectar Netlify a este repositorio (opcional) y el subdominio `api.` en Cloudflare (opcional).
+- Estado al 07/12/2026: la web v4 está en línea en sentirse-unica.com. Este repositorio la regenera en Java (las 6 páginas salen idénticas a las publicadas, comparadas elemento por elemento) y suma la API y el panel. 24 pruebas en verde y una prueba de punta a punta en navegador. **Pendiente:** crear el servicio en Render con las variables (Hugo), conectar Netlify a este repositorio (opcional) y el subdominio `api.` en Cloudflare (opcional).
 
 ## 1. Qué hace
 
@@ -36,6 +36,7 @@ La web de la Dra. Giovanna Daza vende con dos pilares, **Fisioterapia** y **Est�
 | WEB-RF-22 | Editar un tratamiento (nombre, precio, nota, textos, puntos, sedes) se ve al instante en la API y en el texto del bot, con vista previa de la tarjeta y del mensaje de WhatsApp |
 | WEB-RF-23 | Valida el precio («Bs 350», «Bs 2.100» o vacío = según valoración) y explica el formato si está mal |
 | WEB-RF-24 | Exporta `catalogo.json` y `catalogo-bot.txt`. Todos los formularios del panel llevan CSRF |
+| WEB-RF-25 | Tras 5 intentos fallidos de entrar (por IP o por usuario), el panel no acepta otro intento por 15 minutos; un ingreso correcto limpia el contador |
 | WEB-RF-30 | `GeneradorSitio` escribe las 6 páginas, `_redirects` y `catalogo-bot.txt` en `web/` |
 | WEB-RF-31 | «Todos los tratamientos» muestra la vitrina (promos y destacados) y los 37 con filtros por pilar |
 | WEB-RF-32 | Si existe la API, su dirección va en `<meta name="sentirse-api">` y la web actualiza precios y guarda reservas; si no responde en 4 s, la web sigue igual con lo impreso |
@@ -108,10 +109,11 @@ cd backend
 mvn verify
 ```
 
-- **22 pruebas** en 4 clases:
+- **24 pruebas** en 5 clases:
   - `CatalogoTest`: reglas del catálogo, sin Spring.
   - `ApiTest`: endpoints, CORS, límite por IP y reservas.
   - `PanelTest`: inicio de sesión, edición, validación, CSRF y exportación.
+  - `IntentosTest`: bloqueo tras 5 intentos fallidos.
   - `SitioTest`: generador y `DATABASE_URL`.
 - El CI corre lo mismo en cada push. En un pull request falla si `web/` no coincide con `catalogo.json`.
 - **Prueba de punta a punta** (07/12/2026, Chrome headless): se cambió el precio de Hilos tensores en el panel, de Bs 1.200 a Bs 1.500. La web lo mostró en la tarjeta, en el detalle y en el enlace de WhatsApp. Una reserva del carrito quedó en el panel con «Tirse (tirzepatida) · Bs 350».
@@ -147,7 +149,7 @@ backend/
     templates/sitio/           plantillas de las 6 páginas de la web
     templates/panel/           plantillas del panel
     static/panel/panel.css
-  src/test/java/…              22 pruebas
+  src/test/java/…              24 pruebas
 web/                           sitio generado (lo publica Netlify): HTML, css, js, img, _redirects
 docs/                          arquitectura, despliegue, decisiones, cambios
 herramientas/                  comparación con la web anterior y prueba de punta a punta

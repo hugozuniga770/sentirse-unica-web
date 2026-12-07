@@ -6,6 +6,7 @@
   <h1><span class="script">Sentirse Única</span></h1>
   <p class="sub">Panel de la Dra. Giovanna Daza</p>
   <p th:if="${param.error}" class="error" role="alert">Usuario o contraseña incorrectos.</p>
+  <p th:if="${param.bloqueado}" class="error" role="alert">Demasiados intentos fallidos. Espera 15 minutos y vuelve a intentar.</p>
   <p th:if="${param.salio}" class="aviso" role="status">Cerraste la sesión.</p>
   <form th:action="@{/panel/entrar}" method="post">
     <label>Usuario<input name="username" autocomplete="username" required autofocus></label>
