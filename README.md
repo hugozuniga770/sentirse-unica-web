@@ -5,6 +5,7 @@
 - Web: [sentirse-unica.com](https://sentirse-unica.com) (Netlify, DNS en Cloudflare)
 - Tecnología: Java 21, Spring Boot 3.5 (Web, Data JPA, Security, Validation), Thymeleaf, PostgreSQL (Neon) o H2, Maven, JUnit 5 y MockMvc, Docker, Render, Netlify, Cloudflare DNS, GitHub Actions
 - Relacionado: [hugozuniga770/Bot-WhatsApp](https://github.com/hugozuniga770/Bot-WhatsApp), el bot que contesta el WhatsApp del negocio
+- Estado al 07/12/2026 (09:30): **la API y el panel están en línea** en [api.sentirse-unica.com](https://api.sentirse-unica.com/api/salud) (Render, Docker gratis, base en Neon, esquema `web`; registro CNAME `api` en Cloudflare, solo DNS). La web incluye la dirección de la API: sincroniza precios y guarda la copia de cada reserva.
 - Estado al 07/12/2026: la web v4 está en línea en sentirse-unica.com. Este repositorio la regenera en Java (las 6 páginas salen idénticas a las publicadas, comparadas elemento por elemento) y suma la API y el panel. 22 pruebas en verde y una prueba de punta a punta en navegador. **Pendiente:** crear el servicio en Render con las variables (Hugo), conectar Netlify a este repositorio (opcional) y el subdominio `api.` en Cloudflare (opcional).
 
 ## 1. Qué hace
@@ -155,7 +156,7 @@ render.yaml · netlify.toml · .github/workflows/ci.yml
 
 ## 9. Lo que no se hizo o queda provisional
 
-- **La API todavía no está en Render** (D-W07): crear el servicio y escribir `DATABASE_URL` y `ADMIN_PASSWORD` lo hace Hugo. Mientras tanto la web funciona igual que hoy (la `<meta>` de la API va vacía).
+- **Render gratis tarda en despertar**: el arranque en frío tomó unos 2 minutos el 07/12/2026. La web no espera más de 4 s y, mientras tanto, muestra los precios impresos.
 - **Netlify no está conectado a GitHub** (D-W06): hoy se publica con Netlify Drop. Conectarlo pide autorizar a Netlify en GitHub (Hugo).
 - **El bot no lee la API todavía**: el catálogo está pegado en sus «instrucciones extra». Que lo lea de `/api/catalogo-bot.txt` es un cambio en Bot-WhatsApp, para más adelante.
 - **Render gratis se duerme**: la primera consulta tarda hasta un minuto. La web no espera más de 4 s y sigue con los precios impresos.
