@@ -1,7 +1,7 @@
 # Arquitectura
 
 - Proyecto: Sentirse Única · web, API y panel · Responsable: Hugo Zúñiga
-- Fecha: 07/12/2026 · Versión: v1.0
+- Fecha: 07/12/2026 · Versión: v1.1
 - Relacionados: [README](../README.md) · [Despliegue](despliegue.md) · [Decisiones](decisiones.md)
 
 ## 1. Un catálogo, cuatro salidas

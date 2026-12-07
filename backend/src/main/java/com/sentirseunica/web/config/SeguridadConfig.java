@@ -31,7 +31,7 @@ import java.util.List;
  *       {@code ADMIN_USER} y {@code ADMIN_PASSWORD}; nunca están en el repositorio.</li>
  *   <li>Tras 5 intentos fallidos (por IP o por usuario) el panel no acepta otro intento por 15 minutos
  *       ({@link IntentosDeEntrada}).</li>
- *   <li>CORS solo para sentirse-unica.com, www, el dominio de Netlify y localhost.</li>
+ *   <li>CORS solo para sentirse-unica.com, www, el dominio de Cloudflare Pages y localhost.</li>
  * </ul>
  */
 @Configuration

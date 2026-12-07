@@ -51,7 +51,7 @@
     <p>La API muestra los cambios al instante y la web actualiza sus precios sola cuando la API está conectada. Para dejar el cambio fijo en el sitio estático:</p>
     <ol>
       <li>Descarga <a th:href="@{/panel/exportar/catalogo.json}">catalogo.json</a> y reemplaza <code>backend/src/main/resources/catalogo.json</code> en GitHub.</li>
-      <li>GitHub Actions regenera <code>web/</code> y Netlify publica.</li>
+      <li>GitHub Actions regenera <code>web/</code> y Cloudflare Pages publica.</li>
       <li>Para el bot: copia <a th:href="@{/panel/exportar/catalogo-bot.txt}">catalogo-bot.txt</a> en «instrucciones extra» (o que el bot lo lea de <code>/api/catalogo-bot.txt</code>).</li>
     </ol>
   </section>

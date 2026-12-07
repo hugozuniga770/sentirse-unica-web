@@ -2,17 +2,18 @@
 
 - Responsable: Hugo Zúñiga
 - Repositorio: [hugozuniga770/sentirse-unica-web](https://github.com/hugozuniga770/sentirse-unica-web) · Versión: v1.0
-- Web: [sentirse-unica.com](https://sentirse-unica.com) (Netlify, DNS en Cloudflare)
-- Tecnología: Java 21, Spring Boot 3.5 (Web, Data JPA, Security, Validation), Thymeleaf, PostgreSQL (Neon) o H2, Maven, JUnit 5 y MockMvc, Docker, Render, Netlify, Cloudflare DNS, GitHub Actions
+- Web: [sentirse-unica.com](https://sentirse-unica.com) (Cloudflare Pages + DNS en Cloudflare) · API y panel: [api.sentirse-unica.com](https://api.sentirse-unica.com/api/salud) (Render)
+- Tecnología: Java 21, Spring Boot 3.5 (Web, Data JPA, Security, Validation), Thymeleaf, PostgreSQL (Neon) o H2, Maven, JUnit 5 y MockMvc, Docker, Render, Cloudflare Pages y DNS, GitHub Actions
 - Relacionado: [hugozuniga770/Bot-WhatsApp](https://github.com/hugozuniga770/Bot-WhatsApp), el bot que contesta el WhatsApp del negocio
+- Estado al 07/12/2026 (10:05): **la web pasó de Netlify a Cloudflare Pages**, conectada a este repositorio: cada push a `main` la publica sola. Netlify quedó sin el dominio. El panel bloquea los intentos de entrada por 15 minutos tras 5 fallidos (WEB-RF-25). 24 pruebas.
 - Estado al 07/12/2026 (09:30): **la API y el panel están en línea** en [api.sentirse-unica.com](https://api.sentirse-unica.com/api/salud) (Render, Docker gratis, base en Neon, esquema `web`; registro CNAME `api` en Cloudflare, solo DNS). La web incluye la dirección de la API: sincroniza precios y guarda la copia de cada reserva.
-- Estado al 07/12/2026: la web v4 está en línea en sentirse-unica.com. Este repositorio la regenera en Java (las 6 páginas salen idénticas a las publicadas, comparadas elemento por elemento) y suma la API y el panel. 24 pruebas en verde y una prueba de punta a punta en navegador. **Pendiente:** crear el servicio en Render con las variables (Hugo), conectar Netlify a este repositorio (opcional) y el subdominio `api.` en Cloudflare (opcional).
+- Estado al 07/12/2026: la web v4 está en línea en sentirse-unica.com. Este repositorio la regenera en Java (las 6 páginas salen idénticas a las publicadas, comparadas elemento por elemento) y suma la API y el panel. 22 pruebas en verde y una prueba de punta a punta en navegador. **Pendiente:** crear el servicio en Render con las variables (Hugo), conectar Netlify a este repositorio (opcional) y el subdominio `api.` en Cloudflare (opcional).
 
 ## 1. Qué hace
 
 La web de la Dra. Giovanna Daza vende con dos pilares, **Fisioterapia** y **Estética**, y cada tratamiento muestra su precio y un botón **«Lo quiero»** que abre WhatsApp con el pedido ya escrito. Ahí contesta el bot. Todo sale de **un solo catálogo** (`catalogo.json`), que usan por igual:
 
-- **El sitio estático**: lo genera `GeneradorSitio` con plantillas Thymeleaf y lo publica Netlify.
+- **El sitio estático**: lo genera `GeneradorSitio` con plantillas Thymeleaf y lo publica Cloudflare Pages.
 - **La API**: la web la consulta para tener los precios al día, y guarda una copia de cada reserva.
 - **El bot de WhatsApp**: `/api/catalogo-bot.txt` le da el mismo resumen que la gente ve en la web.
 - **El panel**: la doctora edita precios y promociones, ve las reservas que llegan desde la web y exporta el catálogo.
@@ -30,14 +31,14 @@ La web de la Dra. Giovanna Daza vende con dos pilares, **Fisioterapia** y **Est�
 | WEB-RF-12 | `GET /api/catalogo-bot.txt`: el resumen para el bot, generado del catálogo vivo |
 | WEB-RF-13 | `POST /api/reservas`: guarda la copia de «Mi reserva» y del formulario de cita. Acepta JSON y `text/plain` (lo que manda `sendBeacon`), ignora tratamientos inventados y valida tamaños |
 | WEB-RF-14 | Máximo 6 envíos por minuto por IP en el formulario público |
-| WEB-RF-15 | CORS solo para sentirse-unica.com, www, el dominio de Netlify y localhost; `/api/salud` para Render |
+| WEB-RF-15 | CORS solo para sentirse-unica.com, www, el dominio de Cloudflare Pages y localhost; `/api/salud` para Render |
 | WEB-RF-20 | El panel pide usuario y contraseña, que salen de `ADMIN_USER` y `ADMIN_PASSWORD` (nunca del repositorio). Sin `ADMIN_PASSWORD`, el panel queda cerrado |
 | WEB-RF-21 | El inicio del panel muestra cifras, últimas reservas y el catálogo por grupo, con botones Promo, Destacar y Visible |
 | WEB-RF-22 | Editar un tratamiento (nombre, precio, nota, textos, puntos, sedes) se ve al instante en la API y en el texto del bot, con vista previa de la tarjeta y del mensaje de WhatsApp |
 | WEB-RF-23 | Valida el precio («Bs 350», «Bs 2.100» o vacío = según valoración) y explica el formato si está mal |
 | WEB-RF-24 | Exporta `catalogo.json` y `catalogo-bot.txt`. Todos los formularios del panel llevan CSRF |
 | WEB-RF-25 | Tras 5 intentos fallidos de entrar (por IP o por usuario), el panel no acepta otro intento por 15 minutos; un ingreso correcto limpia el contador |
-| WEB-RF-30 | `GeneradorSitio` escribe las 6 páginas, `_redirects` y `catalogo-bot.txt` en `web/` |
+| WEB-RF-30 | `GeneradorSitio` escribe las 6 páginas, `_redirects`, `_headers` y `catalogo-bot.txt` en `web/` |
 | WEB-RF-31 | «Todos los tratamientos» muestra la vitrina (promos y destacados) y los 37 con filtros por pilar |
 | WEB-RF-32 | Si existe la API, su dirección va en `<meta name="sentirse-api">` y la web actualiza precios y guarda reservas; si no responde en 4 s, la web sigue igual con lo impreso |
 | WEB-RF-33 | Traduce la `DATABASE_URL` de Neon (`postgresql://…`) a JDBC con SSL, y usa su propio esquema `web` para no chocar con las tablas del bot |
@@ -46,22 +47,21 @@ La web de la Dra. Giovanna Daza vende con dos pilares, **Fisioterapia** y **Est�
 
 ```mermaid
 flowchart LR
-    P[Paciente] -->|sentirse-unica.com| CF[Cloudflare DNS<br/>solo DNS, nube gris]
-    CF -->|A 75.2.60.5<br/>www → CNAME| N[Netlify<br/>web/ estática]
+    P[Paciente] -->|sentirse-unica.com · www| N[Cloudflare Pages<br/>web/ estática]
     P -->|«Lo quiero» / Mi reserva| WA[WhatsApp del negocio<br/>+591 750 131 50]
     WA --> BOT[Bot-WhatsApp<br/>Render + Claude]
     N -.->|precios al día<br/>copia de la reserva| API[API y panel Java<br/>Render]
     API <-->|esquema web| DB[(PostgreSQL<br/>Neon)]
     BOT -.->|/api/catalogo-bot.txt| API
     D[Doctora / Hugo] -->|/panel| API
-    G[GitHub] -->|CI: mvn verify<br/>regenera web/| N
+    G[GitHub] -->|push a main<br/>CI regenera web/| N
     G -->|CI en verde| API
 ```
 
 - **El catálogo** vive en `backend/src/main/resources/catalogo.json`. La API lo siembra en la base la primera vez; el panel lo edita y lo exporta en el mismo formato.
-- **La web es estática**: carga rápido, no se cae aunque la API duerma (Render gratis se duerme a los 15 min) y Netlify la sirve con HTTPS.
+- **La web es estática**: carga rápido, no se cae aunque la API duerma (Render gratis se duerme a los 15 min) y Cloudflare Pages la sirve con HTTPS.
 - **La API es un plus**: si está configurada, la web corrige precios en vivo y cada reserva queda copiada en el panel. Si no lo está, todo sigue llegando por WhatsApp como hoy.
-- **El dominio**: Cloudflare solo responde el DNS y Netlify sirve la página. La explicación completa de por qué está conectado así está en [docs/despliegue.md](docs/despliegue.md#1-cómo-está-conectado-hoy-y-por-qué).
+- **El dominio**: Cloudflare maneja el DNS y sirve la web con Pages; `api.` apunta a Render. Cómo estaba antes con Netlify y por qué se cambió: [docs/despliegue.md](docs/despliegue.md#1-cómo-está-conectado-hoy-y-por-qué).
 
 Detalle en [docs/arquitectura.md](docs/arquitectura.md).
 
@@ -70,7 +70,7 @@ Detalle en [docs/arquitectura.md](docs/arquitectura.md).
 **Cambiar un precio o una promoción**
 1. Entra a `/panel` de la API con el usuario y la contraseña de Render.
 2. Toca **Editar** en el tratamiento, o los botones **Promo**, **Destacar** y **Visible**. La API y el texto del bot cambian al instante, y la web también si tiene la API conectada.
-3. Para dejarlo fijo en el sitio estático: descarga `catalogo.json` desde el panel, reemplaza el de `backend/src/main/resources/` en GitHub y el CI regenera `web/`.
+3. Para dejarlo fijo en el sitio estático: descarga `catalogo.json` desde el panel y reemplaza el de `backend/src/main/resources/` en GitHub. El CI regenera `web/` y Cloudflare Pages lo publica.
 
 **Cambiar textos de las páginas** (sedes, preguntas, casos): están en `backend/src/main/resources/templates/sitio/*.html`. Después corre el generador (sección 5).
 
@@ -123,10 +123,10 @@ mvn verify
 
 | Parte | Dónde | Cómo |
 |---|---|---|
-| Web | Netlify (sitio «sentirse-unica») | Hoy, subiendo un zip de `web/` en Netlify Drop. Si se conecta Netlify a este repositorio, publica sola desde `web/` con cada push (`netlify.toml`) |
+| Web | Cloudflare Pages (proyecto `sentirse-unica-web`) | Sola con cada push a `main`: carpeta `web/`, sin compilar |
 | API y panel | Render, servicio Docker gratis | Blueprint `render.yaml`; despliega solo si el CI pasa |
 | Base | Neon (PostgreSQL) | Variable `DATABASE_URL`; esquema `web` |
-| Dominio | Cloudflare DNS | `@` → A 75.2.60.5 y `www` → CNAME, los dos sin proxy |
+| Dominio | Cloudflare DNS | `@` y `www` → CNAME a `sentirse-unica-web.pages.dev` (con proxy); `api` → CNAME a Render (sin proxy) |
 
 Paso a paso, variables y cómo conectar el subdominio `api.`: [docs/despliegue.md](docs/despliegue.md).
 
@@ -150,16 +150,15 @@ backend/
     templates/panel/           plantillas del panel
     static/panel/panel.css
   src/test/java/…              24 pruebas
-web/                           sitio generado (lo publica Netlify): HTML, css, js, img, _redirects
+web/                           sitio generado (lo publica Cloudflare Pages): HTML, css, js, img, _redirects, _headers
 docs/                          arquitectura, despliegue, decisiones, cambios
 herramientas/                  comparación con la web anterior y prueba de punta a punta
-render.yaml · netlify.toml · .github/workflows/ci.yml
+render.yaml · .github/workflows/ci.yml
 ```
 
 ## 9. Lo que no se hizo o queda provisional
 
 - **Render gratis tarda en despertar**: el arranque en frío tomó unos 2 minutos el 07/12/2026. La web no espera más de 4 s y, mientras tanto, muestra los precios impresos.
-- **Netlify no está conectado a GitHub** (D-W06): hoy se publica con Netlify Drop. Conectarlo pide autorizar a Netlify en GitHub (Hugo).
 - **El bot no lee la API todavía**: el catálogo está pegado en sus «instrucciones extra». Que lo lea de `/api/catalogo-bot.txt` es un cambio en Bot-WhatsApp, para más adelante.
 - **Render gratis se duerme**: la primera consulta tarda hasta un minuto. La web no espera más de 4 s y sigue con los precios impresos.
 - **Las reservas de la web son una copia**: la conversación y la confirmación siguen en WhatsApp. El panel no manda mensajes.

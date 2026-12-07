@@ -28,7 +28,8 @@ class SitioTest {
                 .contains("Promociones de Sentirse Única en Santa Cruz: Tirse a Bs 350 y piso pélvico a Bs 250.")
                 .contains("id=\"datos-tratamientos\"")
                 .contains("© 2026 Sentirse Única");
-        assertThat(p.get("faciales.html")).contains("<a href=\"faciales.html\" class=\"activo\">Faciales</a>");
+        assertThat(p.get("faciales.html")).contains("<a href=\"faciales.html\" class=\"activo\">Faciales</a>")
+                .contains("<link rel=\"canonical\" href=\"https://sentirse-unica.com/faciales\">");
     }
 
     @Test

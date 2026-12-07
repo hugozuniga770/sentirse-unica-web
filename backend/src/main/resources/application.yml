@@ -45,8 +45,8 @@ spring:
 sentirse:
   version: 1.0.0
   cors: >-
-    https://sentirse-unica.com,https://www.sentirse-unica.com,https://sentirse-unica.netlify.app,
-    https://*--sentirse-unica.netlify.app,http://localhost:*,http://127.0.0.1:*
+    https://sentirse-unica.com,https://www.sentirse-unica.com,https://sentirse-unica-web.pages.dev,
+    https://*.sentirse-unica-web.pages.dev,http://localhost:*,http://127.0.0.1:*
   reservas:
     maximo-por-minuto: 6
 

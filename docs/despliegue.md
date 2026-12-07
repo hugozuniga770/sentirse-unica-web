@@ -1,85 +1,72 @@
 # Despliegue
 
 - Proyecto: Sentirse Única · web, API y panel · Responsable: Hugo Zúñiga
-- Fecha: 07/12/2026 · Versión: v1.0
+- Fecha: 07/12/2026 · Versión: v1.1
 - Relacionados: [README](../README.md) · [Arquitectura](arquitectura.md) · [Decisiones](decisiones.md) · [Cambios](cambios.md)
 
 > Regla de siempre: **ninguna clave va al repositorio, al chat ni a una captura**. Las contraseñas y la `DATABASE_URL` las escribe Hugo directamente en Render.
 
 ## 1. Cómo está conectado hoy (y por qué)
 
-Comprobado el 07/12/2026 con una consulta pública de DNS y las cabeceras de la respuesta:
+Desde el 07/12/2026 (10:04) todo el dominio vive en **Cloudflare**: el DNS y la web (Cloudflare Pages). Netlify ya no se usa.
 
 | Pieza | Valor | Para qué sirve |
 |---|---|---|
-| Nameservers del dominio | `frida.ns.cloudflare.com` y `marty.ns.cloudflare.com` | Donde se compró `sentirse-unica.com` se indicó que el DNS lo maneja **Cloudflare**. Por eso los registros se cambian en Cloudflare y no en Netlify |
-| `sentirse-unica.com` (raíz) | Registro **A → 75.2.60.5** | Es el balanceador de **Netlify** para dominios propios. La raíz no puede ser CNAME, por eso es una IP |
-| `www.sentirse-unica.com` | **CNAME → sentirse-unica.netlify.app** | Manda `www` al mismo sitio de Netlify |
-| Proxy de Cloudflare | **Apagado** (nube gris, «solo DNS») | La respuesta trae `server: Netlify` y no trae `cf-ray`: el tráfico va directo a Netlify, que emite y renueva el certificado HTTPS (Let's Encrypt). Con la nube naranja, Netlify no puede validar el dominio y el certificado falla |
-| Sitio en Netlify | «sentirse-unica», publicado con **Netlify Drop** (subiendo un zip) | Así se subieron la v3 y la v4. Netlify no está conectado a ningún repositorio todavía |
+| Nameservers del dominio | `frida.ns.cloudflare.com` y `marty.ns.cloudflare.com` | El DNS de `sentirse-unica.com` lo maneja Cloudflare. Los registros se cambian ahí |
+| Cloudflare Pages | Proyecto `sentirse-unica-web`, conectado a este repositorio (rama `main`, carpeta de salida `web`, sin comando de compilación) | Cada push a `main` publica la web sola. También responde en `sentirse-unica-web.pages.dev` |
+| `sentirse-unica.com` (raíz) | **CNAME → sentirse-unica-web.pages.dev**, con proxy (nube naranja) | Lo creó Pages al activar el dominio. Cloudflare aplana el CNAME en la raíz y emite el certificado HTTPS |
+| `www.sentirse-unica.com` | **CNAME → sentirse-unica-web.pages.dev**, con proxy | Igual que la raíz |
+| `api.sentirse-unica.com` | **CNAME → sentirse-unica-api.onrender.com**, **solo DNS (nube gris)** | La API en Render. Va sin proxy para que Render emita su propio certificado |
 
-**¿Era necesaria esa conexión?** Sí. Cloudflare solo responde «¿dónde está sentirse-unica.com?», y Netlify es quien guarda y sirve la página. Sin el registro A y el CNAME, el dominio no llevaría a la web. No hace falta nada más en Cloudflare para la web: ni Workers, ni Pages, ni el proxy.
+**Antes (hasta el 07/12/2026):** la raíz era un registro **A → 75.2.60.5** (el balanceador de Netlify) y `www` un CNAME a `sentirse-unica.netlify.app`, los dos sin proxy. La web se subía a mano con **Netlify Drop** (un zip por versión). Al pasar a Pages, Cloudflare reemplazó esos dos registros y en Netlify se quitó el dominio. El sitio viejo sigue en `sentirse-unica.netlify.app`, pero el dominio ya no lleva ahí.
 
-**Redirecciones** (`web/_redirects`, las aplica Netlify): `/menu` y `/menu.html` → `/`; `/blog` y `/blog.html` → `/clinica.html#preguntas`. Mantienen vivos los enlaces de la web anterior que la gente pudo haber guardado.
+**¿Por qué Pages?** El dominio y la web quedan en una sola cuenta, la web se publica sola desde GitHub y el plan gratis no limita el tráfico.
+
+**Lo que aplica Pages** (archivos en `web/`, los genera `GeneradorSitio`):
+- `_redirects`: `/menu` y `/menu.html` → `/`; `/blog` y `/blog.html` → `/clinica.html#preguntas`.
+- `_headers`: `nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` y caché de imágenes, CSS y JS.
+- Pages sirve `/clinica` y redirige `/clinica.html` → `/clinica` (308). Los enlaces viejos con `.html` siguen andando, y la URL canónica de cada página va sin `.html`.
 
 ## 2. Publicar la web
 
-**Opción A, la de hoy (Netlify Drop):**
-1. Genera la web: `cd backend` y `mvn -q compile exec:java`.
-2. Comprime el **contenido** de `web/` (no la carpeta), por ejemplo con `Compress-Archive -Path web\* -DestinationPath sitio.zip`.
-3. Netlify → sitio «sentirse-unica» → **Deploys** → arrastra el zip.
+1. Cambia el catálogo (`backend/src/main/resources/catalogo.json`) o una plantilla (`backend/src/main/resources/templates/sitio/`).
+2. Push a `main`. El CI corre las pruebas, regenera `web/` y, si cambió, lo sube solo.
+3. Cloudflare Pages ve el commit y publica en un minuto, más o menos. El avance se ve en Cloudflare → Workers & Pages → `sentirse-unica-web` → Deployments.
 
-**Opción B, automática (recomendada, la hace Hugo una vez):**
-1. Netlify → sitio «sentirse-unica» → **Site configuration → Build & deploy → Link repository** → GitHub → `hugozuniga770/sentirse-unica-web`.
-2. Netlify lee `netlify.toml`: publica `web/` sin compilar nada.
-3. Desde ahí, cada push a `main` publica solo. Si cambia `catalogo.json`, el CI regenera `web/`, lo sube, y Netlify publica.
+Para probar antes de subir: `cd backend` y `mvn -q compile exec:java` regeneran `web/` en tu PC.
 
-El dominio no cambia en ninguna de las dos: sigue apuntando al mismo sitio de Netlify.
+## 3. La API y el panel en Render
 
-## 3. Publicar la API y el panel en Render
+En línea desde el 07/12/2026: servicio Docker gratis `sentirse-unica-api`, creado con el Blueprint `render.yaml`. Se despliega solo cuando el CI pasa.
 
-1. Render → **New → Blueprint** → elige `hugozuniga770/sentirse-unica-web`. Render lee `render.yaml` y crea el servicio Docker gratis `sentirse-unica-api`.
-2. Te pide las variables con `sync: false`. **Escríbelas tú:**
-
-| Variable | Qué poner | Nota |
+| Variable | Qué tiene | Quién la pone |
 |---|---|---|
-| `DATABASE_URL` | La cadena `postgresql://…` de Neon (Dashboard → Connect) | Puede ser la misma base del bot: la API crea y usa el esquema `web`, sin tocar las tablas del bot. Si prefieres separarlas, crea otra base en el mismo proyecto de Neon |
-| `ADMIN_PASSWORD` | Una contraseña nueva, de 10 caracteres o más | No reutilices ninguna otra. Sin esta variable, el panel queda cerrado |
-| `ADMIN_USER` | `doctora` (ya viene) | Cámbialo si quieres |
+| `DATABASE_URL` | La cadena `postgresql://…` de Neon. La API usa su propio esquema `web` | Hugo, en Render |
+| `ADMIN_PASSWORD` | La contraseña del panel. Tras 5 intentos fallidos, el panel espera 15 minutos | Hugo, en Render |
+| `ADMIN_USER` | `doctora` | `render.yaml` |
+| `DB_SCHEMA`, `COOKIE_SEGURA` | `web`, `true` | `render.yaml` |
 
-3. Cuando el despliegue termine, abre `https://sentirse-unica-api.onrender.com/api/salud`. Tiene que responder `{"estado":"ok","tratamientos":37,…}`. Si Render le puso otro nombre al servicio, usa ese.
-4. Entra a `/panel` con tu usuario y tu contraseña.
+- Salud: <https://api.sentirse-unica.com/api/salud>.
+- Panel: <https://api.sentirse-unica.com/panel>.
+- Render gratis se duerme tras 15 minutos sin uso y el arranque en frío tarda unos 2 minutos. La web no espera más de 4 s: mientras tanto muestra los precios impresos.
 
-## 4. Conectar la web con la API
+## 4. La web y la API
 
-1. Genera la web con la dirección de la API:
-   ```powershell
-   cd backend
-   $env:SENTIRSE_API = "https://sentirse-unica-api.onrender.com"   # o https://api.sentirse-unica.com (paso 5)
-   mvn -q compile exec:java
-   ```
-2. Sube `web/` (commit, o Netlify Drop). La dirección queda en `<meta name="sentirse-api">`, y el generador la conserva en las siguientes corridas aunque no vuelvas a pasar la variable.
-3. Prueba: cambia un precio en el panel, abre la web en una ventana privada y espera unos segundos.
+`web/*.html` lleva `<meta name="sentirse-api" content="https://api.sentirse-unica.com">`. El generador conserva ese valor en cada corrida. Para cambiarlo: `SENTIRSE_API=https://… mvn -q compile exec:java`.
 
-## 5. Opcional: `api.sentirse-unica.com` en Cloudflare
+CORS permite `sentirse-unica.com`, `www`, `sentirse-unica-web.pages.dev` (y sus vistas previas) y localhost.
 
-1. Render → servicio → **Settings → Custom Domains → Add** `api.sentirse-unica.com`. Render muestra el destino, del tipo `sentirse-unica-api.onrender.com`.
-2. Cloudflare → `sentirse-unica.com` → **DNS → Add record**: tipo **CNAME**, nombre `api`, destino el que mostró Render, **Proxy: DNS only (nube gris)**. Con la nube gris, Render emite el certificado.
-3. Espera a que Render marque el dominio como verificado y repite el paso 4 con `https://api.sentirse-unica.com`.
-
-CORS ya permite `sentirse-unica.com` y `www`. No hay que tocar nada más.
-
-## 6. Conectar el bot
+## 5. Conectar el bot
 
 - **Hoy:** el texto del catálogo está pegado en «instrucciones extra» de la empresa en el panel del bot. Cuando cambie el catálogo, copia `web/catalogo-bot.txt` (o descárgalo de `/panel/exportar/catalogo-bot.txt`) y reemplaza el bloque «Catálogo de la página web sentirse-unica.com…».
-- **Más adelante:** que el bot lea `GET /api/catalogo-bot.txt` (caché de 5 minutos) y no haga falta copiarlo a mano. Es un cambio en Bot-WhatsApp.
+- **Más adelante:** que el bot lea `GET https://api.sentirse-unica.com/api/catalogo-bot.txt` (caché de 5 minutos). Es un cambio en Bot-WhatsApp.
 
-## 7. Si algo falla
+## 6. Si algo falla
 
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
-| La web no actualiza precios | La `<meta name="sentirse-api">` está vacía, o la API está dormida (tarda más de 4 s) | Revisa el paso 4. La web sigue funcionando con los precios impresos |
-| `403` desde la web a la API | El origen no está en `sentirse.cors` | Agrégalo en `application.yml` (o con la variable `SENTIRSE_CORS`) |
-| El panel dice «Usuario o contraseña incorrectos» | `ADMIN_PASSWORD` no está o es otra | Render → Environment. El registro de Render avisa si falta |
-| Render no arranca con la base | La `DATABASE_URL` está mal copiada | Tiene que empezar con `postgresql://`. La API la traduce sola a JDBC con SSL |
-| El certificado de `api.` no sale | El registro está con la nube naranja | Pásalo a «DNS only» |
+| La web no se actualizó después de un push | El CI falló, o Pages no terminó | Revisa GitHub → Actions y Cloudflare → `sentirse-unica-web` → Deployments |
+| La web no actualiza precios | La API está dormida (tarda más de 4 s) | Normal en el plan gratis: en la siguiente visita ya responde |
+| `403` desde la web a la API | El origen no está en `sentirse.cors` | Agrégalo en `application.yml` (o con la variable `SENTIRSE_CORS` en Render) |
+| «Demasiados intentos fallidos» en el panel | 5 contraseñas mal seguidas | Espera 15 minutos |
+| El certificado de `api.` falla | El registro `api` se pasó a la nube naranja | Déjalo en «DNS only» |

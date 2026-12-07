@@ -1,4 +1,4 @@
-# Blueprint de Render para la API (la web la publica Netlify).
+# Blueprint de Render para la API (la web la publica Cloudflare Pages).
 # Render → New → Blueprint → este repositorio. Las variables con sync: false las escribe Hugo en Render.
 services:
   - type: web

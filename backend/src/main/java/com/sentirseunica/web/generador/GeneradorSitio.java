@@ -13,7 +13,7 @@ import java.nio.file.Path;
 import java.util.Map;
 
 /**
- * Regenera el sitio estático que publica Netlify.
+ * Regenera el sitio estático que publica Cloudflare Pages.
  *
  * <pre>
  *   cd backend

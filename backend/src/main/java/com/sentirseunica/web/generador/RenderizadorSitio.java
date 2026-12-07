@@ -82,7 +82,8 @@ public class RenderizadorSitio {
 
     public record Pagina(String titulo, String descripcion, String archivo) {
         public String url() {
-            return DOMINIO + ("index.html".equals(archivo) ? "" : archivo);
+            // Cloudflare Pages sirve /clinica y redirige /clinica.html (308): la canónica va sin .html
+            return DOMINIO + ("index.html".equals(archivo) ? "" : archivo.replaceFirst("\\.html$", ""));
         }
     }
 
