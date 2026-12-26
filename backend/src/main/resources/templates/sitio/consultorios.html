@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--/* Los consultorios: dónde quedan, qué se hace y qué promociones hay en cada uno. Los datos salen de Consultorio.java y del catálogo. */-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{sitio/base :: cabeza}"></head>
+<body>
+<th:block th:replace="~{sitio/base :: iconos}"/>
+<th:block th:replace="~{sitio/base :: menu}"/>
+<main>
+
+<section class="cabecera"><div class="contenedor">
+  <div class="aparece visible">
+    <div class="migas"><a href="index.html">Inicio</a> › Consultorios</div>
+    <h1>¿Dónde te queda <span class="script">mejor?</span></h1>
+    <p>La Dra. Giovanna Daza atiende en tres lugares de Santa Cruz. Mira qué se hace en cada uno, sus promociones y cómo llegar.</p>
+    <nav class="saltos" aria-label="Elegir consultorio"><a th:each="c : ${consultorios}" th:href="|#${c.id}|"><strong th:text="${c.nombre}">Consultorio</strong><span th:text="${c.horario}">Horario</span></a></nav>
+  </div>
+  <div class="aparece visible"><picture th:replace="~{sitio/base :: foto('doctora-consultorio', 'La Dra. Giovanna Daza en su consultorio de Top Center', false)}"></picture></div>
+</div></section>
+
+<section th:each="c : ${consultorios}" class="seccion consultorio" th:classappend="${c.color}" th:id="${c.id}" th:with="promos=${c.promos(catalogo)}, grupos=${c.grupos(catalogo)}"><div class="contenedor">
+  <div class="consultorio-titulo"><h2 th:text="${c.nombre}">Consultorio</h2><p th:text="${c.resumen}">Resumen</p></div>
+  <div class="consultorio-cuerpo">
+    <aside class="ficha">
+      <dl>
+        <dt>Dónde</dt><dd th:text="${c.lugar}">Dirección</dd>
+        <dt>Al llegar</dt><dd th:text="${c.llegada}">Indicaciones</dd>
+        <dt>Horario</dt><dd>[[${c.horario}]], siempre con cita</dd>
+        <dt>Consulta</dt><dd><strong th:text="${c.consulta}">Bs</strong> [[${c.notaConsulta}]]</dd>
+      </dl>
+      <a class="boton boton-wa" th:href="${c.agendar()}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Agendar aquí</a>
+      <a class="boton boton-borde" th:href="${c.mapa}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-pin"/></svg>Cómo llegar</a>
+    </aside>
+    <div class="oferta">
+      <th:block th:if="${!promos.isEmpty()}">
+      <h3>Promociones aquí</h3>
+      <div class="promos-sede">
+        <article th:each="p : ${promos}" class="promo-sede"><h4 th:text="${p.titulo}">Promo</h4>
+          <div class="precio" th:attr="data-precio-de=${p.tratamiento.id}">[[${p.tratamiento.precio}]]<small th:text="${p.tratamiento.notaCorta}">nota</small></div>
+          <ul><li th:each="x : ${p.incluye}" th:text="${x}">Incluye</li></ul>
+          <a class="boton boton-wa boton-chico" th:href="${c.loQuiero(p.tratamiento)}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a></article>
+      </div>
+      </th:block>
+      <th:block th:if="${!grupos.isEmpty()}">
+      <h3>Tratamientos aquí</h3>
+      <details th:each="g, i : ${grupos}" class="lista-sede" th:attr="open=${i.first} ? 'open' : null"><summary><span>[[${g.titulo}]] <small th:text="${g.tratamientos.size()}">0</small></span></summary>
+        <ul><li th:each="t : ${g.tratamientos}">
+          <button type="button" th:attr="data-ver=${t.id}" th:text="${t.nombre}">Tratamiento</button>
+          <span class="precio" th:classappend="${t.tienePrecio()} ? '' : 'cotizar'" th:attr="data-precio-de=${t.id}" th:text="${t.tienePrecio()} ? ${t.precio} : 'Según valoración'">Bs</span>
+          <a th:href="${c.loQuiero(t)}" target="_blank" rel="noopener" th:attr="aria-label=|Lo quiero: ${t.nombre} en ${c.nombre}|"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a></li></ul>
+      </details>
+      </th:block>
+      <div th:if="${grupos.isEmpty()}" class="solo-consulta"><h3>Consulta con la doctora</h3>
+        <p>La doctora te evalúa y te dice qué tratamiento necesitas y dónde te conviene hacerlo.</p>
+        <p>Los tratamientos se hacen en <a href="#top-center">Top Center</a>, y los de piso pélvico también en <a href="#incor">Clínica INCOR</a>.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section th:if="${!sinConsultorio.isEmpty()}" class="seccion fondo-durazno"><div class="contenedor">
+  <div class="encabezado aparece"><h2>¿No sabes cuál elegir?</h2><p>Escríbenos qué te pasa y te decimos cuál te conviene. También por estos tratamientos, que se coordinan contigo:</p></div>
+  <div class="tarjetas centradas"><th:block th:each="t : ${sinConsultorio}"><article th:replace="~{sitio/base :: tarjeta(${t})}"></article></th:block></div>
+</div></section>
+<section th:replace="~{sitio/base :: llamado}"></section>
+</main>
+<th:block th:replace="~{sitio/base :: pie}"/>
+</body>
+</html>

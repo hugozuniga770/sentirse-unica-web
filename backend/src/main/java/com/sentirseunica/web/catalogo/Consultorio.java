@@ -1,0 +1,83 @@
+package com.sentirseunica.web.catalogo;
+
+import com.sentirseunica.web.catalogo.CatalogoVista.GrupoVista;
+import com.sentirseunica.web.catalogo.CatalogoVista.PromoVista;
+import com.sentirseunica.web.catalogo.CatalogoVista.TratamientoVista;
+
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Un consultorio donde atiende la doctora. Es la única fuente de direcciones, horarios y precio de la
+ * consulta: la usan la página «Consultorios», la portada, «La clínica» y el pie.
+ *
+ * <p>Qué tratamientos hay en cada uno sale del campo {@code sedes} del catálogo, así que si la doctora lo
+ * edita en el panel y se exporta el catálogo, la página cambia sola.</p>
+ *
+ * @param id       ancla de la página y clase CSS
+ * @param clave    texto que se busca en {@code sedes}, en minúsculas
+ * @param color    variante de color de la tarjeta ({@code null} = naranja)
+ * @param lugar    dirección o, si no la tenemos, el nombre del lugar
+ * @param llegada  qué hacer al llegar
+ * @param horario  días y horas en una frase
+ * @param consulta precio de la consulta
+ */
+public record Consultorio(String id, String clave, String nombre, String color, String resumen, String lugar,
+                          String llegada, String horario, String mapa, String consulta, String notaConsulta) {
+
+    /** En el orden en que se muestran. */
+    public static final List<Consultorio> TODOS = List.of(
+            new Consultorio("top-center", "top center", "Top Center", null,
+                    "El consultorio principal: fisioterapia, piso pélvico, estética y control de peso.",
+                    "Av. Beni #142, entre 1er y 2do anillo. Edificio Top Center, piso 13, oficina B",
+                    "Sube al piso 13. El consultorio es casi el último, de color naranja.",
+                    "Lunes, miércoles, viernes y sábado de 18:30 a 22:00",
+                    "https://maps.app.goo.gl/F8XwXMzSdWx75d3q7",
+                    "Bs 250", "No se cobra si realizas el tratamiento."),
+            new Consultorio("incor", "incor", "Clínica INCOR", "oro",
+                    "Piso pélvico por la mañana, con evaluación y primera sesión en la misma visita.",
+                    "Clínica INCOR, Centro de la Mujer",
+                    "Ve al Centro de la Mujer y pregunta por la Dra. Giovanna Daza.",
+                    "Lunes, miércoles y viernes de 10:30 a 12:00",
+                    "https://maps.app.goo.gl/4UD5dZ7rjZDpFFFZ8",
+                    "Bs 250", "No se cobra si realizas el tratamiento."),
+            new Consultorio("cies", "cies", "CIES Regional", "cafe",
+                    "Consultas con la doctora a primera hora.",
+                    "CIES Regional, piso 3, consultorio 315",
+                    "Saca tu ficha en ventanilla y ve al consultorio 315, en el piso 3.",
+                    "De 08:00 a 10:00",
+                    "https://maps.app.goo.gl/ho6TheHHByWx1rhr6",
+                    "Bs 180", "Incluye una muestra médica."));
+
+    public boolean atiende(TratamientoVista t) {
+        return t.sedes() != null && t.sedes().toLowerCase(Locale.ROOT).contains(clave);
+    }
+
+    /** Las promociones vigentes que se pueden hacer aquí. */
+    public List<PromoVista> promos(CatalogoVista catalogo) {
+        return catalogo.promos().stream().filter(p -> atiende(p.tratamiento())).toList();
+    }
+
+    /** Los grupos del catálogo solo con lo que se hace aquí; los que quedan vacíos no aparecen. */
+    public List<GrupoVista> grupos(CatalogoVista catalogo) {
+        return catalogo.grupos().stream()
+                .map(g -> new GrupoVista(g.id(), g.pilar(), g.titulo(), g.bajada(),
+                        g.tratamientos().stream().filter(this::atiende).toList()))
+                .filter(g -> !g.tratamientos().isEmpty())
+                .toList();
+    }
+
+    /** «Lo quiero» con el consultorio ya elegido, para que el bot no tenga que preguntarlo. */
+    public String loQuiero(TratamientoVista t) {
+        return WhatsApp.enlace(WhatsApp.mensajeLoQuiero(t.nombre() + " en " + nombre, t.precio()));
+    }
+
+    public String agendar() {
+        return WhatsApp.enlace("Hola, vi en la página web y quiero una consulta en " + nombre + ". ¿Qué horarios tienen?");
+    }
+
+    /** Lo que no tiene ninguno de los tres consultorios en el catálogo (por ejemplo, a domicilio). */
+    public static List<TratamientoVista> sinConsultorio(CatalogoVista catalogo) {
+        return catalogo.todos().stream().filter(t -> TODOS.stream().noneMatch(c -> c.atiende(t))).toList();
+    }
+}

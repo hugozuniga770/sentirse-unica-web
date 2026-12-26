@@ -18,11 +18,11 @@ class SitioTest {
     private final CatalogoVista vista = ArmadorCatalogo.armar(LectorCatalogo.delClasspath());
 
     @Test
-    @DisplayName("WEB-RF-30 · se generan las 6 páginas con su título, canonical y datos para el detalle")
+    @DisplayName("WEB-RF-30 · se generan las 7 páginas con su título, canonical y datos para el detalle")
     void paginas() {
         Map<String, String> p = new RenderizadorSitio("", 2026).paginas(vista);
         assertThat(p).containsOnlyKeys("index.html", "fisioterapia.html", "faciales.html", "corporales.html",
-                "tratamientos.html", "clinica.html");
+                "consultorios.html", "tratamientos.html", "clinica.html");
         assertThat(p.get("index.html"))
                 .contains("<link rel=\"canonical\" href=\"https://sentirse-unica.com/\">")
                 .contains("Promociones de Sentirse Única en Santa Cruz: Tirse a Bs 350 y piso pélvico a Bs 250.")
@@ -39,6 +39,22 @@ class SitioTest {
         long tarjetas = html.lines().filter(l -> l.contains("class=\"tarjeta aparece\"")).count();
         assertThat(tarjetas).isEqualTo(37 + 6);
         assertThat(html).contains("data-pilar=\"faciales\"");
+    }
+
+    @Test
+    @DisplayName("WEB-RF-34 · cada consultorio muestra solo sus tratamientos y promociones, con el mensaje de WhatsApp para esa sede")
+    void consultorios() {
+        String html = new RenderizadorSitio("", 2026).paginas(vista).get("consultorios.html");
+        int top = html.indexOf("id=\"top-center\""), incor = html.indexOf("id=\"incor\""), cies = html.indexOf("id=\"cies\"");
+        assertThat(top).isPositive().isLessThan(incor);
+        assertThat(incor).isLessThan(cies);
+        String enTop = html.substring(top, incor), enIncor = html.substring(incor, cies);
+        String enCies = html.substring(cies, html.indexOf("</section>", cies));
+        assertThat(enTop).contains("data-ver=\"tirse\"", "data-ver=\"botox\"", "data-ver=\"piso-pelvico\"", "18:30 a 22:00");
+        assertThat(enIncor).contains("data-ver=\"piso-pelvico\"", "data-ver=\"post-prostata\"", "10:30 a 12:00", "en%20Cl%C3%ADnica%20INCOR")
+                .doesNotContain("tirse", "botox");
+        assertThat(enCies).contains("Bs 180", "consultorio 315").doesNotContain("data-ver=", "Promociones aquí");
+        assertThat(html.substring(html.indexOf("</section>", cies))).contains("data-ver=\"domicilio\"");
     }
 
     @Test

@@ -38,6 +38,17 @@
   </div>
 </div></section>
 
+<section class="seccion fondo-durazno" id="consultorios"><div class="contenedor">
+  <div class="encabezado aparece"><h2>Tres consultorios en Santa Cruz</h2><p>En cada uno hay tratamientos y promociones distintas. Elige el que te quede mejor.</p></div>
+  <div class="sedes">
+    <article th:each="c : ${consultorios}" class="sede aparece" th:classappend="${c.color}"><h3 th:text="${c.nombre}">Consultorio</h3>
+      <p th:text="${c.resumen}">Resumen</p>
+      <div class="dato"><svg class="icono"><use href="#i-pin"/></svg><span th:text="${c.lugar}">Dirección</span></div>
+      <div class="dato"><svg class="icono"><use href="#i-reloj"/></svg><span th:text="${c.horario}">Horario</span></div>
+      <a class="boton boton-borde boton-chico" th:href="|consultorios.html#${c.id}|">[[${c.promos(catalogo).isEmpty()} ? 'Ver consultorio' : 'Ver tratamientos y promociones']]</a></article>
+  </div>
+</div></section>
+
 <section class="seccion"><div class="contenedor">
   <div class="encabezado aparece"><span class="antetitulo doble">¿Qué estás buscando?</span><h2>Encuentra tu tratamiento</h2><div class="ornamento"><span></span><span></span><span></span></div></div>
   <div class="accesos">

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/estilos.css?v=5">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
 </div></div>
 <header class="menu"><div class="contenedor">
   <a class="logo" href="index.html" aria-label="Sentirse Única, inicio"><img src="img/logo-color.png" alt="Sentirse Única" width="784" height="329"></a>
-  <nav aria-label="Secciones"><a href="index.html" class="activo">Inicio</a><a href="fisioterapia.html">Fisioterapia</a><a href="faciales.html">Faciales</a><a href="corporales.html">Corporales</a><a href="tratamientos.html">Todos los tratamientos</a><a href="clinica.html">La clínica</a></nav>
+  <nav aria-label="Secciones"><a href="index.html" class="activo">Inicio</a><a href="consultorios.html">Consultorios</a><a href="fisioterapia.html">Fisioterapia</a><a href="faciales.html">Faciales</a><a href="corporales.html">Corporales</a><a href="tratamientos.html">Todos los tratamientos</a><a href="clinica.html">La clínica</a></nav>
   <div class="acciones-menu">
     <button class="boton-reserva" type="button" data-abrir-reserva><svg class="icono"><use href="#i-bolsa"/></svg><span class="texto">Mi reserva</span><span class="contador" data-contador>0</span></button>
     <a class="boton boton-wa boton-chico" href="https://wa.me/59175013150?text=Hola%2C%20quiero%20agendar%20una%20cita%20con%20la%20doctora" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg><span>Agendar</span></a>
@@ -89,6 +89,27 @@
   </div>
 </div></section>
 
+<section class="seccion fondo-durazno" id="consultorios"><div class="contenedor">
+  <div class="encabezado aparece"><h2>Tres consultorios en Santa Cruz</h2><p>En cada uno hay tratamientos y promociones distintas. Elige el que te quede mejor.</p></div>
+  <div class="sedes">
+    <article class="sede aparece"><h3>Top Center</h3>
+      <p>El consultorio principal: fisioterapia, piso pélvico, estética y control de peso.</p>
+      <div class="dato"><svg class="icono"><use href="#i-pin"/></svg><span>Av. Beni #142, entre 1er y 2do anillo. Edificio Top Center, piso 13, oficina B</span></div>
+      <div class="dato"><svg class="icono"><use href="#i-reloj"/></svg><span>Lunes, miércoles, viernes y sábado de 18:30 a 22:00</span></div>
+      <a class="boton boton-borde boton-chico" href="consultorios.html#top-center">Ver tratamientos y promociones</a></article>
+    <article class="sede aparece oro"><h3>Clínica INCOR</h3>
+      <p>Piso pélvico por la mañana, con evaluación y primera sesión en la misma visita.</p>
+      <div class="dato"><svg class="icono"><use href="#i-pin"/></svg><span>Clínica INCOR, Centro de la Mujer</span></div>
+      <div class="dato"><svg class="icono"><use href="#i-reloj"/></svg><span>Lunes, miércoles y viernes de 10:30 a 12:00</span></div>
+      <a class="boton boton-borde boton-chico" href="consultorios.html#incor">Ver tratamientos y promociones</a></article>
+    <article class="sede aparece cafe"><h3>CIES Regional</h3>
+      <p>Consultas con la doctora a primera hora.</p>
+      <div class="dato"><svg class="icono"><use href="#i-pin"/></svg><span>CIES Regional, piso 3, consultorio 315</span></div>
+      <div class="dato"><svg class="icono"><use href="#i-reloj"/></svg><span>De 08:00 a 10:00</span></div>
+      <a class="boton boton-borde boton-chico" href="consultorios.html#cies">Ver consultorio</a></article>
+  </div>
+</div></section>
+
 <section class="seccion"><div class="contenedor">
   <div class="encabezado aparece"><span class="antetitulo doble">¿Qué estás buscando?</span><h2>Encuentra tu tratamiento</h2><div class="ornamento"><span></span><span></span><span></span></div></div>
   <div class="accesos">
@@ -112,9 +133,9 @@
       </div>
     </div>
     <div><h4>Horarios</h4><ul>
-      <li><strong style="color:#fff">Top Center</strong><br>Lun, mié, vie y sáb · 18:30 a 22:00</li>
-      <li><strong style="color:#fff">Clínica INCOR</strong><br>Lun, mié y vie · 10:00 a 12:00</li>
-      <li><strong style="color:#fff">CIES Regional</strong><br>08:00 a 10:00</li>
+      <li><a href="consultorios.html#top-center"><strong style="color:#fff">Top Center</strong><br>Lunes, miércoles, viernes y sábado de 18:30 a 22:00</a></li>
+      <li><a href="consultorios.html#incor"><strong style="color:#fff">Clínica INCOR</strong><br>Lunes, miércoles y viernes de 10:30 a 12:00</a></li>
+      <li><a href="consultorios.html#cies"><strong style="color:#fff">CIES Regional</strong><br>De 08:00 a 10:00</a></li>
       <li>Siempre con cita</li></ul></div>
     <div><h4>Tratamientos</h4><ul>
       <li><a href="fisioterapia.html#piso-pelvico">Piso pélvico</a></li>

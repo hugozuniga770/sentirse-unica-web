@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/estilos.css?v=5">
 </head>
 
 <body>
@@ -113,9 +113,7 @@
       </div>
     </div>
     <div><h4>Horarios</h4><ul>
-      <li><strong style="color:#fff">Top Center</strong><br>Lun, mié, vie y sáb · 18:30 a 22:00</li>
-      <li><strong style="color:#fff">Clínica INCOR</strong><br>Lun, mié y vie · 10:00 a 12:00</li>
-      <li><strong style="color:#fff">CIES Regional</strong><br>08:00 a 10:00</li>
+      <li th:each="c : ${consultorios}"><a th:href="|consultorios.html#${c.id}|"><strong style="color:#fff" th:text="${c.nombre}">Consultorio</strong><br>[[${c.horario}]]</a></li>
       <li>Siempre con cita</li></ul></div>
     <div><h4>Tratamientos</h4><ul>
       <li><a href="fisioterapia.html#piso-pelvico">Piso pélvico</a></li>

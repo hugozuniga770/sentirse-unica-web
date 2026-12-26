@@ -38,10 +38,11 @@ La web de la Dra. Giovanna Daza vende con dos pilares, **Fisioterapia** y **Est�
 | WEB-RF-23 | Valida el precio («Bs 350», «Bs 2.100» o vacío = según valoración) y explica el formato si está mal |
 | WEB-RF-24 | Exporta `catalogo.json` y `catalogo-bot.txt`. Todos los formularios del panel llevan CSRF |
 | WEB-RF-25 | Tras 5 intentos fallidos de entrar (por IP o por usuario), el panel no acepta otro intento por 15 minutos; un ingreso correcto limpia el contador |
-| WEB-RF-30 | `GeneradorSitio` escribe las 6 páginas, `_redirects`, `_headers` y `catalogo-bot.txt` en `web/` |
+| WEB-RF-30 | `GeneradorSitio` escribe las 7 páginas, `_redirects`, `_headers` y `catalogo-bot.txt` en `web/` |
 | WEB-RF-31 | «Todos los tratamientos» muestra la vitrina (promos y destacados) y los 37 con filtros por pilar |
 | WEB-RF-32 | Si existe la API, su dirección va en `<meta name="sentirse-api">` y la web actualiza precios y guarda reservas; si no responde en 4 s, la web sigue igual con lo impreso |
 | WEB-RF-33 | Traduce la `DATABASE_URL` de Neon (`postgresql://…`) a JDBC con SSL, y usa su propio esquema `web` para no chocar con las tablas del bot |
+| WEB-RF-34 | «Consultorios»: Top Center, Clínica INCOR y CIES Regional, en ese orden, cada uno con dirección, horario, consulta, promociones y tratamientos. Lo que se hace en cada uno sale del campo `sedes` del catálogo; los datos de cada lugar, de `Consultorio.java`. Enlaces cortos para las redes: `/topcenter`, `/incor` y `/cies` |
 
 ## 2. Cómo funciona
 
@@ -72,7 +73,9 @@ Detalle en [docs/arquitectura.md](docs/arquitectura.md).
 2. Toca **Editar** en el tratamiento, o los botones **Promo**, **Destacar** y **Visible**. La API y el texto del bot cambian al instante, y la web también si tiene la API conectada.
 3. Para dejarlo fijo en el sitio estático: descarga `catalogo.json` desde el panel y reemplaza el de `backend/src/main/resources/` en GitHub. El CI regenera `web/` y Cloudflare Pages lo publica.
 
-**Cambiar textos de las páginas** (sedes, preguntas, casos): están en `backend/src/main/resources/templates/sitio/*.html`. Después corre el generador (sección 5).
+**Cambiar textos de las páginas** (preguntas, casos): están en `backend/src/main/resources/templates/sitio/*.html`. Después corre el generador (sección 5).
+
+**Cambiar una dirección, un horario o el precio de la consulta**: en `backend/src/main/java/com/sentirseunica/web/catalogo/Consultorio.java`. Después corre el generador.
 
 **Para el bot:** copia `web/catalogo-bot.txt` (o descárgalo del panel) en «instrucciones extra» de la empresa en el panel del bot.
 
@@ -109,7 +112,7 @@ cd backend
 mvn verify
 ```
 
-- **24 pruebas** en 5 clases:
+- **25 pruebas** en 5 clases:
   - `CatalogoTest`: reglas del catálogo, sin Spring.
   - `ApiTest`: endpoints, CORS, límite por IP y reservas.
   - `PanelTest`: inicio de sesión, edición, validación, CSRF y exportación.
@@ -146,7 +149,7 @@ backend/
     config/                    seguridad y CORS, DATABASE_URL de Neon
   src/main/resources/
     catalogo.json              LA fuente del catálogo
-    templates/sitio/           plantillas de las 6 páginas de la web
+    templates/sitio/           plantillas de las 7 páginas de la web
     templates/panel/           plantillas del panel
     static/panel/panel.css
   src/test/java/…              24 pruebas
