@@ -115,7 +115,7 @@
     if (!BOT || !calendario || !window.fetch || Date.now() - pedidas < 300000) return;
     pedidas = Date.now();
     preguntar('/horas').then(function (d) { libres = d.dias || []; pintarCalendario(); })
-      .catch(function () { pedidas = 0; });
+      .catch(function () { pedidas = 0; libres = []; if (form) pintarCalendario(); });  // sin horas al día, se escribe a mano
   }
   function deLaSede() {
     var clave = { 'Top Center': 'top', 'Clínica INCOR': 'incor', 'CIES Regional': 'cies' }[form.elements.sede.value] || '';
