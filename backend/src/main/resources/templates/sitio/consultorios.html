@@ -49,6 +49,7 @@
       </dl>
       <a class="boton boton-wa" th:href="${c.agendar()}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Agendar aquí</a>
       <a class="boton boton-borde" th:href="${c.mapa}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-pin"/></svg>Cómo llegar</a>
+      <a th:if="${c.video != null}" class="camino" th:href="${c.video}" target="_blank" rel="noopener">Ver el camino en video</a>
     </aside>
     <div class="oferta">
       <th:block th:if="${!promos.isEmpty()}">

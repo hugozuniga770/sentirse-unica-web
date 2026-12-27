@@ -20,10 +20,11 @@ import java.util.Locale;
  * @param lugar    dirección o, si no la tenemos, el nombre del lugar
  * @param llegada  qué hacer al llegar
  * @param horario  días y horas en una frase
+ * @param video    video de la doctora que muestra el camino, o {@code null}
  * @param consulta precio de la consulta
  */
 public record Consultorio(String id, String clave, String nombre, String color, String resumen, String lugar,
-                          String llegada, String horario, String mapa, String consulta, String notaConsulta) {
+                          String llegada, String horario, String mapa, String video, String consulta, String notaConsulta) {
 
     /** Lo que la gente busca, con sus palabras, y el grupo del catálogo que lo resuelve ({@code null} = no sabe). */
     public record Motivo(String grupo, String texto, String pedido) {
@@ -44,21 +45,21 @@ public record Consultorio(String id, String clave, String nombre, String color, 
                     "Av. Beni #142, entre 1er y 2do anillo. Edificio Top Center, piso 13, oficina B",
                     "Sube al piso 13. El consultorio es casi el último, de color naranja.",
                     "Lunes, miércoles, viernes y sábado de 18:30 a 22:00",
-                    "https://maps.app.goo.gl/F8XwXMzSdWx75d3q7",
+                    "https://maps.app.goo.gl/F8XwXMzSdWx75d3q7", "https://www.tiktok.com/@sentirseunica/video/7680283687312821524",
                     "Bs 250", "No se cobra si realizas el tratamiento."),
             new Consultorio("incor", "incor", "Clínica INCOR", "oro",
                     "Piso pélvico por la mañana, con evaluación y primera sesión en la misma visita.",
                     "Clínica INCOR, Centro de la Mujer",
                     "Ve al Centro de la Mujer y pregunta por la Dra. Giovanna Daza.",
                     "Lunes, miércoles y viernes de 10:30 a 12:00",
-                    "https://maps.app.goo.gl/4UD5dZ7rjZDpFFFZ8",
+                    "https://maps.app.goo.gl/4UD5dZ7rjZDpFFFZ8", null,
                     "Bs 250", "No se cobra si realizas el tratamiento."),
             new Consultorio("cies", "cies", "CIES Regional", "cafe",
                     "Consultas con la doctora a primera hora.",
                     "CIES Regional, piso 3, consultorio 315",
                     "Saca tu ficha en ventanilla y ve al consultorio 315, en el piso 3.",
                     "De 08:00 a 10:00",
-                    "https://maps.app.goo.gl/ho6TheHHByWx1rhr6",
+                    "https://maps.app.goo.gl/ho6TheHHByWx1rhr6", null,
                     "Bs 180", "Incluye una muestra médica."));
 
     public boolean atiende(TratamientoVista t) {
