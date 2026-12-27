@@ -106,10 +106,9 @@
     var control = window.AbortController ? new AbortController() : null;
     var reloj = setTimeout(function () { if (control) control.abort(); }, 8000);
     return fetch(BOT + ruta, control ? { signal: control.signal } : {}).then(function (r) {
-      clearTimeout(reloj);
       if (!r.ok) { var e = new Error('bot'); e.codigo = r.status; throw e; }
       return r.json();
-    });
+    }).then(function (d) { clearTimeout(reloj); return d; }, function (e) { clearTimeout(reloj); throw e; });  // el límite cuenta hasta terminar de leer
   }
   function pedirHoras() {
     if (!BOT || !calendario || !window.fetch || Date.now() - pedidas < 300000) return;
