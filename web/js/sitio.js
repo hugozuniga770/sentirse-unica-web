@@ -89,7 +89,7 @@
 
   // ---------- panel ----------
   var panel = document.getElementById('panel-reserva'), velo = document.getElementById('velo');
-  function abrirPanel() { if (!panel) return; panel.classList.add('abierto'); velo.classList.add('visible'); panel.setAttribute('aria-hidden', 'false'); }
+  function abrirPanel() { if (!panel) return; pedirHoras(); reconocer(); panel.classList.add('abierto'); velo.classList.add('visible'); panel.setAttribute('aria-hidden', 'false'); }
   function cerrarPanel() { if (!panel) return; panel.classList.remove('abierto'); velo.classList.remove('visible'); panel.setAttribute('aria-hidden', 'true'); }
   document.querySelectorAll('[data-abrir-reserva]').forEach(function (b) { b.addEventListener('click', abrirPanel); });
   document.querySelectorAll('[data-cerrar-reserva]').forEach(function (b) { b.addEventListener('click', cerrarPanel); });
@@ -97,15 +97,117 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarPanel(); });
 
   var form = document.getElementById('form-reserva');
+
+  // ---------- calendario: las horas libres de la agenda. Si el bot no contesta, queda el campo para escribir el día ----------
+  var BOT = (panel && panel.getAttribute('data-bot')) || '';
+  var calendario = document.getElementById('calendario'), diaEscrito = document.getElementById('dia-escrito');
+  var libres = [], pedidas = 0, fechaVista = '', elegida = null;
+  function preguntar(ruta) {
+    var control = window.AbortController ? new AbortController() : null;
+    var reloj = setTimeout(function () { if (control) control.abort(); }, 8000);
+    return fetch(BOT + ruta, control ? { signal: control.signal } : {}).then(function (r) {
+      if (!r.ok) { var e = new Error('bot'); e.codigo = r.status; throw e; }
+      return r.json();
+    }).then(function (d) { clearTimeout(reloj); return d; }, function (e) { clearTimeout(reloj); throw e; });  // el límite cuenta hasta terminar de leer
+  }
+  function pedirHoras() {
+    if (!BOT || !calendario || !window.fetch || Date.now() - pedidas < 300000) return;
+    pedidas = Date.now();
+    preguntar('/horas').then(function (d) { libres = d.dias || []; pintarCalendario(); })
+      .catch(function () { pedidas = 0; libres = []; if (form) pintarCalendario(); });  // sin horas al día, se escribe a mano
+  }
+  function deLaSede() {
+    var clave = { 'Top Center': 'top', 'Clínica INCOR': 'incor', 'CIES Regional': 'cies' }[form.elements.sede.value] || '';
+    return libres.filter(function (d) { return d.sede.toLowerCase().indexOf(clave) >= 0; });
+  }
+  function boton(texto, activo, alTocar, clase) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = clase; b.setAttribute('aria-pressed', activo);
+    b.appendChild(document.createTextNode(texto)); b.addEventListener('click', alTocar);
+    return b;
+  }
+  function pintarCalendario() {
+    var hay = deLaSede(), dias = calendario.querySelector('[data-cal=dias]'), horas = calendario.querySelector('[data-cal=horas]');
+    var fechas = hay.map(function (d) { return d.fecha; }).filter(function (f, i, a) { return a.indexOf(f) === i; });
+    if (elegida && !hay.some(function (d) { return d.fecha === elegida.fecha && d.sede === elegida.sede && d.horas.indexOf(elegida.hora) >= 0; })) elegida = null;
+    if (fechaVista !== 'otro' && fechas.indexOf(fechaVista) < 0) fechaVista = fechas[0] || '';
+    calendario.hidden = !fechas.length;
+    diaEscrito.hidden = !!fechas.length && fechaVista !== 'otro';
+    var corrido = dias.scrollLeft;
+    dias.innerHTML = ''; horas.innerHTML = '';
+    fechas.forEach(function (f) {
+      var de = hay.filter(function (d) { return d.fecha === f; })[0].dia.split(' ');  // «martes 29 de diciembre»
+      var b = boton(de[0].slice(0, 3), f === fechaVista, function () { fechaVista = f; elegida = null; pintarCalendario(); }, 'cal-dia');
+      var n = document.createElement('strong'); n.textContent = de[1]; b.appendChild(n);
+      b.appendChild(document.createTextNode((de[3] || '').slice(0, 3)));
+      b.setAttribute('aria-label', de.join(' '));
+      dias.appendChild(b);
+    });
+    if (fechas.length) dias.appendChild(boton('Otro día', fechaVista === 'otro', function () { fechaVista = 'otro'; elegida = null; pintarCalendario(); form.elements.dia.focus(); }, 'cal-dia cal-otro'));
+    dias.scrollLeft = corrido;
+    hay.filter(function (d) { return d.fecha === fechaVista; }).forEach(function (d) {
+      var p = document.createElement('p'); p.className = 'cal-sede'; p.textContent = d.dia.charAt(0).toUpperCase() + d.dia.slice(1) + ', en ' + d.sede;
+      var g = document.createElement('div'); g.className = 'cal-horas';
+      d.horas.forEach(function (h) {
+        var esta = !!elegida && elegida.sede === d.sede && elegida.hora === h;
+        g.appendChild(boton(h, esta, function () { elegida = { fecha: d.fecha, dia: d.dia, sede: d.sede, hora: h }; pintarCalendario(); }, 'cal-hora'));
+      });
+      horas.appendChild(p); horas.appendChild(g);
+    });
+  }
+  if (form && calendario) form.elements.sede.addEventListener('change', function () { fechaVista = ''; elegida = null; if (libres.length) pintarCalendario(); });
+
+  // ---------- quien entra con su enlace personal (?yo=…, lo manda el bot): su nombre y su próxima cita, sin contraseña ----------
+  var YO = 'sentirse_yo', saludo = document.getElementById('saludo'), persona = null;
+  function miCodigo(nuevo) {
+    try {
+      if (nuevo === '') localStorage.removeItem(YO); else if (nuevo) localStorage.setItem(YO, nuevo);
+      return localStorage.getItem(YO) || '';
+    } catch (e) { return nuevo || ''; }
+  }
+  var parteSaludo = function (n) { return saludo.querySelector('[data-saludo=' + n + ']'); };
+  function reconocer(codigo) {
+    codigo = codigo || miCodigo();
+    if (!BOT || !saludo || !window.fetch || !codigo || persona) return;
+    persona = {};
+    preguntar('/paciente/' + encodeURIComponent(codigo)).then(function (d) {
+      persona = d;
+      parteSaludo('nombre').textContent = d.nombre ? '¡Hola, ' + d.nombre + '!' : '¡Hola!';
+      parteSaludo('cita').textContent = d.cita ? 'Tu próxima cita es el ' + d.cita.dia + ' a las ' + d.cita.hora + (d.cita.sede ? ' en ' + d.cita.sede : '') + '.' : 'Elige cuándo quieres venir.';
+      parteSaludo('cambiar').hidden = !d.cita;
+      parteSaludo('olvidar').textContent = d.nombre ? 'No soy ' + d.nombre : 'No soy yo';
+      saludo.hidden = false;
+      if (d.nombre && !form.elements.nombre.value) form.elements.nombre.value = d.nombre;
+    }).catch(function (e) { persona = null; if (e.codigo === 404) miCodigo(''); });
+  }
+  if (saludo) {
+    parteSaludo('olvidar').addEventListener('click', function () {
+      miCodigo(''); if (persona && form.elements.nombre.value === persona.nombre) form.elements.nombre.value = '';
+      persona = null; form.elements.cambiar.checked = false; saludo.hidden = true;
+    });
+    var traido = /[?&]yo=([0-9]+-[0-9a-f]+)/.exec(location.search);
+    if (traido) {
+      miCodigo(traido[1]);
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.hash);  // el enlace no queda a la vista ni se comparte por error
+      reconocer(traido[1]); abrirPanel();
+    }
+  }
+
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (calendario && !calendario.hidden && !elegida && !(fechaVista === 'otro' && form.elements.dia.value.trim())) { avisar('Elige una hora, o toca «Otro día» y escríbelo'); return; }
     var lista = leer(), d = new FormData(form);
     var lineas = ['Hola, soy ' + (d.get('nombre') || '').trim() + '. Vi la página web y quiero reservar:'];
     if (lista.length) lista.forEach(function (x) { lineas.push('• ' + x.nombre + (x.precio ? ' (' + x.precio + ')' : '')); });
     else lineas.push('• Una valoración con la doctora');
-    lineas.push('Sede: ' + d.get('sede') + '.');
-    if ((d.get('dia') || '').trim()) lineas.push('Día que prefiero: ' + d.get('dia').trim() + '.');
-    copiaReserva({ nombre: (d.get('nombre') || '').trim(), sede: d.get('sede'), dia: (d.get('dia') || '').trim(), tratamientos: lista.map(function (x) { return x.id; }), origen: 'carrito' });
+    var sede = elegida ? elegida.sede : d.get('sede'), dia = (d.get('dia') || '').trim();
+    lineas.push('Sede: ' + sede + '.');
+    if (elegida) {
+      dia = elegida.dia + ' (' + elegida.fecha.split('-').reverse().join('/') + ') a las ' + elegida.hora;
+      lineas.push('Día y hora: ' + dia + '.');
+    } else if (dia) lineas.push('Día que prefiero: ' + dia + '.');
+    if (d.get('cambiar') && persona && persona.cita) lineas.push('Es para cambiar mi cita del ' + persona.cita.dia + ' a las ' + persona.cita.hora + '.');
+    copiaReserva({ nombre: (d.get('nombre') || '').trim(), sede: sede, dia: dia, tratamientos: lista.map(function (x) { return x.id; }), origen: 'carrito' });
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
   });
 
