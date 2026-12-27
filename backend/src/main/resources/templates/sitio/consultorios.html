@@ -18,7 +18,7 @@
     <div class="motivos" role="group" aria-label="Qué te gustaría tratar"><button th:each="m, i : ${motivos}" type="button" class="motivo" th:attr="data-motivo=${i.index},aria-pressed=${i.first}" th:text="${m.texto}">Motivo</button></div>
     <h3 id="elige-donde">Elige dónde</h3>
     <div th:each="m, i : ${motivos}" class="opciones" th:attr="data-opciones=${i.index},hidden=${i.first} ? null : 'hidden'">
-      <th:block th:each="c : ${consultorios}" th:if="${m.grupo == null or c.atiendeGrupo(catalogo, m.grupo)}" th:with="promo=${m.grupo == null ? null : c.promoDe(catalogo, m.grupo)}">
+      <th:block th:each="c : ${consultorios}" th:if="${c.atiendeMotivo(catalogo, m)}" th:with="promo=${m.grupo == null ? null : c.promoDe(catalogo, m.grupo)}">
       <a class="opcion" th:href="${promo != null ? c.loQuiero(promo.tratamiento) : c.quiero(m.pedido)}" target="_blank" rel="noopener">
         <strong th:text="${c.nombre}">Consultorio</strong>
         <span class="cuando" th:text="${c.horario}">Horario</span>
@@ -52,9 +52,12 @@
       <a th:if="${c.video != null}" class="camino" th:href="${c.video}" target="_blank" rel="noopener">Ver el camino en video</a>
     </aside>
     <div class="oferta">
-      <th:block th:if="${!promos.isEmpty()}">
+      <th:block th:if="${!promos.isEmpty() or c.promoPropia != null}">
       <h3>Promociones aquí</h3>
       <div class="promos-sede">
+        <article th:if="${c.promoPropia != null}" class="promo-sede"><h4 th:text="${c.promoPropia}">Promoción</h4>
+          <p>La consulta cuesta [[${c.consulta}]]. Si realizas el tratamiento, no te la cobramos.</p>
+          <a class="boton boton-wa boton-chico" th:href="${c.agendar()}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Agendar</a></article>
         <article th:each="p : ${promos}" class="promo-sede"><h4 th:text="${p.titulo}">Promo</h4>
           <div class="precio" th:attr="data-precio-de=${p.tratamiento.id}">[[${p.tratamiento.precio}]]<small th:text="${p.tratamiento.notaCorta}">nota</small></div>
           <ul><li th:each="x : ${p.incluye}" th:text="${x}">Incluye</li></ul>
@@ -70,9 +73,9 @@
           <a th:href="${c.loQuiero(t)}" target="_blank" rel="noopener" th:attr="aria-label=|Lo quiero: ${t.nombre} en ${c.nombre}|"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a></li></ul>
       </details>
       </th:block>
-      <div th:if="${grupos.isEmpty()}" class="solo-consulta"><h3>Consulta con la doctora</h3>
-        <p>La doctora te evalúa y te dice qué tratamiento necesitas y dónde te conviene hacerlo.</p>
-        <p>Los tratamientos se hacen en <a href="#top-center">Top Center</a>, y los de piso pélvico también en <a href="#incor">Clínica INCOR</a>.</p></div>
+      <div th:if="${promos.isEmpty()}" class="solo-consulta">
+        <p>En la consulta, la doctora te evalúa y te dice qué necesitas.</p>
+        <p>Los demás tratamientos se hacen en <a href="#top-center">Top Center</a>, y los de piso pélvico también en <a href="#incor">Clínica INCOR</a>.</p></div>
     </div>
   </div>
 </div></section>

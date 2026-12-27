@@ -21,22 +21,28 @@ import java.util.Locale;
  * @param llegada  qué hacer al llegar
  * @param horario  días y horas en una frase
  * @param video    video de la doctora que muestra el camino, o {@code null}
+ * @param promoPropia promoción del consultorio que no depende de un tratamiento, o {@code null}
  * @param consulta precio de la consulta
  */
 public record Consultorio(String id, String clave, String nombre, String color, String resumen, String lugar,
-                          String llegada, String horario, String mapa, String video, String consulta, String notaConsulta) {
+                          String llegada, String horario, String mapa, String video, String consulta, String notaConsulta,
+                          String promoPropia) {
 
-    /** Lo que la gente busca, con sus palabras, y el grupo del catálogo que lo resuelve ({@code null} = no sabe). */
-    public record Motivo(String grupo, String texto, String pedido) {
+    /**
+     * Lo que la gente busca, con sus palabras, y el grupo del catálogo que lo resuelve ({@code null} = no sabe).
+     * Con {@code tratamiento}, solo salen los consultorios que hacen ese tratamiento.
+     */
+    public record Motivo(String grupo, String tratamiento, String texto, String pedido) {
     }
 
     public static final List<Motivo> MOTIVOS = List.of(
-            new Motivo("piso-pelvico", "Escapes de orina o piso pélvico", "Piso pélvico"),
-            new Motivo("peso", "Bajar de peso", "Control de peso (Tirse)"),
-            new Motivo("facial", "Rostro y arrugas", "Estética facial"),
-            new Motivo("corporal", "Grasa y flacidez", "Estética corporal"),
-            new Motivo("rehabilitacion", "Dolor o una lesión", "Fisioterapia y rehabilitación"),
-            new Motivo(null, "No sé, quiero una consulta", "Una consulta con la doctora"));
+            new Motivo("piso-pelvico", "piso-pelvico", "Escapes de orina o piso pélvico", "Piso pélvico"),
+            new Motivo("peso", null, "Bajar de peso", "Control de peso (Tirse)"),
+            new Motivo("facial", null, "Rostro y arrugas", "Estética facial"),
+            new Motivo("corporal", null, "Grasa y flacidez", "Estética corporal"),
+            new Motivo("rehabilitacion", null, "Dolor o una lesión", "Fisioterapia y rehabilitación"),
+            new Motivo("piso-pelvico", "laser-vaginal", "Sequedad íntima o láser", "Láser vaginal"),
+            new Motivo(null, null, "No sé, quiero una consulta", "Una consulta con la doctora"));
 
     /** En el orden en que se muestran. */
     public static final List<Consultorio> TODOS = List.of(
@@ -46,21 +52,22 @@ public record Consultorio(String id, String clave, String nombre, String color, 
                     "Sube al piso 13. El consultorio es casi el último, de color naranja.",
                     "Lunes, miércoles, viernes y sábado de 18:30 a 22:00",
                     "https://maps.app.goo.gl/F8XwXMzSdWx75d3q7", "https://www.tiktok.com/@sentirseunica/video/7680283687312821524",
-                    "Bs 250", "No se cobra si realizas el tratamiento."),
+                    "Bs 250", "No se cobra si realizas el tratamiento.", null),
             new Consultorio("incor", "incor", "Clínica INCOR", "oro",
-                    "Piso pélvico por la mañana, con evaluación y primera sesión en la misma visita.",
+                    "Piso pélvico por la mañana. No pagas la consulta si te haces el tratamiento.",
                     "Clínica INCOR, Centro de la Mujer",
                     "Ve al Centro de la Mujer y pregunta por la Dra. Giovanna Daza.",
                     "Lunes, miércoles y viernes de 10:30 a 12:00",
                     "https://maps.app.goo.gl/4UD5dZ7rjZDpFFFZ8", null,
-                    "Bs 250", "No se cobra si realizas el tratamiento."),
+                    "Bs 250", "No se cobra si realizas el tratamiento.",
+                    "No pagas la consulta si te haces el tratamiento"),
             new Consultorio("cies", "cies", "CIES Regional", "cafe",
-                    "Consultas con la doctora a primera hora.",
+                    "Consultas y láser vaginal a primera hora.",
                     "CIES Regional, piso 3, consultorio 315",
                     "Saca tu ficha en ventanilla y ve al consultorio 315, en el piso 3.",
                     "De 08:00 a 10:00",
                     "https://maps.app.goo.gl/ho6TheHHByWx1rhr6", null,
-                    "Bs 180", "Incluye una muestra médica."));
+                    "Bs 180", "Incluye una muestra médica.", null));
 
     public boolean atiende(TratamientoVista t) {
         return t.sedes() != null && t.sedes().toLowerCase(Locale.ROOT).contains(clave);
@@ -85,9 +92,11 @@ public record Consultorio(String id, String clave, String nombre, String color, 
         return WhatsApp.enlace(WhatsApp.mensajeLoQuiero(t.nombre() + " en " + nombre, t.precio()));
     }
 
-    /** Si aquí se hace algo de ese grupo del catálogo. */
-    public boolean atiendeGrupo(CatalogoVista catalogo, String grupoId) {
-        return grupos(catalogo).stream().anyMatch(g -> g.id().equals(grupoId));
+    /** Si aquí se atiende ese motivo. */
+    public boolean atiendeMotivo(CatalogoVista catalogo, Motivo m) {
+        return m.grupo() == null || grupos(catalogo).stream().filter(g -> g.id().equals(m.grupo()))
+                .flatMap(g -> g.tratamientos().stream())
+                .anyMatch(t -> m.tratamiento() == null || m.tratamiento().equals(t.id()));
     }
 
     /** La promoción de ese grupo que se puede hacer aquí, o {@code null}. */
