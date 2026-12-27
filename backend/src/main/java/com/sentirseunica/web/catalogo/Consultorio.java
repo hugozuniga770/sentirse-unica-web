@@ -20,12 +20,14 @@ import java.util.Locale;
  * @param lugar    dirección o, si no la tenemos, el nombre del lugar
  * @param llegada  qué hacer al llegar
  * @param horario  días y horas en una frase
+ * @param turnos   lo mismo para «¿Dónde está la doctora?»: días (0 domingo … 6 sábado) y horas, por ejemplo
+ *                 {@code "1,3,5 10:30-12:00"}; {@code null} si no sabemos los días
  * @param video    video de la doctora que muestra el camino, o {@code null}
  * @param promoPropia promoción del consultorio que no depende de un tratamiento, o {@code null}
  * @param consulta precio de la consulta
  */
 public record Consultorio(String id, String clave, String nombre, String color, String resumen, String lugar,
-                          String llegada, String horario, String mapa, String video, String consulta, String notaConsulta,
+                          String llegada, String horario, String turnos, String mapa, String video, String consulta, String notaConsulta,
                           String promoPropia) {
 
     /**
@@ -50,14 +52,14 @@ public record Consultorio(String id, String clave, String nombre, String color, 
                     "El consultorio principal: fisioterapia, piso pélvico, estética y control de peso.",
                     "Av. Beni #142, entre 1er y 2do anillo. Edificio Top Center, piso 13, oficina B",
                     "Sube al piso 13. El consultorio es casi el último, de color naranja.",
-                    "Lunes, miércoles, viernes y sábado de 18:30 a 22:00",
+                    "Lunes, miércoles, viernes y sábado de 18:30 a 22:00", "1,3,5,6 18:30-22:00",
                     "https://maps.app.goo.gl/F8XwXMzSdWx75d3q7", "https://www.tiktok.com/@sentirseunica/video/7680283687312821524",
                     "Bs 250", "No se cobra si realizas el tratamiento.", null),
             new Consultorio("incor", "incor", "Clínica INCOR", "oro",
                     "Piso pélvico por la mañana. No pagas la consulta si te haces el tratamiento.",
                     "Clínica INCOR, Centro de la Mujer",
                     "Ve al Centro de la Mujer y pregunta por la Dra. Giovanna Daza.",
-                    "Lunes, miércoles y viernes de 10:30 a 12:00",
+                    "Lunes, miércoles y viernes de 10:30 a 12:00", "1,3,5 10:30-12:00",
                     "https://maps.app.goo.gl/4UD5dZ7rjZDpFFFZ8", null,
                     "Bs 250", "No se cobra si realizas el tratamiento.",
                     "No pagas la consulta si te haces el tratamiento"),
@@ -65,7 +67,7 @@ public record Consultorio(String id, String clave, String nombre, String color, 
                     "Consultas y láser vaginal a primera hora.",
                     "CIES Regional, piso 3, consultorio 315",
                     "Saca tu ficha en ventanilla y ve al consultorio 315, en el piso 3.",
-                    "De 08:00 a 10:00",
+                    "De 08:00 a 10:00", "1,3,5 08:00-10:00",
                     "https://maps.app.goo.gl/ho6TheHHByWx1rhr6", null,
                     "Bs 180", "Incluye una muestra médica.", null));
 

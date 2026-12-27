@@ -44,6 +44,7 @@ La web de la Dra. Giovanna Daza vende con dos pilares, **Fisioterapia** y **Est�
 | WEB-RF-33 | Traduce la `DATABASE_URL` de Neon (`postgresql://…`) a JDBC con SSL, y usa su propio esquema `web` para no chocar con las tablas del bot |
 | WEB-RF-34 | «Consultorios»: Top Center, Clínica INCOR y CIES Regional, en ese orden, cada uno con dirección, horario, consulta, promociones y tratamientos. Lo que se hace en cada uno sale del campo `sedes` del catálogo; los datos de cada lugar, de `Consultorio.java`. Enlaces cortos para las redes: `/topcenter`, `/incor` y `/cies` |
 | WEB-RF-35 | «Consultorios» empieza con «¿Qué te gustaría tratar?»: la persona elige el motivo y ve solo los consultorios donde se atiende, con horario, precio y WhatsApp ya escrito. En el celular hay una barra fija para agendar |
+| WEB-RF-36 | «¿Dónde está la doctora?», en la portada y en «Consultorios»: según la hora de Bolivia y el horario de cada consultorio, dice dónde atiende ahora o el siguiente turno, con «Reservar ahí» y «Estoy cerca» (WhatsApp con el pedido escrito) y «Llamar». El 25/06 no se atiende. Los turnos salen de `Consultorio.java` |
 
 ## 2. Cómo funciona
 

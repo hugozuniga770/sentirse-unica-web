@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=7">
+<link rel="stylesheet" href="css/estilos.css?v=8">
 </head>
 
 <body>
@@ -164,8 +164,20 @@
 <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
 <a class="wa-flotante" th:href="${enlaces.wa('Hola, quiero información')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <script type="application/json" id="datos-tratamientos" th:utext="${datosJson}"></script>
-<script src="js/sitio.js?v=6"></script>
+<script src="js/sitio.js?v=7"></script>
 </th:block>
 
+
+<!--/* «¿Dónde está la doctora?»: sitio.js lo llena con el horario de cada consultorio y la hora de Bolivia. Sin JavaScript no se ve. */-->
+<div th:fragment="ahora" class="ahora" id="ahora" hidden data-cerrados="06-25">
+  <span th:each="c : ${consultorios}" th:if="${c.turnos != null}" hidden th:attr="data-lugar=${c.nombre},data-turnos=${c.turnos}"></span>
+  <p class="ahora-lugar"><strong data-ahora="lugar"></strong><span data-ahora="cuando"></span></p>
+  <div class="ahora-botones">
+    <a class="boton boton-wa boton-chico" data-ahora="reservar" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Reservar ahí</a>
+    <a class="boton boton-borde boton-chico" data-ahora="cerca" target="_blank" rel="noopener"><svg class="icono"><use href="#i-pin"/></svg>Estoy cerca</a>
+    <a class="boton boton-borde boton-chico" href="tel:+59175013150"><svg class="icono"><use href="#i-tel"/></svg>Llamar</a>
+  </div>
+  <p class="ahora-nota">Es su horario de siempre. Atiende con cita: escríbele o llámala antes de ir.</p>
+</div>
 </body>
 </html>

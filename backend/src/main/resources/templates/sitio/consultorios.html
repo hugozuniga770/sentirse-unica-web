@@ -11,6 +11,7 @@
   <div class="aparece visible">
     <h1>Agenda en tu consultorio <span class="script">más cercano</span></h1>
     <p>Elige y se abre WhatsApp con tu pedido escrito. La Dra. Giovanna Daza te confirma la hora.</p>
+    <div th:replace="~{sitio/base :: ahora}"></div>
     <picture th:replace="~{sitio/base :: foto('doctora-consultorio', 'La Dra. Giovanna Daza en su consultorio de Top Center', false)}"></picture>
   </div>
   <div class="buscador" id="agenda">
