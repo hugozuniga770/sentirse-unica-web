@@ -169,6 +169,46 @@
     if (buscador) new IntersectionObserver(function (en) { barra.classList.toggle('oculta', en[0].isIntersecting); }).observe(buscador);
   }
 
+  // ---------- «¿Dónde está la doctora?»: el consultorio de ahora o el siguiente, con la hora de Bolivia (UTC-4) ----------
+  var ahora = document.getElementById('ahora');
+  if (ahora) {
+    var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    var cerrados = (ahora.getAttribute('data-cerrados') || '').split(',');
+    var turnos = [];
+    ahora.querySelectorAll('[data-turnos]').forEach(function (el) {
+      var p = el.getAttribute('data-turnos').split(' '), h = p[1].split('-');
+      p[0].split(',').forEach(function (d) { turnos.push({ dia: +d, desde: h[0], hasta: h[1], lugar: el.getAttribute('data-lugar') }); });
+    });
+    var porHora = turnos.slice().sort(function (a, b) { return a.desde < b.desde ? -1 : 1; });  // hoy, el que sigue; otro día, primero el consultorio principal y al lado los demás
+    var parte = function (n) { return ahora.querySelector('[data-ahora="' + n + '"]'); };
+    var ubicar = function () {
+      var bolivia = new Date(Date.now() - 4 * 3600000), hora = bolivia.toISOString().slice(11, 16), t = null, en = 0;
+      for (; en < 8 && !t; en++) {
+        var fecha = new Date(bolivia.getTime() + en * 86400000);
+        if (cerrados.indexOf(fecha.toISOString().slice(5, 10)) >= 0) continue;
+        t = (en ? turnos : porHora).filter(function (x) { return x.dia === fecha.getUTCDay() && (en > 0 || x.hasta > hora); })[0];
+        if (t) break;
+      }
+      ahora.hidden = !t;
+      if (!t) return;
+      var ya = en === 0 && t.desde <= hora;
+      var dia = en === 0 ? 'hoy' : en === 1 ? 'mañana' : 'el ' + DIAS[t.dia];
+      ahora.classList.toggle('abierta', ya);
+      parte('lugar').textContent = ya ? 'La doctora está ahora en ' + t.lugar
+        : dia.charAt(0).toUpperCase() + dia.slice(1) + ' la doctora estará en ' + t.lugar;
+      var otros = en === 0 ? [] : porHora.filter(function (x) { return x.dia === t.dia && x !== t; })
+        .map(function (x) { return x.lugar + ' de ' + x.desde + ' a ' + x.hasta; });
+      parte('cuando').textContent = ya ? 'Hasta las ' + t.hasta
+        : 'De ' + t.desde + ' a ' + t.hasta + (otros.length ? '. También en ' + otros.join(' y en ') : '');
+      var wa = function (texto) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(texto); };
+      parte('reservar').href = wa('Hola, vi en la página web y quiero una cita en ' + t.lugar + ' ' + dia + ', entre las ' + t.desde + ' y las ' + t.hasta + '. ¿Qué hora me dan?');
+      parte('cerca').hidden = en > 0;
+      parte('cerca').href = wa('Hola, vi en la página web que la doctora ' + (ya ? 'está' : 'estará hoy') + ' en ' + t.lugar + '. Estoy cerca y quiero pasar ' + (ya ? 'ahora' : 'hoy') + '. ¿Me puede atender?');
+    };
+    ubicar();
+    setInterval(ubicar, 60000);
+  }
+
   // ---------- formulario de contacto ----------
   var fc = document.getElementById('formulario-cita');
   if (fc) fc.addEventListener('submit', function (e) {

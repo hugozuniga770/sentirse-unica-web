@@ -2,12 +2,14 @@ package com.sentirseunica.web;
 
 import com.sentirseunica.web.catalogo.ArmadorCatalogo;
 import com.sentirseunica.web.catalogo.CatalogoVista;
+import com.sentirseunica.web.catalogo.Consultorio;
 import com.sentirseunica.web.catalogo.LectorCatalogo;
 import com.sentirseunica.web.config.BaseDeDatosDesdeUrl;
 import com.sentirseunica.web.generador.RenderizadorSitio;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -72,6 +74,18 @@ class SitioTest {
     private static String opciones(String html, int i) {
         int a = html.indexOf("data-opciones=\"" + i + "\""), b = html.indexOf("data-opciones=\"" + (i + 1) + "\"");
         return html.substring(a, b > 0 ? b : html.indexOf("</section>", a));
+    }
+
+    @Test
+    @DisplayName("WEB-RF-36 · la portada y Consultorios traen el horario de cada consultorio para decir dónde está la doctora")
+    void ahora() {
+        var paginas = new RenderizadorSitio("", 2026).paginas(vista);
+        for (String p : List.of("index.html", "consultorios.html")) {
+            assertThat(paginas.get(p)).containsOnlyOnce("id=\"ahora\"")
+                    .contains("data-turnos=\"1,3,5,6 18:30-22:00\"", "data-turnos=\"1,3,5 10:30-12:00\"", "data-turnos=\"1,3,5 08:00-10:00\"");
+        }
+        assertThat(paginas.get("tratamientos.html")).doesNotContain("id=\"ahora\"");
+        Consultorio.TODOS.forEach(c -> assertThat(c.horario()).contains(c.turnos().substring(c.turnos().indexOf(' ') + 1).split("-")));
     }
 
     @Test

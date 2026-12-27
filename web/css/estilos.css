@@ -312,6 +312,14 @@ footer a:hover{color:#fff}
 .agenda .contenedor{align-items:start;padding:48px 0 56px}
 .agenda h1{font-size:clamp(2.6rem,5vw,4.2rem)}
 .agenda picture img{margin-top:30px}
+.ahora{background:#fff;border:1.5px solid var(--linea);border-radius:18px;padding:18px 20px;margin:26px 0;max-width:620px}
+.ahora[hidden],.ahora [hidden]{display:none}
+.ahora p.ahora-lugar{margin:0}
+.ahora-lugar strong{display:block;font-family:var(--titulo);font-size:1.6rem;line-height:1.15;color:var(--cafe)}
+.ahora.abierta .ahora-lugar strong{color:#197f43}
+.ahora-botones{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+.ahora .boton-wa{background:#197f43}
+.ahora p.ahora-nota{margin:0;font-size:.9rem;color:var(--cafe-2)}
 .buscador{background:#fff;border-radius:var(--radio);padding:32px;box-shadow:var(--sombra);scroll-margin-top:100px}
 .buscador h2{font-size:2.1rem}
 .buscador h3{font-size:1.5rem;margin:26px 0 12px;scroll-margin-top:100px}
