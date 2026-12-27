@@ -51,9 +51,11 @@ class SitioTest {
         String enTop = html.substring(top, incor), enIncor = html.substring(incor, cies);
         String enCies = html.substring(cies, html.indexOf("</section>", cies));
         assertThat(enTop).contains("data-ver=\"tirse\"", "data-ver=\"botox\"", "data-ver=\"piso-pelvico\"", "18:30 a 22:00");
-        assertThat(enIncor).contains("data-ver=\"piso-pelvico\"", "data-ver=\"post-prostata\"", "10:30 a 12:00", "en%20Cl%C3%ADnica%20INCOR")
+        assertThat(enIncor).contains("data-ver=\"piso-pelvico\"", "data-ver=\"post-prostata\"", "10:30 a 12:00", "en%20Cl%C3%ADnica%20INCOR",
+                        "No pagas la consulta si te haces el tratamiento")
                 .doesNotContain("tirse", "botox");
-        assertThat(enCies).contains("Bs 180", "consultorio 315").doesNotContain("data-ver=", "Promociones aquí");
+        assertThat(enCies).contains("Bs 180", "consultorio 315", "data-ver=\"laser-vaginal\"")
+                .doesNotContain("data-ver=\"piso-pelvico\"", "Promociones aquí");
         assertThat(html.substring(html.indexOf("</section>", cies))).contains("data-ver=\"domicilio\"");
     }
 
@@ -63,7 +65,8 @@ class SitioTest {
         String html = new RenderizadorSitio("", 2026).paginas(vista).get("consultorios.html");
         assertThat(opciones(html, 0)).contains("<strong>Top Center</strong>", "<strong>Clínica INCOR</strong>", "Bs 250").doesNotContain("CIES");
         assertThat(opciones(html, 1)).contains("<strong>Top Center</strong>", "Bs 350").doesNotContain("INCOR", "CIES");
-        assertThat(opciones(html, 5)).containsSubsequence("<strong>Top Center</strong>", "<strong>Clínica INCOR</strong>", "<strong>CIES Regional</strong>");
+        assertThat(opciones(html, 5)).contains("<strong>CIES Regional</strong>").doesNotContain("Top Center", "INCOR");
+        assertThat(opciones(html, 6)).containsSubsequence("<strong>Top Center</strong>", "<strong>Clínica INCOR</strong>", "<strong>CIES Regional</strong>");
     }
 
     private static String opciones(String html, int i) {

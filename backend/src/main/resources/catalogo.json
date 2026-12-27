@@ -36,7 +36,7 @@
           ],
           "precio": null,
           "nota": "La doctora te indica el plan y su costo en la valoración.",
-          "sedes": null,
+          "sedes": "CIES Regional",
           "promocion": false,
           "orden": 2
         },

@@ -317,6 +317,7 @@ footer a:hover{color:#fff}
 .buscador h3{font-size:1.5rem;margin:26px 0 12px;scroll-margin-top:100px}
 .motivos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
 .motivo{min-height:56px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--durazno-2);background:var(--crema);color:var(--cafe);font:500 1rem/1.3 var(--texto);text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.motivo:last-child:nth-child(odd){grid-column:1/-1}
 .motivo:hover{border-color:var(--naranja)}
 .motivo[aria-pressed=true]{background:var(--cafe);border-color:var(--cafe);color:#fff}
 .opciones{display:grid;gap:12px}
@@ -366,6 +367,7 @@ footer a:hover{color:#fff}
 .lista-sede li .precio.cotizar{font-weight:400;font-size:.9rem;color:var(--cafe-2)}
 .lista-sede li .precio small{display:none}
 .lista-sede li a{display:inline-flex;align-items:center;gap:6px;color:#157a3e;font-weight:600;font-size:.92rem;text-decoration:none;padding:10px 0;white-space:nowrap}
+.solo-consulta{margin-top:24px}
 .solo-consulta p{color:var(--cafe-2);max-width:560px;margin-bottom:12px}
 .solo-consulta a{color:var(--naranja-osc);font-weight:600}
 .tarjetas.centradas{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),380px));justify-content:center}
