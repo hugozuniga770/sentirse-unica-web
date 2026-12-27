@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--/* Los consultorios: dónde quedan, qué se hace y qué promociones hay en cada uno. Los datos salen de Consultorio.java y del catálogo. */-->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{sitio/base :: cabeza}"></head>
+<body class="con-barra">
+<th:block th:replace="~{sitio/base :: iconos}"/>
+<th:block th:replace="~{sitio/base :: menu}"/>
+<main>
+
+<section class="cabecera agenda"><div class="contenedor">
+  <div class="aparece visible">
+    <h1>Agenda en tu consultorio <span class="script">más cercano</span></h1>
+    <p>Elige y se abre WhatsApp con tu pedido escrito. La Dra. Giovanna Daza te confirma la hora.</p>
+    <picture th:replace="~{sitio/base :: foto('doctora-consultorio', 'La Dra. Giovanna Daza en su consultorio de Top Center', false)}"></picture>
+  </div>
+  <div class="buscador" id="agenda">
+    <h2>¿Qué te gustaría tratar?</h2>
+    <div class="motivos" role="group" aria-label="Qué te gustaría tratar"><button th:each="m, i : ${motivos}" type="button" class="motivo" th:attr="data-motivo=${i.index},aria-pressed=${i.first}" th:text="${m.texto}">Motivo</button></div>
+    <h3 id="elige-donde">Elige dónde</h3>
+    <div th:each="m, i : ${motivos}" class="opciones" th:attr="data-opciones=${i.index},hidden=${i.first} ? null : 'hidden'">
+      <th:block th:each="c : ${consultorios}" th:if="${m.grupo == null or c.atiendeGrupo(catalogo, m.grupo)}" th:with="promo=${m.grupo == null ? null : c.promoDe(catalogo, m.grupo)}">
+      <a class="opcion" th:href="${promo != null ? c.loQuiero(promo.tratamiento) : c.quiero(m.pedido)}" target="_blank" rel="noopener">
+        <strong th:text="${c.nombre}">Consultorio</strong>
+        <span class="cuando" th:text="${c.horario}">Horario</span>
+        <span th:if="${promo != null}" class="cuanto"><b th:text="${promo.tratamiento.precio}">Bs</b> [[${promo.titulo}]]</span>
+        <span th:unless="${promo != null}" class="cuanto"><b th:text="${c.consulta}">Bs</b> la consulta. [[${c.notaConsulta}]]</span>
+        <span class="ir"><svg class="icono"><use href="#i-wa"/></svg>Agendar</span></a>
+      </th:block>
+    </div>
+  </div>
+</div></section>
+
+<section class="despues"><div class="contenedor">
+  <h2>Qué pasa después de escribir</h2>
+  <ol><li><strong>Te respondemos por WhatsApp</strong> con el precio y los horarios.</li>
+    <li><strong>La doctora te confirma</strong> el día y la hora. En Top Center, la primera cita se reserva pagando por adelantado con QR.</li>
+    <li><strong>Te evalúa primero</strong> y te dice qué necesitas antes de empezar.</li></ol>
+</div></section>
+
+<section th:each="c : ${consultorios}" class="seccion consultorio" th:classappend="${c.color}" th:id="${c.id}" th:attr="data-barra=${c.nombre},data-barra-wa=${c.agendar()}" th:with="promos=${c.promos(catalogo)}, grupos=${c.grupos(catalogo)}"><div class="contenedor">
+  <div class="consultorio-titulo"><h2 th:text="${c.nombre}">Consultorio</h2><p th:text="${c.resumen}">Resumen</p></div>
+  <div class="consultorio-cuerpo">
+    <aside class="ficha">
+      <dl>
+        <dt>Dónde</dt><dd th:text="${c.lugar}">Dirección</dd>
+        <dt>Al llegar</dt><dd th:text="${c.llegada}">Indicaciones</dd>
+        <dt>Horario</dt><dd>[[${c.horario}]], siempre con cita</dd>
+        <dt>Consulta</dt><dd><strong th:text="${c.consulta}">Bs</strong> [[${c.notaConsulta}]]</dd>
+      </dl>
+      <a class="boton boton-wa" th:href="${c.agendar()}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Agendar aquí</a>
+      <a class="boton boton-borde" th:href="${c.mapa}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-pin"/></svg>Cómo llegar</a>
+      <a th:if="${c.video != null}" class="camino" th:href="${c.video}" target="_blank" rel="noopener">Ver el camino en video</a>
+    </aside>
+    <div class="oferta">
+      <th:block th:if="${!promos.isEmpty()}">
+      <h3>Promociones aquí</h3>
+      <div class="promos-sede">
+        <article th:each="p : ${promos}" class="promo-sede"><h4 th:text="${p.titulo}">Promo</h4>
+          <div class="precio" th:attr="data-precio-de=${p.tratamiento.id}">[[${p.tratamiento.precio}]]<small th:text="${p.tratamiento.notaCorta}">nota</small></div>
+          <ul><li th:each="x : ${p.incluye}" th:text="${x}">Incluye</li></ul>
+          <a class="boton boton-wa boton-chico" th:href="${c.loQuiero(p.tratamiento)}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a></article>
+      </div>
+      </th:block>
+      <th:block th:if="${!grupos.isEmpty()}">
+      <h3>Tratamientos aquí</h3>
+      <details th:each="g, i : ${grupos}" class="lista-sede" th:attr="open=${i.first} ? 'open' : null"><summary><span>[[${g.titulo}]] <small th:text="${g.tratamientos.size()}">0</small></span></summary>
+        <ul><li th:each="t : ${g.tratamientos}">
+          <button type="button" th:attr="data-ver=${t.id}" th:text="${t.nombre}">Tratamiento</button>
+          <span class="precio" th:classappend="${t.tienePrecio()} ? '' : 'cotizar'" th:attr="data-precio-de=${t.id}" th:text="${t.tienePrecio()} ? ${t.precio} : 'Según valoración'">Bs</span>
+          <a th:href="${c.loQuiero(t)}" target="_blank" rel="noopener" th:attr="aria-label=|Lo quiero: ${t.nombre} en ${c.nombre}|"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a></li></ul>
+      </details>
+      </th:block>
+      <div th:if="${grupos.isEmpty()}" class="solo-consulta"><h3>Consulta con la doctora</h3>
+        <p>La doctora te evalúa y te dice qué tratamiento necesitas y dónde te conviene hacerlo.</p>
+        <p>Los tratamientos se hacen en <a href="#top-center">Top Center</a>, y los de piso pélvico también en <a href="#incor">Clínica INCOR</a>.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="seccion"><div class="contenedor">
+  <div class="encabezado aparece"><h2>Lo cuentan sus pacientes</h2><p>Videos del TikTok de la doctora. Cada caso es distinto: en tu valoración te dice qué puedes esperar tú.</p></div>
+  <div class="casos">
+    <article class="caso aparece"><h4>«Duermo toda la noche»</h4><p>Llegó con un dolor de 10 de 10, derivado por su traumatóloga. Ya no toma analgésicos y recuperó buena parte de sus actividades.</p><a href="https://www.tiktok.com/@sentirseunica/video/7713733179181485333" target="_blank" rel="noopener">Ver el video</a></article>
+    <article class="caso aparece"><h4>Marcial, del equipo Rodcaz</h4><p>El dolor de rodilla no lo dejaba correr al cien. Llegó recomendado por un compañero y volvió a hacer los ejercicios que no podía.</p><a href="https://www.tiktok.com/@sentirseunica/video/7701724051156471060" target="_blank" rel="noopener">Ver el video</a></article>
+    <article class="caso aparece"><h4>Desde Montero</h4><p>Una paciente con fractura de radio, recomendada por su cirujano, recuperó el movimiento de los dedos y la mano.</p><a href="https://www.tiktok.com/@sentirseunica/video/7703978125180554516" target="_blank" rel="noopener">Ver el video</a></article>
+  </div>
+</div></section>
+
+<section class="seccion fondo-durazno"><div class="contenedor">
+  <div class="encabezado aparece"><h2>Antes de escribirnos</h2></div>
+  <div class="preguntas aparece">
+    <details><summary>Me da vergüenza hablar de esto</summary><p>No tienes por qué. Cuéntaselo a la doctora con tus propias palabras: te atiende con confianza y privacidad.</p></details>
+    <details><summary>¿Duele el tratamiento de piso pélvico?</summary><p>La silla electromagnética no duele. Te sientas vestida y el equipo trabaja solo, graduado por la doctora.</p></details>
+    <details><summary>¿Qué incluyen los Bs 250 de piso pélvico?</summary><p>La evaluación y la primera sesión, con el equipo que la doctora elija para ti. Las siguientes cuestan Bs 250 cada una.</p></details>
+    <details><summary>¿La consulta se paga aparte?</summary><p>En Top Center y en Clínica INCOR cuesta Bs 250 y no se cobra si realizas el tratamiento. En CIES cuesta Bs 180 e incluye una muestra médica.</p></details>
+  </div>
+</div></section>
+
+<section th:if="${!sinConsultorio.isEmpty()}" class="seccion"><div class="contenedor">
+  <div class="encabezado aparece"><h2>También se coordinan contigo</h2><p>Escríbenos y te decimos dónde y cuándo.</p></div>
+  <div class="tarjetas centradas"><th:block th:each="t : ${sinConsultorio}"><article th:replace="~{sitio/base :: tarjeta(${t})}"></article></th:block></div>
+</div></section>
+<section th:replace="~{sitio/base :: llamado}"></section>
+</main>
+<a class="barra-agendar" id="barra-agendar" href="#agenda"><svg class="icono"><use href="#i-wa"/></svg><span>Agendar por WhatsApp</span></a>
+<th:block th:replace="~{sitio/base :: pie}"/>
+</body>
+</html>

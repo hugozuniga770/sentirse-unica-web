@@ -2,6 +2,7 @@ package com.sentirseunica.web.generador;
 
 import com.sentirseunica.web.catalogo.CatalogoArchivo;
 import com.sentirseunica.web.catalogo.CatalogoVista;
+import com.sentirseunica.web.catalogo.Consultorio;
 import com.sentirseunica.web.catalogo.LectorCatalogo;
 import com.sentirseunica.web.catalogo.WhatsApp;
 import org.thymeleaf.context.Context;
@@ -26,6 +27,7 @@ public class RenderizadorSitio {
     /** Menú principal, en orden. */
     public static final List<Enlace> NAV = List.of(
             new Enlace("index.html", "Inicio"),
+            new Enlace("consultorios.html", "Consultorios"),
             new Enlace("fisioterapia.html", "Fisioterapia"),
             new Enlace("faciales.html", "Faciales"),
             new Enlace("corporales.html", "Corporales"),
@@ -48,6 +50,9 @@ public class RenderizadorSitio {
     public static final String REDIRECCIONES = """
             /menu        /                     301
             /menu.html   /                     301
+            /topcenter   /consultorios.html#top-center 302
+            /incor       /consultorios.html#incor 302
+            /cies        /consultorios.html#cies 302
             /blog        /clinica.html#preguntas 301
             /blog.html   /clinica.html#preguntas 301
             """;
@@ -136,6 +141,11 @@ public class RenderizadorSitio {
                     Map.of("pilar", p, "grupos", catalogo.dePilar(e.getKey()), "otro", OTRO_PILAR.get(e.getKey()))));
         }
 
+        out.put("consultorios.html", render("sitio/consultorios", catalogo, datosJson, new Pagina(
+                "Consultorios en Santa Cruz: Top Center, INCOR y CIES | Sentirse Única",
+                "Dónde atiende la Dra. Giovanna Daza en Santa Cruz: direcciones, horarios, tratamientos y promociones en Top Center, Clínica INCOR y CIES Regional.",
+                "consultorios.html"), Map.of("sinConsultorio", Consultorio.sinConsultorio(catalogo), "motivos", Consultorio.MOTIVOS)));
+
         out.put("tratamientos.html", render("sitio/tratamientos", catalogo, datosJson, new Pagina(
                 "Todos los tratamientos y precios | Sentirse Única",
                 "Menú completo de tratamientos de Sentirse Única en Santa Cruz: fisioterapia, piso pélvico, estética facial y corporal, con precios.",
@@ -169,6 +179,7 @@ public class RenderizadorSitio {
         ctx.setVariable("catalogo", catalogo);
         ctx.setVariable("datosJson", datosJson);
         ctx.setVariable("nav", NAV);
+        ctx.setVariable("consultorios", Consultorio.TODOS);
         ctx.setVariable("fotos", FOTOS);
         ctx.setVariable("enlaces", new Enlaces());
         ctx.setVariable("api", api);
