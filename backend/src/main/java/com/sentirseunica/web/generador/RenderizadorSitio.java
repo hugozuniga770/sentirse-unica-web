@@ -144,7 +144,7 @@ public class RenderizadorSitio {
         out.put("consultorios.html", render("sitio/consultorios", catalogo, datosJson, new Pagina(
                 "Consultorios en Santa Cruz: Top Center, INCOR y CIES | Sentirse Única",
                 "Dónde atiende la Dra. Giovanna Daza en Santa Cruz: direcciones, horarios, tratamientos y promociones en Top Center, Clínica INCOR y CIES Regional.",
-                "consultorios.html"), Map.of("sinConsultorio", Consultorio.sinConsultorio(catalogo))));
+                "consultorios.html"), Map.of("sinConsultorio", Consultorio.sinConsultorio(catalogo), "motivos", Consultorio.MOTIVOS)));
 
         out.put("tratamientos.html", render("sitio/tratamientos", catalogo, datosJson, new Pagina(
                 "Todos los tratamientos y precios | Sentirse Única",

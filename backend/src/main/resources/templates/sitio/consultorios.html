@@ -2,22 +2,42 @@
 <!--/* Los consultorios: dónde quedan, qué se hace y qué promociones hay en cada uno. Los datos salen de Consultorio.java y del catálogo. */-->
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{sitio/base :: cabeza}"></head>
-<body>
+<body class="con-barra">
 <th:block th:replace="~{sitio/base :: iconos}"/>
 <th:block th:replace="~{sitio/base :: menu}"/>
 <main>
 
-<section class="cabecera"><div class="contenedor">
+<section class="cabecera agenda"><div class="contenedor">
   <div class="aparece visible">
-    <div class="migas"><a href="index.html">Inicio</a> › Consultorios</div>
-    <h1>¿Dónde te queda <span class="script">mejor?</span></h1>
-    <p>La Dra. Giovanna Daza atiende en tres lugares de Santa Cruz. Mira qué se hace en cada uno, sus promociones y cómo llegar.</p>
-    <nav class="saltos" aria-label="Elegir consultorio"><a th:each="c : ${consultorios}" th:href="|#${c.id}|"><strong th:text="${c.nombre}">Consultorio</strong><span th:text="${c.horario}">Horario</span></a></nav>
+    <h1>Agenda en tu consultorio <span class="script">más cercano</span></h1>
+    <p>Elige y se abre WhatsApp con tu pedido escrito. La Dra. Giovanna Daza te confirma la hora.</p>
+    <picture th:replace="~{sitio/base :: foto('doctora-consultorio', 'La Dra. Giovanna Daza en su consultorio de Top Center', false)}"></picture>
   </div>
-  <div class="aparece visible"><picture th:replace="~{sitio/base :: foto('doctora-consultorio', 'La Dra. Giovanna Daza en su consultorio de Top Center', false)}"></picture></div>
+  <div class="buscador" id="agenda">
+    <h2>¿Qué te gustaría tratar?</h2>
+    <div class="motivos" role="group" aria-label="Qué te gustaría tratar"><button th:each="m, i : ${motivos}" type="button" class="motivo" th:attr="data-motivo=${i.index},aria-pressed=${i.first}" th:text="${m.texto}">Motivo</button></div>
+    <h3 id="elige-donde">Elige dónde</h3>
+    <div th:each="m, i : ${motivos}" class="opciones" th:attr="data-opciones=${i.index},hidden=${i.first} ? null : 'hidden'">
+      <th:block th:each="c : ${consultorios}" th:if="${m.grupo == null or c.atiendeGrupo(catalogo, m.grupo)}" th:with="promo=${m.grupo == null ? null : c.promoDe(catalogo, m.grupo)}">
+      <a class="opcion" th:href="${promo != null ? c.loQuiero(promo.tratamiento) : c.quiero(m.pedido)}" target="_blank" rel="noopener">
+        <strong th:text="${c.nombre}">Consultorio</strong>
+        <span class="cuando" th:text="${c.horario}">Horario</span>
+        <span th:if="${promo != null}" class="cuanto"><b th:text="${promo.tratamiento.precio}">Bs</b> [[${promo.titulo}]]</span>
+        <span th:unless="${promo != null}" class="cuanto"><b th:text="${c.consulta}">Bs</b> la consulta. [[${c.notaConsulta}]]</span>
+        <span class="ir"><svg class="icono"><use href="#i-wa"/></svg>Agendar</span></a>
+      </th:block>
+    </div>
+  </div>
 </div></section>
 
-<section th:each="c : ${consultorios}" class="seccion consultorio" th:classappend="${c.color}" th:id="${c.id}" th:with="promos=${c.promos(catalogo)}, grupos=${c.grupos(catalogo)}"><div class="contenedor">
+<section class="despues"><div class="contenedor">
+  <h2>Qué pasa después de escribir</h2>
+  <ol><li><strong>Te respondemos por WhatsApp</strong> con el precio y los horarios.</li>
+    <li><strong>La doctora te confirma</strong> el día y la hora. En Top Center, la primera cita se reserva pagando por adelantado con QR.</li>
+    <li><strong>Te evalúa primero</strong> y te dice qué necesitas antes de empezar.</li></ol>
+</div></section>
+
+<section th:each="c : ${consultorios}" class="seccion consultorio" th:classappend="${c.color}" th:id="${c.id}" th:attr="data-barra=${c.nombre},data-barra-wa=${c.agendar()}" th:with="promos=${c.promos(catalogo)}, grupos=${c.grupos(catalogo)}"><div class="contenedor">
   <div class="consultorio-titulo"><h2 th:text="${c.nombre}">Consultorio</h2><p th:text="${c.resumen}">Resumen</p></div>
   <div class="consultorio-cuerpo">
     <aside class="ficha">
@@ -56,12 +76,32 @@
   </div>
 </div></section>
 
-<section th:if="${!sinConsultorio.isEmpty()}" class="seccion fondo-durazno"><div class="contenedor">
-  <div class="encabezado aparece"><h2>¿No sabes cuál elegir?</h2><p>Escríbenos qué te pasa y te decimos cuál te conviene. También por estos tratamientos, que se coordinan contigo:</p></div>
+<section class="seccion"><div class="contenedor">
+  <div class="encabezado aparece"><h2>Lo cuentan sus pacientes</h2><p>Videos del TikTok de la doctora. Cada caso es distinto: en tu valoración te dice qué puedes esperar tú.</p></div>
+  <div class="casos">
+    <article class="caso aparece"><h4>«Duermo toda la noche»</h4><p>Llegó con un dolor de 10 de 10, derivado por su traumatóloga. Ya no toma analgésicos y recuperó buena parte de sus actividades.</p><a href="https://www.tiktok.com/@sentirseunica/video/7713733179181485333" target="_blank" rel="noopener">Ver el video</a></article>
+    <article class="caso aparece"><h4>Marcial, del equipo Rodcaz</h4><p>El dolor de rodilla no lo dejaba correr al cien. Llegó recomendado por un compañero y volvió a hacer los ejercicios que no podía.</p><a href="https://www.tiktok.com/@sentirseunica/video/7701724051156471060" target="_blank" rel="noopener">Ver el video</a></article>
+    <article class="caso aparece"><h4>Desde Montero</h4><p>Una paciente con fractura de radio, recomendada por su cirujano, recuperó el movimiento de los dedos y la mano.</p><a href="https://www.tiktok.com/@sentirseunica/video/7703978125180554516" target="_blank" rel="noopener">Ver el video</a></article>
+  </div>
+</div></section>
+
+<section class="seccion fondo-durazno"><div class="contenedor">
+  <div class="encabezado aparece"><h2>Antes de escribirnos</h2></div>
+  <div class="preguntas aparece">
+    <details><summary>Me da vergüenza hablar de esto</summary><p>No tienes por qué. Cuéntaselo a la doctora con tus propias palabras: te atiende con confianza y privacidad.</p></details>
+    <details><summary>¿Duele el tratamiento de piso pélvico?</summary><p>La silla electromagnética no duele. Te sientas vestida y el equipo trabaja solo, graduado por la doctora.</p></details>
+    <details><summary>¿Qué incluyen los Bs 250 de piso pélvico?</summary><p>La evaluación y la primera sesión, con el equipo que la doctora elija para ti. Las siguientes cuestan Bs 250 cada una.</p></details>
+    <details><summary>¿La consulta se paga aparte?</summary><p>En Top Center y en Clínica INCOR cuesta Bs 250 y no se cobra si realizas el tratamiento. En CIES cuesta Bs 180 e incluye una muestra médica.</p></details>
+  </div>
+</div></section>
+
+<section th:if="${!sinConsultorio.isEmpty()}" class="seccion"><div class="contenedor">
+  <div class="encabezado aparece"><h2>También se coordinan contigo</h2><p>Escríbenos y te decimos dónde y cuándo.</p></div>
   <div class="tarjetas centradas"><th:block th:each="t : ${sinConsultorio}"><article th:replace="~{sitio/base :: tarjeta(${t})}"></article></th:block></div>
 </div></section>
 <section th:replace="~{sitio/base :: llamado}"></section>
 </main>
+<a class="barra-agendar" id="barra-agendar" href="#agenda"><svg class="icono"><use href="#i-wa"/></svg><span>Agendar por WhatsApp</span></a>
 <th:block th:replace="~{sitio/base :: pie}"/>
 </body>
 </html>

@@ -43,6 +43,7 @@ La web de la Dra. Giovanna Daza vende con dos pilares, **Fisioterapia** y **Est�
 | WEB-RF-32 | Si existe la API, su dirección va en `<meta name="sentirse-api">` y la web actualiza precios y guarda reservas; si no responde en 4 s, la web sigue igual con lo impreso |
 | WEB-RF-33 | Traduce la `DATABASE_URL` de Neon (`postgresql://…`) a JDBC con SSL, y usa su propio esquema `web` para no chocar con las tablas del bot |
 | WEB-RF-34 | «Consultorios»: Top Center, Clínica INCOR y CIES Regional, en ese orden, cada uno con dirección, horario, consulta, promociones y tratamientos. Lo que se hace en cada uno sale del campo `sedes` del catálogo; los datos de cada lugar, de `Consultorio.java`. Enlaces cortos para las redes: `/topcenter`, `/incor` y `/cies` |
+| WEB-RF-35 | «Consultorios» empieza con «¿Qué te gustaría tratar?»: la persona elige el motivo y ve solo los consultorios donde se atiende, con horario, precio y WhatsApp ya escrito. En el celular hay una barra fija para agendar |
 
 ## 2. Cómo funciona
 
@@ -112,7 +113,7 @@ cd backend
 mvn verify
 ```
 
-- **25 pruebas** en 5 clases:
+- **26 pruebas** en 5 clases:
   - `CatalogoTest`: reglas del catálogo, sin Spring.
   - `ApiTest`: endpoints, CORS, límite por IP y reservas.
   - `PanelTest`: inicio de sesión, edición, validación, CSRF y exportación.

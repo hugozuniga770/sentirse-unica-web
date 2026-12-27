@@ -144,6 +144,31 @@
     });
   });
 
+  // ---------- «¿Qué te gustaría tratar?» y barra del celular (página de consultorios) ----------
+  document.querySelectorAll('[data-motivo]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = b.getAttribute('data-motivo');
+      document.querySelectorAll('[data-motivo]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      document.querySelectorAll('[data-opciones]').forEach(function (o) { o.hidden = o.getAttribute('data-opciones') !== i; });
+      var donde = document.getElementById('elige-donde');
+      if (donde && donde.getBoundingClientRect().top > window.innerHeight * 0.6) donde.scrollIntoView({ block: 'start' });
+    });
+  });
+  var barra = document.getElementById('barra-agendar');
+  if (barra && 'IntersectionObserver' in window) {
+    var textoBarra = barra.querySelector('span'), enVista = [];
+    var vigia = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { enVista = enVista.filter(function (s) { return s !== x.target; }); if (x.isIntersecting) enVista.push(x.target); });
+      var s = enVista[enVista.length - 1];
+      textoBarra.textContent = s ? 'Agendar en ' + s.getAttribute('data-barra') : 'Agendar por WhatsApp';
+      barra.href = s ? s.getAttribute('data-barra-wa') : '#agenda';
+      if (s) { barra.target = '_blank'; barra.rel = 'noopener'; } else barra.removeAttribute('target');
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    document.querySelectorAll('[data-barra]').forEach(function (s) { vigia.observe(s); });
+    var buscador = document.getElementById('agenda');
+    if (buscador) new IntersectionObserver(function (en) { barra.classList.toggle('oculta', en[0].isIntersecting); }).observe(buscador);
+  }
+
   // ---------- formulario de contacto ----------
   var fc = document.getElementById('formulario-cita');
   if (fc) fc.addEventListener('submit', function (e) {

@@ -25,6 +25,18 @@ import java.util.Locale;
 public record Consultorio(String id, String clave, String nombre, String color, String resumen, String lugar,
                           String llegada, String horario, String mapa, String consulta, String notaConsulta) {
 
+    /** Lo que la gente busca, con sus palabras, y el grupo del catálogo que lo resuelve ({@code null} = no sabe). */
+    public record Motivo(String grupo, String texto, String pedido) {
+    }
+
+    public static final List<Motivo> MOTIVOS = List.of(
+            new Motivo("piso-pelvico", "Escapes de orina o piso pélvico", "Piso pélvico"),
+            new Motivo("peso", "Bajar de peso", "Control de peso (Tirse)"),
+            new Motivo("facial", "Rostro y arrugas", "Estética facial"),
+            new Motivo("corporal", "Grasa y flacidez", "Estética corporal"),
+            new Motivo("rehabilitacion", "Dolor o una lesión", "Fisioterapia y rehabilitación"),
+            new Motivo(null, "No sé, quiero una consulta", "Una consulta con la doctora"));
+
     /** En el orden en que se muestran. */
     public static final List<Consultorio> TODOS = List.of(
             new Consultorio("top-center", "top center", "Top Center", null,
@@ -70,6 +82,21 @@ public record Consultorio(String id, String clave, String nombre, String color, 
     /** «Lo quiero» con el consultorio ya elegido, para que el bot no tenga que preguntarlo. */
     public String loQuiero(TratamientoVista t) {
         return WhatsApp.enlace(WhatsApp.mensajeLoQuiero(t.nombre() + " en " + nombre, t.precio()));
+    }
+
+    /** Si aquí se hace algo de ese grupo del catálogo. */
+    public boolean atiendeGrupo(CatalogoVista catalogo, String grupoId) {
+        return grupos(catalogo).stream().anyMatch(g -> g.id().equals(grupoId));
+    }
+
+    /** La promoción de ese grupo que se puede hacer aquí, o {@code null}. */
+    public PromoVista promoDe(CatalogoVista catalogo, String grupoId) {
+        return promos(catalogo).stream().filter(p -> p.tratamiento().grupoId().equals(grupoId)).findFirst().orElse(null);
+    }
+
+    /** Mensaje del buscador «¿Qué te pasa?»: el motivo y el consultorio ya elegidos. */
+    public String quiero(String motivo) {
+        return WhatsApp.enlace("Hola, vi en la página web y quiero: " + motivo + " en " + nombre + ". ¿Qué horarios tienen?");
     }
 
     public String agendar() {

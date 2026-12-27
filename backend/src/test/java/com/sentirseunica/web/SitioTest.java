@@ -58,6 +58,20 @@ class SitioTest {
     }
 
     @Test
+    @DisplayName("WEB-RF-35 · el buscador ofrece cada motivo solo donde se atiende, Top Center primero")
+    void buscador() {
+        String html = new RenderizadorSitio("", 2026).paginas(vista).get("consultorios.html");
+        assertThat(opciones(html, 0)).contains("<strong>Top Center</strong>", "<strong>Clínica INCOR</strong>", "Bs 250").doesNotContain("CIES");
+        assertThat(opciones(html, 1)).contains("<strong>Top Center</strong>", "Bs 350").doesNotContain("INCOR", "CIES");
+        assertThat(opciones(html, 5)).containsSubsequence("<strong>Top Center</strong>", "<strong>Clínica INCOR</strong>", "<strong>CIES Regional</strong>");
+    }
+
+    private static String opciones(String html, int i) {
+        int a = html.indexOf("data-opciones=\"" + i + "\""), b = html.indexOf("data-opciones=\"" + (i + 1) + "\"");
+        return html.substring(a, b > 0 ? b : html.indexOf("</section>", a));
+    }
+
+    @Test
     @DisplayName("WEB-RF-32 · la URL de la API se incrusta solo si existe")
     void metaApi() {
         assertThat(new RenderizadorSitio("", 2026).paginas(vista).get("index.html"))
