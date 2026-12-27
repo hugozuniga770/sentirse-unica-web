@@ -45,6 +45,8 @@ La web de la Dra. Giovanna Daza vende con dos pilares, **Fisioterapia** y **Est�
 | WEB-RF-34 | «Consultorios»: Top Center, Clínica INCOR y CIES Regional, en ese orden, cada uno con dirección, horario, consulta, promociones y tratamientos. Lo que se hace en cada uno sale del campo `sedes` del catálogo; los datos de cada lugar, de `Consultorio.java`. Enlaces cortos para las redes: `/topcenter`, `/incor` y `/cies` |
 | WEB-RF-35 | «Consultorios» empieza con «¿Qué te gustaría tratar?»: la persona elige el motivo y ve solo los consultorios donde se atiende, con horario, precio y WhatsApp ya escrito. En el celular hay una barra fija para agendar |
 | WEB-RF-36 | «¿Dónde está la doctora?», en la portada y en «Consultorios»: según la hora de Bolivia y el horario de cada consultorio, dice dónde atiende ahora o el siguiente turno, con «Reservar ahí» y «Estoy cerca» (WhatsApp con el pedido escrito) y «Llamar». No cuenta el 01/01, el 25/06 ni el 25/12. Los turnos salen de `Consultorio.java` |
+| WEB-RF-37 | «Mi reserva» con calendario: al abrirla se ven los días y las horas con lugar de cada consultorio, que salen de la agenda del bot, y se manda por WhatsApp con el día y la hora elegidos. Con «Otro día», o si el bot no contesta en 8 segundos, se escribe a mano |
+| WEB-RF-38 | Quien entra con su enlace personal (`?yo=…`, se lo manda el bot al confirmar) ve su nombre y su próxima cita, y puede pedir cambiarla. Sin usuario ni contraseña. El código se guarda en su navegador y se borra con «No soy…» |
 
 ## 2. Cómo funciona
 

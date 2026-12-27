@@ -77,6 +77,14 @@ class SitioTest {
     }
 
     @Test
+    @DisplayName("WEB-RF-37 y 38 · todas las páginas traen el calendario y el saludo del enlace personal")
+    void calendarioYSaludo() {
+        new RenderizadorSitio("", 2026).paginas(vista).values().forEach(html -> assertThat(html)
+                .contains("data-bot=\"https://bots-whatsapp-fbx9.onrender.com/web/59175013150\"")
+                .containsOnlyOnce("id=\"calendario\"").containsOnlyOnce("id=\"saludo\""));
+    }
+
+    @Test
     @DisplayName("WEB-RF-36 · la portada y Consultorios traen el horario de cada consultorio para decir dónde está la doctora")
     void ahora() {
         var paginas = new RenderizadorSitio("", 2026).paginas(vista);

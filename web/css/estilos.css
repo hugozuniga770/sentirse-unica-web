@@ -202,6 +202,21 @@ dialog.detalle::backdrop{background:rgba(58,42,34,.55);backdrop-filter:blur(3px)
 .form-reserva label{display:grid;gap:5px;font-size:.88rem;font-weight:500}
 .form-reserva input,.form-reserva select,.form-reserva textarea,.formulario input,.formulario select,.formulario textarea{font:inherit;font-size:.97rem;padding:12px 14px;border-radius:12px;border:1px solid var(--linea);background:#fff;color:var(--cafe);width:100%}
 .form-reserva input:focus,.form-reserva select:focus,.formulario input:focus,.formulario select:focus,.formulario textarea:focus{outline:2px solid var(--naranja);border-color:transparent}
+.calendario{border:0;padding:0;margin:0;min-width:0;display:grid;gap:10px}
+.calendario[hidden],#dia-escrito[hidden],.saludo[hidden],.saludo [hidden]{display:none}
+.calendario legend{font-size:.88rem;font-weight:500;padding:0 0 6px}
+.cal-dias{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.cal-dia,.cal-hora{font:inherit;border:1px solid var(--linea);background:#fff;color:var(--cafe);border-radius:12px;cursor:pointer;min-height:44px}
+.cal-dia{flex:0 0 auto;min-width:58px;padding:8px 10px;font-size:.78rem;line-height:1.25;display:grid;justify-items:center;align-content:center}
+.cal-dia strong{font-size:1.15rem}
+.cal-sede{font-size:.88rem;margin:4px 0 8px}
+.cal-horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;margin-bottom:10px}
+.cal-hora{font-size:.95rem;padding:8px 4px}
+.cal-dia[aria-pressed=true],.cal-hora[aria-pressed=true]{background:var(--cafe);border-color:var(--cafe);color:#fff}
+.saludo{background:var(--crema-2);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:grid;gap:8px;font-size:.94rem}
+.saludo p{margin:0}
+.saludo label{display:flex;gap:8px;align-items:center;min-height:32px}
+.saludo button{justify-self:start;font:inherit;font-size:.84rem;color:var(--cafe-3);background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer}
 .aviso-reserva{font-size:.84rem;color:var(--cafe-3);background:var(--crema-2);border-radius:12px;padding:10px 12px}
 
 /* bloques varios */
