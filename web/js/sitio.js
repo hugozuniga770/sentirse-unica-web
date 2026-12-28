@@ -227,15 +227,37 @@
     dlg.querySelector('[data-d=precio]').textContent = t.precio || 'Según valoración';
     dlg.querySelector('[data-d=nota]').textContent = t.nota || '';
     dlg.querySelector('[data-d=sedes]').textContent = t.sedes ? 'Dónde: ' + t.sedes : '';
+    var vd = dlg.querySelector('[data-d=video]');
+    vd.open = false; vd.hidden = !t.video;
+    if (t.video) {
+      vd.setAttribute('data-tiktok', t.video.tiktok);
+      vd.querySelector('[data-v=boton]').textContent = t.video.boton;
+      vd.querySelector('[data-v=duracion]').textContent = t.video.duracion;
+      vd.querySelector('[data-v=enlace]').href = 'https://www.tiktok.com/@sentirseunica/video/' + t.video.tiktok;
+    }
     dlg.querySelector('[data-d=agregar]').setAttribute('data-agregar', id);
     dlg.querySelector('[data-d=wa]').href = t.wa || ('https://wa.me/' + WA);
     pintar();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   if (dlg) {
+    dlg.addEventListener('close', function () { dlg.querySelector('[data-d=video]').open = false; });
     dlg.querySelector('.cerrar').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   }
+
+  // ---------- videos de TikTok: el reproductor se carga al desplegar y se quita al cerrar, para que no siga sonando ----------
+  document.addEventListener('toggle', function (e) {
+    var d = e.target; if (!d.matches || !d.matches('details.video')) return;
+    var marco = d.querySelector('.video-marco');
+    marco.innerHTML = '';
+    if (!d.open) return;
+    document.querySelectorAll('details.video[open]').forEach(function (x) { if (x !== d) x.open = false; });  // uno a la vez
+    var f = document.createElement('iframe');
+    f.src = 'https://www.tiktok.com/player/v1/' + d.getAttribute('data-tiktok') + '?autoplay=1&rel=0&description=0&music_info=0';
+    f.title = 'Video de la Dra. Giovanna Daza'; f.allow = 'autoplay; fullscreen; encrypted-media'; f.allowFullscreen = true;
+    marco.appendChild(f);
+  }, true);  // «toggle» no sube por el documento: se escucha en la captura
 
   // ---------- filtros (página de todos los tratamientos) ----------
   document.querySelectorAll('[data-filtro]').forEach(function (b) {

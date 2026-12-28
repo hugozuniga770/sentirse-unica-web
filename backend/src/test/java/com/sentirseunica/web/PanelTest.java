@@ -89,6 +89,7 @@ class PanelTest {
                 .andExpect(status().isOk())
                 .andExpect(header().string("Content-Disposition", containsString("catalogo.json")))
                 .andExpect(content().string(containsString("\"visible\" : false")))
+                .andExpect(content().string(containsString("\"videos\"")))
                 .andExpect(content().string(containsString("\"portada\"")));
         mvc.perform(get("/panel/exportar/catalogo.json")).andExpect(status().is3xxRedirection())
                 .andExpect(content().string(not(containsString("grupos"))));
