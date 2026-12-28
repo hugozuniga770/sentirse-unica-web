@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserva tu cita | Sentirse Única</title>
+<meta name="description" content="Elige el día y la hora de tu cita con la Dra. Giovanna Daza en Santa Cruz.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3a2a22">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/reservar.css?v=1">
+</head>
+<body>
+<header><a href="/" aria-label="Sentirse Única, inicio"><img src="img/logo-color.png" alt="Sentirse Única" width="784" height="329"></a></header>
+<main id="reserva" data-bot="https://bots-whatsapp-fbx9.onrender.com/web/59175013150" data-wa="59175013150">
+  <div class="avance" aria-hidden="true"><i></i></div>
+  <button type="button" class="volver" id="volver" hidden>← Volver</button>
+  <div id="paso" aria-live="polite"><p class="cargando">Buscando las horas libres…</p></div>
+  <noscript><p>Para reservar aquí hace falta JavaScript. También puedes <a href="https://wa.me/59175013150">escribirnos por WhatsApp</a>.</p></noscript>
+</main>
+<dialog id="terminos" aria-labelledby="t-terminos">
+  <h2 id="t-terminos">Términos y condiciones</h2>
+  <ul>
+    <li>La reserva es para una valoración o un tratamiento con la Dra. Giovanna Daza. Ella define el tratamiento en la consulta.</li>
+    <li>En Top Center la cita queda agendada. En los demás consultorios te la confirmamos por WhatsApp.</li>
+    <li>Si es tu primera vez, el pago se hace con el QR que te mandamos por WhatsApp, hasta un día antes de la cita. Si la cita es para hoy o mañana, lo antes posible.</li>
+    <li>El adelanto no se devuelve. Puedes cambiar la fecha sin perderlo hasta 24 horas antes.</li>
+    <li>Pueden venir varias personas a la misma hora: cada una espera su turno.</li>
+    <li>Usamos tu nombre, tu WhatsApp y tu correo (si lo dejas) solo para tu cita. Puedes pedir que los borremos cuando quieras. <a href="https://bots-whatsapp-fbx9.onrender.com/privacidad/sentirse-unica" target="_blank" rel="noopener">Política de privacidad</a>.</li>
+  </ul>
+  <button type="button" class="principal" id="cerrar-terminos">Entendido</button>
+</dialog>
+<script src="js/reservar.js?v=1"></script>
+</body>
+</html>
