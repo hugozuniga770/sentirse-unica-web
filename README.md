@@ -47,6 +47,7 @@ La web de la Dra. Giovanna Daza vende con dos pilares, **Fisioterapia** y **Est�
 | WEB-RF-36 | «¿Dónde está la doctora?», en la portada y en «Consultorios»: según la hora de Bolivia y el horario de cada consultorio, dice dónde atiende ahora o el siguiente turno, con «Reservar ahí» y «Estoy cerca» (WhatsApp con el pedido escrito) y «Llamar». No cuenta el 01/01, el 25/06 ni el 25/12. Los turnos salen de `Consultorio.java` |
 | WEB-RF-37 | «Mi reserva» con calendario: al abrirla se ven los días y las horas con lugar de cada consultorio, que salen de la agenda del bot, y se manda por WhatsApp con el día y la hora elegidos. Con «Otro día», o si el bot no contesta en 8 segundos, se escribe a mano |
 | WEB-RF-38 | Quien entra con su enlace personal (`?yo=…`, se lo manda el bot al confirmar) ve su nombre y su próxima cita, y puede pedir cambiarla. Sin usuario ni contraseña. El código se guarda en su navegador y se borra con «No soy…» |
+| WEB-RF-39 | Videos de TikTok de la doctora escondidos en su tratamiento: un botón los despliega en la tarjeta, en el detalle y en las promociones. El reproductor de TikTok se carga recién al tocarlo y se quita al cerrar; se abre uno a la vez |
 
 ## 2. Cómo funciona
 
@@ -78,6 +79,8 @@ Detalle en [docs/arquitectura.md](docs/arquitectura.md).
 3. Para dejarlo fijo en el sitio estático: descarga `catalogo.json` desde el panel y reemplaza el de `backend/src/main/resources/` en GitHub. El CI regenera `web/` y Cloudflare Pages lo publica.
 
 **Cambiar textos de las páginas** (preguntas, casos): están en `backend/src/main/resources/templates/sitio/*.html`. Después corre el generador (sección 5).
+
+**Agregar o cambiar el video de un tratamiento**: en `videos` de `catalogo.json`, con el id del tratamiento y el número que va después de `/video/` en el enlace de TikTok. Después corre el generador.
 
 **Cambiar una dirección, un horario o el precio de la consulta**: en `backend/src/main/java/com/sentirseunica/web/catalogo/Consultorio.java`. Después corre el generador.
 

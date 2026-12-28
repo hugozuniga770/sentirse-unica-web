@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=9">
+<link rel="stylesheet" href="css/estilos.css?v=10">
 </head>
 
 <body>
@@ -35,6 +35,7 @@
  <symbol id="i-menu" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/></symbol>
  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7Z"/></symbol>
  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.5 10.6 6.1V8H8v3.4h2.6V22H14V11.4h2.7L17 8h-3Z"/></symbol>
 </svg>
 </th:block>
@@ -58,12 +59,17 @@
 <!--/* Foto con WebP y respaldo JPG. */-->
 <picture th:fragment="foto(nombre, alt, lazy)"><source th:srcset="|img/${nombre}.webp|" type="image/webp"><img th:src="|img/${nombre}.jpg|" th:alt="${alt}" th:width="${fotos.get(nombre)[0]}" th:height="${fotos.get(nombre)[1]}" th:attr="loading=${lazy} ? 'lazy' : null"></picture>
 
+<!--/* Video de TikTok escondido: al tocar el botón se despliega y recién ahí sitio.js carga el reproductor. Sin JavaScript queda el enlace. */-->
+<details th:fragment="video(id)" th:if="${catalogo.videos.containsKey(id)}" class="video" th:with="v=${catalogo.videos.get(id)}" th:attr="data-tiktok=${v.tiktok}"><summary><svg class="icono"><use href="#i-play"/></svg><span>[[${v.boton}]] <small th:text="${v.duracion}">1 min</small></span></summary>
+  <div class="video-marco"></div><a th:href="|https://www.tiktok.com/@sentirseunica/video/${v.tiktok}|" target="_blank" rel="noopener">Verlo en TikTok</a></details>
+
 <!--/* Tarjeta de un tratamiento: precio, «+» para «Mi reserva» y «Lo quiero» directo a WhatsApp. */-->
 <article th:fragment="tarjeta(t)" class="tarjeta aparece"><span th:if="${t.cinta != null}" class="cinta" th:classappend="${t.cinta == 'Destacado'} ? 'oro'" th:text="${t.cinta}">Promo</span>
   <span class="categoria" th:text="${t.grupo}">Grupo</span>
   <h4 th:text="${t.nombre}">Nombre</h4>
   <p th:text="${t.corto}">Corto</p>
   <button class="ver" type="button" th:attr="data-ver=${t.id}">Ver detalle</button>
+  <details th:replace="~{sitio/base :: video(${t.id})}"></details>
   <div class="pie-tarjeta"><div th:if="${t.tienePrecio()}" class="precio" th:attr="data-precio-de=${t.id}">[[${t.precio}]]<small th:text="${t.notaCorta}">nota</small></div><div th:unless="${t.tienePrecio()}" class="precio cotizar" th:attr="data-precio-de=${t.id}">Según valoración<small>la doctora te da el precio</small></div><button class="boton-agregar" type="button" th:attr="data-agregar=${t.id}" aria-label="Agregar a mi reserva">+</button></div>
   <a class="boton boton-wa boton-chico lo-quiero" th:href="${t.whatsapp}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a>
 </article>
@@ -137,6 +143,8 @@
   <div class="contenido">
     <p data-d="texto" style="color:var(--cafe-2)"></p>
     <ul data-d="puntos"></ul>
+    <details class="video" data-d="video" hidden><summary><svg class="icono"><use href="#i-play"/></svg><span><span data-v="boton"></span> <small data-v="duracion"></small></span></summary>
+      <div class="video-marco"></div><a data-v="enlace" href="https://www.tiktok.com/@sentirseunica" target="_blank" rel="noopener">Verlo en TikTok</a></details>
     <div class="precio-grande"><strong data-d="precio"></strong><span data-d="nota"></span></div>
     <p class="sedes-trat" data-d="sedes"></p>
     <div class="botones">
@@ -174,7 +182,7 @@
 <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
 <a class="wa-flotante" th:href="${enlaces.wa('Hola, quiero información')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <script type="application/json" id="datos-tratamientos" th:utext="${datosJson}"></script>
-<script src="js/sitio.js?v=8"></script>
+<script src="js/sitio.js?v=9"></script>
 </th:block>
 
 

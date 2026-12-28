@@ -6,6 +6,8 @@ import com.sentirseunica.web.catalogo.CatalogoVista.TratamientoVista;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 /**
  * Convierte el catálogo crudo en la vista ordenada. Es Java puro (sin Spring) para que el
@@ -46,7 +48,9 @@ public final class ArmadorCatalogo {
                                 p.incluye() == null ? List.of() : List.copyOf(p.incluye()), p.nota(), t)));
             }
         }
-        return new CatalogoVista(List.copyOf(grupos), List.copyOf(promos),
+        Map<String, CatalogoArchivo.Video> videos = archivo.videos() == null ? Map.of() : archivo.videos().stream()
+                .collect(Collectors.toUnmodifiableMap(CatalogoArchivo.Video::tratamiento, Function.identity()));
+        return new CatalogoVista(List.copyOf(grupos), List.copyOf(promos), videos,
                 archivo.pilares() == null ? Map.of() : archivo.pilares());
     }
 

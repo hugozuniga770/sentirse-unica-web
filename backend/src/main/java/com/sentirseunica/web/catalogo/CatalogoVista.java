@@ -9,7 +9,8 @@ import java.util.Map;
  * El catálogo ya ordenado y listo para mostrarse: lo usan igual las plantillas del sitio,
  * la API pública y el texto que lee el bot.
  */
-public record CatalogoVista(List<GrupoVista> grupos, List<PromoVista> promos, Map<String, CatalogoArchivo.Pilar> pilares) {
+public record CatalogoVista(List<GrupoVista> grupos, List<PromoVista> promos,
+                            Map<String, CatalogoArchivo.Video> videos, Map<String, CatalogoArchivo.Pilar> pilares) {
 
     public static final String PROMO = "Promo";
     public static final String DESTACADO = "Destacado";
@@ -84,6 +85,14 @@ public record CatalogoVista(List<GrupoVista> grupos, List<PromoVista> promos, Ma
             d.put("nota", t.notaDetalle());
             d.put("sedes", t.sedes());
             d.put("wa", t.whatsapp());
+            CatalogoArchivo.Video v = videos.get(t.id());
+            if (v != null) {
+                Map<String, Object> video = new LinkedHashMap<>();  // con orden fijo: web/ tiene que salir igual cada vez
+                video.put("tiktok", v.tiktok());
+                video.put("boton", v.boton());
+                video.put("duracion", v.duracion());
+                d.put("video", video);
+            }
             out.put(t.id(), d);
         }
         return out;

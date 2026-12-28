@@ -35,6 +35,7 @@
       <div class="precio">[[${p.tratamiento.precio}]]<small th:if="${p.subtitulo != null}" th:text="${p.subtitulo}">promoción</small></div>
       <ul><li th:each="x : ${p.incluye}" th:text="${x}">Incluye</li></ul>
       <p class="nota" th:text="${p.nota}">Nota</p>
+      <details th:replace="~{sitio/base :: video(${p.tratamiento.id})}"></details>
       <div class="botones"><a class="boton boton-wa" th:href="${p.tratamiento.whatsapp}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a>
         <button class="boton boton-borde" style="border-color:#f3e5d8;color:#f3e5d8" type="button" th:attr="data-agregar=${p.tratamiento.id}">Agregar a mi reserva</button></div></article>
   </div>
