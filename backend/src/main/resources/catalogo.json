@@ -636,6 +636,20 @@
       ]
     }
   ],
+  "videos": [
+    { "tratamiento": "piso-pelvico", "tiktok": "7703978108088634625", "boton": "La doctora te explica", "duracion": "49 s" },
+    { "tratamiento": "laser-vaginal", "tiktok": "7673582479227292949", "boton": "La doctora te explica", "duracion": "41 s" },
+    { "tratamiento": "post-prostata", "tiktok": "7693560221146402056", "boton": "La doctora te explica", "duracion": "21 s" },
+    { "tratamiento": "rehabilitacion-postoperatoria", "tiktok": "7703978125180554516", "boton": "Una paciente lo cuenta", "duracion": "46 s" },
+    { "tratamiento": "lesiones-deportivas", "tiktok": "7699181855223991572", "boton": "Un paciente lo cuenta", "duracion": "44 s" },
+    { "tratamiento": "acido-hialuronico", "tiktok": "7693560226934574344", "boton": "La doctora te explica", "duracion": "57 s" },
+    { "tratamiento": "armonizacion", "tiktok": "7693560212103499016", "boton": "La doctora te explica", "duracion": "34 s" },
+    { "tratamiento": "bioestimuladores", "tiktok": "7668643749714578695", "boton": "La doctora te explica", "duracion": "33 s" },
+    { "tratamiento": "rejuvenecimiento", "tiktok": "7703978118033280277", "boton": "La doctora te explica", "duracion": "45 s" },
+    { "tratamiento": "relleno-ojeras", "tiktok": "7698404059342032134", "boton": "La doctora te explica", "duracion": "54 s" },
+    { "tratamiento": "ojeras", "tiktok": "7698404059342032134", "boton": "La doctora te explica", "duracion": "54 s" },
+    { "tratamiento": "tirse", "tiktok": "7710727204837002516", "boton": "La doctora te explica", "duracion": "46 s" }
+  ],
   "portada": [
     {
       "tratamiento": "tirse",

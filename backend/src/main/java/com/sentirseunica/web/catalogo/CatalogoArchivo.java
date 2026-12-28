@@ -14,11 +14,24 @@ import java.util.Map;
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record CatalogoArchivo(int version, List<Grupo> grupos, List<Portada> portada, Map<String, Pilar> pilares) {
+public record CatalogoArchivo(int version, List<Grupo> grupos, List<Video> videos, List<Portada> portada,
+                              Map<String, Pilar> pilares) {
 
     /** Copia con otros grupos (lo usa el panel al exportar lo editado en la base de datos). */
     public CatalogoArchivo conGrupos(List<Grupo> nuevos) {
-        return new CatalogoArchivo(version, nuevos, portada, pilares);
+        return new CatalogoArchivo(version, nuevos, videos, portada, pilares);
+    }
+
+    /**
+     * Video de TikTok de la doctora que se despliega en un tratamiento. Va aparte de los tratamientos
+     * para que no se pierda al exportar el catálogo desde el panel.
+     *
+     * @param tiktok número del video (lo que va después de {@code /video/} en su enlace)
+     * @param boton  texto del botón, por ejemplo «La doctora te explica»
+     */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Video(String tratamiento, String tiktok, String boton, String duracion) {
     }
 
     /**

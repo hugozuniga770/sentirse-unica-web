@@ -44,6 +44,20 @@ class SitioTest {
     }
 
     @Test
+    @DisplayName("WEB-RF-39 · el video va escondido solo en los tratamientos que tienen, sin cargar TikTok hasta tocarlo")
+    void videos() {
+        var paginas = new RenderizadorSitio("", 2026).paginas(vista);
+        assertThat(vista.videos()).hasSize(12).allSatisfy((id, v) -> {
+            assertThat(vista.porId(id)).as(id).isNotNull();
+            assertThat(v.tiktok()).matches("\\d{19}");
+        });
+        assertThat(paginas.get("faciales.html").split("data-tiktok=", -1)).hasSize(6 + 1);
+        assertThat(paginas.get("corporales.html")).contains("data-tiktok=\"7710727204837002516\"");
+        assertThat(paginas.get("index.html")).contains("data-tiktok=\"7703978108088634625\"");
+        paginas.values().forEach(html -> assertThat(html).doesNotContain("<iframe", "<details class=\"video\" open"));
+    }
+
+    @Test
     @DisplayName("WEB-RF-34 · cada consultorio muestra solo sus tratamientos y promociones, con el mensaje de WhatsApp para esa sede")
     void consultorios() {
         String html = new RenderizadorSitio("", 2026).paginas(vista).get("consultorios.html");
@@ -55,7 +69,7 @@ class SitioTest {
         assertThat(enTop).contains("data-ver=\"tirse\"", "data-ver=\"botox\"", "data-ver=\"piso-pelvico\"", "18:30 a 22:00");
         assertThat(enIncor).contains("data-ver=\"piso-pelvico\"", "data-ver=\"post-prostata\"", "10:30 a 12:00", "en%20Cl%C3%ADnica%20INCOR",
                         "No pagas la consulta si te haces el tratamiento")
-                .doesNotContain("tirse", "botox");
+                .doesNotContain("data-ver=\"tirse\"", "Tirse", "botox");
         assertThat(enCies).contains("Bs 180", "consultorio 315", "data-ver=\"laser-vaginal\"")
                 .doesNotContain("data-ver=\"piso-pelvico\"", "Promociones aquí");
         assertThat(html.substring(html.indexOf("</section>", cies))).contains("data-ver=\"domicilio\"");
