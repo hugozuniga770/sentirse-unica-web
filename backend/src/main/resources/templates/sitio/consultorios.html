@@ -62,7 +62,7 @@
         <article th:each="p : ${promos}" class="promo-sede"><h4 th:text="${p.titulo}">Promo</h4>
           <div class="precio" th:attr="data-precio-de=${p.tratamiento.id}">[[${p.tratamiento.precio}]]<small th:text="${p.tratamiento.notaCorta}">nota</small></div>
           <ul><li th:each="x : ${p.incluye}" th:text="${x}">Incluye</li></ul>
-          <details th:replace="~{sitio/base :: video(${p.tratamiento.id})}"></details>
+          <th:block th:each="v : ${catalogo.videosDe(p.tratamiento.id)}"><details th:replace="~{sitio/base :: video(${v})}"></details></th:block>
           <a class="boton boton-wa boton-chico" th:href="${c.loQuiero(p.tratamiento)}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a></article>
       </div>
       </th:block>

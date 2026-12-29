@@ -227,21 +227,22 @@
     dlg.querySelector('[data-d=precio]').textContent = t.precio || 'Según valoración';
     dlg.querySelector('[data-d=nota]').textContent = t.nota || '';
     dlg.querySelector('[data-d=sedes]').textContent = t.sedes ? 'Dónde: ' + t.sedes : '';
-    var vd = dlg.querySelector('[data-d=video]');
-    vd.open = false; vd.hidden = !t.video;
-    if (t.video) {
-      vd.setAttribute('data-tiktok', t.video.tiktok);
-      vd.querySelector('[data-v=boton]').textContent = t.video.boton;
-      vd.querySelector('[data-v=duracion]').textContent = t.video.duracion;
-      vd.querySelector('[data-v=enlace]').href = 'https://www.tiktok.com/@sentirseunica/video/' + t.video.tiktok;
-    }
+    var caja = dlg.querySelector('[data-d=videos]'); caja.innerHTML = '';
+    (t.videos || []).forEach(function (v) {  // [número de TikTok, texto del botón, duración]
+      var d = document.getElementById('plantilla-video').content.firstElementChild.cloneNode(true);
+      d.setAttribute('data-tiktok', v[0]);
+      d.querySelector('[data-v=boton]').textContent = v[1];
+      d.querySelector('[data-v=duracion]').textContent = v[2];
+      d.querySelector('[data-v=enlace]').href = 'https://www.tiktok.com/@sentirseunica/video/' + v[0];
+      caja.appendChild(d);
+    });
     dlg.querySelector('[data-d=agregar]').setAttribute('data-agregar', id);
     dlg.querySelector('[data-d=wa]').href = t.wa || ('https://wa.me/' + WA);
     pintar();
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   if (dlg) {
-    dlg.addEventListener('close', function () { dlg.querySelector('[data-d=video]').open = false; });
+    dlg.addEventListener('close', function () { dlg.querySelector('[data-d=videos]').innerHTML = ''; });
     dlg.querySelector('.cerrar').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   }

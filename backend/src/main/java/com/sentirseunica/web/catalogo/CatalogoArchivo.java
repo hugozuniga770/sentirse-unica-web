@@ -23,7 +23,7 @@ public record CatalogoArchivo(int version, List<Grupo> grupos, List<Video> video
     }
 
     /**
-     * Video de TikTok de la doctora que se despliega en un tratamiento. Va aparte de los tratamientos
+     * Video de TikTok de la doctora que se despliega en un tratamiento (puede haber varios por tratamiento). Va aparte de los tratamientos
      * para que no se pierda al exportar el catálogo desde el panel.
      *
      * @param tiktok número del video (lo que va después de {@code /video/} en su enlace)

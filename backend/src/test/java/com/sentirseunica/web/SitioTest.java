@@ -47,12 +47,12 @@ class SitioTest {
     @DisplayName("WEB-RF-39 · el video va escondido solo en los tratamientos que tienen, sin cargar TikTok hasta tocarlo")
     void videos() {
         var paginas = new RenderizadorSitio("", 2026).paginas(vista);
-        assertThat(vista.videos()).hasSize(12).allSatisfy((id, v) -> {
+        assertThat(vista.videos()).hasSize(12).allSatisfy((id, lista) -> {
             assertThat(vista.porId(id)).as(id).isNotNull();
-            assertThat(v.tiktok()).matches("\\d{19}");
+            assertThat(lista).isNotEmpty().allSatisfy(v -> assertThat(v.tiktok()).matches("\\d{19}"));
         });
         assertThat(paginas.get("faciales.html").split("data-tiktok=", -1)).hasSize(6 + 1);
-        assertThat(paginas.get("corporales.html")).contains("data-tiktok=\"7710727204837002516\"");
+        assertThat(paginas.get("corporales.html")).contains("data-tiktok=\"7710727204837002516\"", "data-tiktok=\"7711953983199333652\"");
         assertThat(paginas.get("index.html")).contains("data-tiktok=\"7703978108088634625\"");
         paginas.values().forEach(html -> assertThat(html).doesNotContain("<iframe", "<details class=\"video\" open"));
     }

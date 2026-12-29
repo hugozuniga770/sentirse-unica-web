@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilos.css?v=10">
+<link rel="stylesheet" href="css/estilos.css?v=11">
 </head>
 
 <body>
@@ -60,7 +60,7 @@
 <picture th:fragment="foto(nombre, alt, lazy)"><source th:srcset="|img/${nombre}.webp|" type="image/webp"><img th:src="|img/${nombre}.jpg|" th:alt="${alt}" th:width="${fotos.get(nombre)[0]}" th:height="${fotos.get(nombre)[1]}" th:attr="loading=${lazy} ? 'lazy' : null"></picture>
 
 <!--/* Video de TikTok escondido: al tocar el botón se despliega y recién ahí sitio.js carga el reproductor. Sin JavaScript queda el enlace. */-->
-<details th:fragment="video(id)" th:if="${catalogo.videos.containsKey(id)}" class="video" th:with="v=${catalogo.videos.get(id)}" th:attr="data-tiktok=${v.tiktok}"><summary><svg class="icono"><use href="#i-play"/></svg><span>[[${v.boton}]] <small th:text="${v.duracion}">1 min</small></span></summary>
+<details th:fragment="video(v)" class="video" th:attr="data-tiktok=${v.tiktok}"><summary><svg class="icono"><use href="#i-play"/></svg><span>[[${v.boton}]] <small th:text="${v.duracion}">1 min</small></span></summary>
   <div class="video-marco"></div><a th:href="|https://www.tiktok.com/@sentirseunica/video/${v.tiktok}|" target="_blank" rel="noopener">Verlo en TikTok</a></details>
 
 <!--/* Tarjeta de un tratamiento: precio, «+» para «Mi reserva» y «Lo quiero» directo a WhatsApp. */-->
@@ -69,7 +69,7 @@
   <h4 th:text="${t.nombre}">Nombre</h4>
   <p th:text="${t.corto}">Corto</p>
   <button class="ver" type="button" th:attr="data-ver=${t.id}">Ver detalle</button>
-  <details th:replace="~{sitio/base :: video(${t.id})}"></details>
+  <th:block th:each="v : ${catalogo.videosDe(t.id)}"><details th:replace="~{sitio/base :: video(${v})}"></details></th:block>
   <div class="pie-tarjeta"><div th:if="${t.tienePrecio()}" class="precio" th:attr="data-precio-de=${t.id}">[[${t.precio}]]<small th:text="${t.notaCorta}">nota</small></div><div th:unless="${t.tienePrecio()}" class="precio cotizar" th:attr="data-precio-de=${t.id}">Según valoración<small>la doctora te da el precio</small></div><button class="boton-agregar" type="button" th:attr="data-agregar=${t.id}" aria-label="Agregar a mi reserva">+</button></div>
   <a class="boton boton-wa boton-chico lo-quiero" th:href="${t.whatsapp}" target="_blank" rel="noopener"><svg class="icono"><use href="#i-wa"/></svg>Lo quiero</a>
 </article>
@@ -143,8 +143,9 @@
   <div class="contenido">
     <p data-d="texto" style="color:var(--cafe-2)"></p>
     <ul data-d="puntos"></ul>
-    <details class="video" data-d="video" hidden><summary><svg class="icono"><use href="#i-play"/></svg><span><span data-v="boton"></span> <small data-v="duracion"></small></span></summary>
-      <div class="video-marco"></div><a data-v="enlace" href="https://www.tiktok.com/@sentirseunica" target="_blank" rel="noopener">Verlo en TikTok</a></details>
+    <div class="videos-detalle" data-d="videos"></div>
+    <template id="plantilla-video"><details class="video"><summary><svg class="icono"><use href="#i-play"/></svg><span><span data-v="boton"></span> <small data-v="duracion"></small></span></summary>
+      <div class="video-marco"></div><a data-v="enlace" target="_blank" rel="noopener">Verlo en TikTok</a></details></template>
     <div class="precio-grande"><strong data-d="precio"></strong><span data-d="nota"></span></div>
     <p class="sedes-trat" data-d="sedes"></p>
     <div class="botones">
@@ -182,7 +183,7 @@
 <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite"></div>
 <a class="wa-flotante" th:href="${enlaces.wa('Hola, quiero información')}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
 <script type="application/json" id="datos-tratamientos" th:utext="${datosJson}"></script>
-<script src="js/sitio.js?v=9"></script>
+<script src="js/sitio.js?v=10"></script>
 </th:block>
 
 
