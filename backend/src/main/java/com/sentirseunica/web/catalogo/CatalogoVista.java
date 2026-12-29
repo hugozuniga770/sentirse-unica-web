@@ -10,7 +10,7 @@ import java.util.Map;
  * la API pública y el texto que lee el bot.
  */
 public record CatalogoVista(List<GrupoVista> grupos, List<PromoVista> promos,
-                            Map<String, CatalogoArchivo.Video> videos, Map<String, CatalogoArchivo.Pilar> pilares) {
+                            Map<String, List<CatalogoArchivo.Video>> videos, Map<String, CatalogoArchivo.Pilar> pilares) {
 
     public static final String PROMO = "Promo";
     public static final String DESTACADO = "Destacado";
@@ -55,6 +55,10 @@ public record CatalogoVista(List<GrupoVista> grupos, List<PromoVista> promos,
         }
     }
 
+    public List<CatalogoArchivo.Video> videosDe(String id) {
+        return videos.getOrDefault(id, List.of());
+    }
+
     public List<GrupoVista> dePilar(String pilar) {
         return grupos.stream().filter(g -> g.pilar().equals(pilar)).toList();
     }
@@ -85,13 +89,8 @@ public record CatalogoVista(List<GrupoVista> grupos, List<PromoVista> promos,
             d.put("nota", t.notaDetalle());
             d.put("sedes", t.sedes());
             d.put("wa", t.whatsapp());
-            CatalogoArchivo.Video v = videos.get(t.id());
-            if (v != null) {
-                Map<String, Object> video = new LinkedHashMap<>();  // con orden fijo: web/ tiene que salir igual cada vez
-                video.put("tiktok", v.tiktok());
-                video.put("boton", v.boton());
-                video.put("duracion", v.duracion());
-                d.put("video", video);
+            if (!videosDe(t.id()).isEmpty()) {
+                d.put("videos", videosDe(t.id()).stream().map(v -> List.of(v.tiktok(), v.boton(), v.duracion())).toList());
             }
             out.put(t.id(), d);
         }
