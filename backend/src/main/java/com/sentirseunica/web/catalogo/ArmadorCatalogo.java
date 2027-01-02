@@ -6,7 +6,6 @@ import com.sentirseunica.web.catalogo.CatalogoVista.TratamientoVista;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.stream.Collectors;
 
 /**
@@ -48,8 +47,8 @@ public final class ArmadorCatalogo {
                                 p.incluye() == null ? List.of() : List.copyOf(p.incluye()), p.nota(), t)));
             }
         }
-        Map<String, CatalogoArchivo.Video> videos = archivo.videos() == null ? Map.of() : archivo.videos().stream()
-                .collect(Collectors.toUnmodifiableMap(CatalogoArchivo.Video::tratamiento, Function.identity()));
+        Map<String, List<CatalogoArchivo.Video>> videos = archivo.videos() == null ? Map.of() : archivo.videos().stream()
+                .collect(Collectors.groupingBy(CatalogoArchivo.Video::tratamiento));
         return new CatalogoVista(List.copyOf(grupos), List.copyOf(promos), videos,
                 archivo.pilares() == null ? Map.of() : archivo.pilares());
     }
