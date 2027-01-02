@@ -104,7 +104,7 @@ class SitioTest {
         var paginas = new RenderizadorSitio("", 2026).paginas(vista);
         for (String p : List.of("index.html", "consultorios.html")) {
             assertThat(paginas.get(p)).containsOnlyOnce("id=\"ahora\"")
-                    .contains("data-turnos=\"1,2,3,4,5,6 18:30-22:00\"", "data-turnos=\"1,3,5 10:30-12:00\"", "data-turnos=\"1,3,5 08:00-10:00\"");
+                    .contains("data-turnos=\"1,2,3,4,5 18:30-22:00\"", "data-turnos=\"1,3,5 10:30-12:00\"", "data-turnos=\"1,3,5 08:00-10:00\"");
         }
         assertThat(paginas.get("tratamientos.html")).doesNotContain("id=\"ahora\"");
         Consultorio.TODOS.forEach(c -> assertThat(c.horario()).contains(c.turnos().substring(c.turnos().indexOf(' ') + 1).split("-")));

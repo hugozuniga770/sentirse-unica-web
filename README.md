@@ -119,7 +119,7 @@ cd backend
 mvn verify
 ```
 
-- **26 pruebas** en 5 clases:
+- **29 pruebas** en 5 clases:
   - `CatalogoTest`: reglas del catálogo, sin Spring.
   - `ApiTest`: endpoints, CORS, límite por IP y reservas.
   - `PanelTest`: inicio de sesión, edición, validación, CSRF y exportación.

@@ -23,7 +23,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /** WEB-RF-10 a WEB-RF-15: API pública. */
-@SpringBootTest(properties = "sentirse.reservas.maximo-por-minuto=3")
+// Base propia: PanelTest cambia el catálogo y las clases corren en cualquier orden
+@SpringBootTest(properties = {"sentirse.reservas.maximo-por-minuto=3", "spring.datasource.url=jdbc:h2:mem:api;DB_CLOSE_DELAY=-1"})
 @AutoConfigureMockMvc
 @DirtiesContext
 class ApiTest {
